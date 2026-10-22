@@ -1,0 +1,46 @@
+package com.prueba.pruebatp;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+
+@SpringBootApplication
+public class PruebaTpApplication extends Application {
+    ConfigurableApplicationContext context;
+    @Override
+    public void start(Stage stage) throws Exception{
+        context = SpringApplication.run(PruebaTpApplication.class);
+
+        //cargo mi primera pantalla FXML
+        // Prepara el cargador FXML
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/PantallaAutenticacionUsuario.fxml"));
+
+        // Permite que Spring inyecte dependencias (@Autowired) dentro de los controladores FXML
+        fxmlLoader.setControllerFactory(context::getBean);
+
+        // Carga la vista
+        Parent root = fxmlLoader.load();
+        Scene scene = new Scene(root);
+
+        stage.setTitle("Sistema de Evaluación de Candidatos");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    @Override
+    public void stop() {
+        // Cierra el contexto de Spring al cerrar la ventana de JavaFX
+        context.close();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+}
+
