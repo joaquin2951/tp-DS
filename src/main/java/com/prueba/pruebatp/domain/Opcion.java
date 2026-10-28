@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "OPCION")
 public class Opcion {
     @EmbeddedId
-    private OpcionId idOpcion;
+    private OpcionId id = new OpcionId();;
 
     @Column(name = "nombre", nullable = false)
     private String nombre;

@@ -35,6 +35,6 @@ public class BloqueCuestionarioPregunta {
 
     // La respuesta del candidato para esta pregunta en este bloque
     // Es null hasta que el candidato responda
-    @OneToOne(mappedBy = "bloquePregunta", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "bloqueCuestionarioPregunta", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private RespuestaCandidato respuestaCandidato;
 }

@@ -23,6 +23,7 @@ import java.util.ResourceBundle;
 @Component //@Component para que Spring pueda inyectarle dependencias
 public class PantallaAutenticacionUsuarioController implements Initializable {
 
+
     @Autowired
     private SesionActual sesionActual;
     @Autowired
@@ -30,6 +31,8 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
 
     @Autowired
     private ConfigurableApplicationContext springContext;
+
+    @FXML private VBox panelAcciones;
 
     @FXML private VBox panelConsultor;
     @FXML private TextField txtNombreUsuario;
@@ -50,9 +53,14 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        drpTipoDocumento.getItems().addAll("DNI", "LE", "LC", "PP");
-        drpTipoDocumento.setValue("DNI");
+        if (drpTipoDocumento != null) {
+            drpTipoDocumento.getItems().addAll("DNI", "LE", "LC", "PP");
+            drpTipoDocumento.setValue("DNI");
+        }
 
+        // Estado por defecto al abrir la ventana: Consultor seleccionado
+        modoDeLogueo = TipoDeLogueo.CONSULTOR;
+        mostrarPanel(modoDeLogueo);
     }
 
     @FXML
@@ -71,20 +79,51 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
 
     @FXML
     public void mostrarPanel(TipoDeLogueo modoDeLogueo){
+
         if(modoDeLogueo == TipoDeLogueo.CANDIDATO){
             panelCandidato.setVisible(true);
+            panelCandidato.setManaged(true);
+            panelConsultor.setVisible(false);
+            panelConsultor.setManaged(false);
+            // Estilos activos para botones superiores
+            btnRealizarCuestionario.getStyleClass().add("mode-btn-active");
+            btnIngresarUsuarioConsultor.getStyleClass().remove("mode-btn-active");
         }else if(modoDeLogueo == TipoDeLogueo.CONSULTOR){
             panelConsultor.setVisible(true);
+            panelConsultor.setManaged(true);
+            panelCandidato.setVisible(false);
+            panelCandidato.setManaged(false);
+
+            // Estilos activos para botones superiores
+            btnIngresarUsuarioConsultor.getStyleClass().add("mode-btn-active");
+            btnRealizarCuestionario.getStyleClass().remove("mode-btn-active");
         }
 
-        btnIngresar.setVisible(true);
-        btnCancelar.setVisible(true);
-        btnIngresarUsuarioConsultor.setVisible(false);
-        btnRealizarCuestionario.setVisible(false);
+        //btnIngresar.setVisible(true);
+        //btnCancelar.setVisible(true);
+        //btnIngresarUsuarioConsultor.setVisible(false);
+        //btnRealizarCuestionario.setVisible(false);
     }
 
     @FXML
     public void ocultarPanel(TipoDeLogueo modoDeLogueo){
+        panelCandidato.setVisible(false);
+        panelCandidato.setManaged(false);
+
+        panelConsultor.setVisible(false);
+        panelConsultor.setManaged(false);
+
+        panelAcciones.setVisible(false);
+        panelAcciones.setManaged(false);
+
+        // Volver a mostrar los botones principales de selección
+        btnRealizarCuestionario.setVisible(true);
+        btnRealizarCuestionario.setManaged(true);
+        btnIngresarUsuarioConsultor.setVisible(true);
+        btnIngresarUsuarioConsultor.setManaged(true);
+
+        limpiarCampos();
+        /*
         if(modoDeLogueo == TipoDeLogueo.CANDIDATO){
             panelCandidato.setVisible(false);
         }else if(modoDeLogueo == TipoDeLogueo.CONSULTOR){
@@ -96,6 +135,8 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
         btnRealizarCuestionario.setVisible(true);
         btnIngresarUsuarioConsultor.setVisible(true);
         limpiarCampos();
+        */
+
     }
 
     @FXML
@@ -107,7 +148,8 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
     }
 
     public void escucharClickCancelar(ActionEvent actionEvent) {
-        ocultarPanel(modoDeLogueo);
+        //ocultarPanel(modoDeLogueo);
+        limpiarCampos();
     }
 
     public void escucharClickIngresar(ActionEvent actionEvent) {
@@ -116,7 +158,7 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
             String tipoDoc = drpTipoDocumento.getValue().toString();
             String nroDoc = txtNroDocumento.getText();
             String claveAcceso = txtClaveAcceso.getText();
-            System.out.println(tipoDoc + ":"+nroDoc+":"+claveAcceso);
+            //System.out.println(tipoDoc + ":"+nroDoc+":"+claveAcceso);
 
             if(tipoDoc == null || nroDoc.isEmpty() || claveAcceso.isEmpty()){
                 Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -183,7 +225,7 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
 
     @FXML
     public void abrirPantallaPrincipal(){
-        System.out.println("pantalla princ");
+        //System.out.println("pantalla princ");
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/fxml/PantallaPrincipal.fxml")
