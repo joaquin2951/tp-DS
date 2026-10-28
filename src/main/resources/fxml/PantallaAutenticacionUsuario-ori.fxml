@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.prueba.pruebatp.boundary.PantallaAutenticacionUsuarioController">
+   <children>
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="600.0" prefWidth="800.0">
+         <children>
+            <Button fx:id="btnIngresarUsuarioConsultor" layoutX="309.0" layoutY="244.0" mnemonicParsing="false" onAction="#escucharClickIngresarUsuarioConsultor" text="INGRESAR COMO CONSULTOR" />
+            <Button fx:id="btnRealizarCuestionario" layoutX="309.0" layoutY="287.0" mnemonicParsing="false" onAction="#escucharClickRealizarCuestionario" text="INGRESAR COMO CANDIDATO" />
+            <Button fx:id="btnIngresar" layoutX="414.0" layoutY="348.0" mnemonicParsing="false" onAction="#escucharClickIngresar" prefHeight="25.0" prefWidth="76.0" text="INGRESAR" visible="false" />
+            <Button fx:id="btnCancelar" cancelButton="true" layoutX="309.0" layoutY="348.0" mnemonicParsing="false" onAction="#escucharClickCancelar" prefHeight="25.0" prefWidth="76.0" text="CANCELAR" visible="false" />
+            <VBox fx:id="panelConsultor" layoutX="318.0" layoutY="132.0" prefHeight="200.0" prefWidth="163.0" visible="false">
+               <children>
+                  <Label prefHeight="17.0" prefWidth="164.0" text="CONSULTOR" textAlignment="CENTER" />
+                  <Separator prefHeight="34.0" prefWidth="163.0" />
+                  <TextField fx:id="txtNombreUsuario" promptText="nombre de usuario" />
+                  <Separator prefHeight="32.0" prefWidth="163.0" />
+                  <PasswordField fx:id="txtContrasenia" prefHeight="18.0" prefWidth="163.0" promptText="contraseña" />
+                  <Separator layoutX="10.0" layoutY="61.0" prefHeight="34.0" prefWidth="163.0" />
+               </children>
+            </VBox>
+            <VBox fx:id="panelCandidato" layoutX="318.0" layoutY="132.0" prefHeight="200.0" prefWidth="163.0" visible="false">
+               <children>
+                  <Label prefHeight="17.0" prefWidth="164.0" text="CANDIDATO" textAlignment="CENTER" />
+                  <Separator layoutX="10.0" layoutY="61.0" prefHeight="34.0" prefWidth="163.0" />
+                  <ComboBox fx:id="drpTipoDocumento" prefHeight="25.0" prefWidth="165.0" promptText="Tipo de Documento" />
+                  <Separator prefHeight="34.0" prefWidth="163.0" />
+                  <TextField fx:id="txtNroDocumento" promptText="numero de documento" />
+                  <Separator prefHeight="32.0" prefWidth="163.0" />
+                  <PasswordField fx:id="txtClaveAcceso" prefHeight="18.0" prefWidth="163.0" promptText="clave de acceso" />
+                  <Separator layoutX="10.0" layoutY="27.0" prefHeight="34.0" prefWidth="163.0" />
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

@@ -1,149 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.Cursor?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<StackPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.prueba.pruebatp.boundary.PantallaPrincipalController">
-   <children>
-      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="600.0" prefWidth="800.0">
-         <children>
-            <Label layoutX="15.0" layoutY="8.0" text="CAPITAL HUMANO - SISTEMA">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Label>
-            <Label layoutX="591.0" layoutY="13.0" text="CONSULTOR">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <ImageView fitHeight="34.0" fitWidth="47.0" layoutX="727.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
-            <Label layoutX="27.0" layoutY="72.0" text="Bienvenido, NombreConsultor">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="27.0" layoutY="103.0" prefHeight="20.0" prefWidth="297.0" text="Seleccione una opción para seguir trabajando">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label layoutX="24.0" layoutY="141.0" prefHeight="26.0" prefWidth="251.0" text="DATOS BÁSICOS">
-               <font>
-                  <Font size="15.0" />
-               </font>
-            </Label>
-            <VBox layoutX="2.0" layoutY="168.0" prefHeight="157.0" prefWidth="802.0">
-               <children>
-                  <HBox alignment="CENTER" prefHeight="60.0" prefWidth="800.0">
-                     <children>
-                        <Separator layoutX="170.0" layoutY="10.0" orientation="VERTICAL" prefHeight="73.0" prefWidth="59.0" />
-                        <Button fx:id="btnCompetencias" mnemonicParsing="false" onAction="#escucharClickCompetencias" prefHeight="70.0" prefWidth="150.0" text="Competencias" textAlignment="CENTER">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Separator orientation="VERTICAL" prefHeight="58.0" prefWidth="59.0" />
-                        <Button fx:id="btnPuestos" mnemonicParsing="false" onAction="#escucharClickPuestos" prefHeight="70.0" prefWidth="150.0" text="Puestos" textAlignment="CENTER">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Separator layoutX="229.0" layoutY="10.0" orientation="VERTICAL" prefHeight="107.0" prefWidth="59.0" />
-                        <Button fx:id="btnFactores" layoutX="285.0" layoutY="10.0" mnemonicParsing="false" prefHeight="70.0" prefWidth="150.0" text="Factores" textAlignment="CENTER">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Separator layoutX="445.0" layoutY="10.0" orientation="VERTICAL" prefHeight="107.0" prefWidth="59.0" />
-                     </children>
-                  </HBox>
-                  <Separator prefHeight="22.0" prefWidth="802.0" />
-                  <HBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="60.0" prefWidth="800.0">
-                     <children>
-                        <Separator layoutX="170.0" layoutY="10.0" orientation="VERTICAL" prefHeight="74.0" prefWidth="59.0" />
-                        <Button fx:id="btnPreguntas" mnemonicParsing="false" prefHeight="70.0" prefWidth="150.0" text="Preguntas" textAlignment="CENTER">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Separator orientation="VERTICAL" prefHeight="107.0" prefWidth="59.0" />
-                        <Button fx:id="btnOpcionesDeRespuestas" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="70.0" prefWidth="150.0" text="Opciones">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Separator layoutX="229.0" layoutY="10.0" orientation="VERTICAL" prefHeight="107.0" prefWidth="59.0" />
-                     </children>
-                  </HBox>
-               </children>
+<BorderPane stylesheets="@PantallaPrincipal.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.prueba.pruebatp.boundary.PantallaPrincipalController">
+
+    <!-- 1. Encabezado Superior -->
+    <top>
+        <HBox styleClass="header-bar">
+            <Label text="⚡ Capit@l Humano — Sistema de Evaluación de Perfiles" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="user-container" spacing="10">
+                <Label text="CONSULTOR" styleClass="role-label"/>
+                <Label text="JH" styleClass="avatar-circle"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- 2. Menú Lateral Izquierdo -->
+    <left>
+        <VBox styleClass="sidebar" spacing="12" prefWidth="210">
+            <Label text="GESTIÓN" styleClass="sidebar-section-title"/>
+            <Button text="Inicio" styleClass="sidebar-btn, sidebar-btn-active"/>
+            <Button text="Candidatos" styleClass="sidebar-btn"/>
+            <Button text="Puestos" styleClass="sidebar-btn"/>
+
+            <Label text="CONTENIDO" styleClass="sidebar-section-title"/>
+            <Button text="Competencias" styleClass="sidebar-btn"/>
+            <Button text="Factores" styleClass="sidebar-btn"/>
+            <Button text="Preguntas" styleClass="sidebar-btn"/>
+            <Button text="Opciones resp." styleClass="sidebar-btn"/>
+        </VBox>
+    </left>
+
+    <!-- 3. Área Central (Tarjetas y Casos de Uso) -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox styleClass="content-area" spacing="20">
+                
+                <!-- Saludo -->
+                <VBox spacing="4">
+                    <Label text="Bienvenido, Joaquín Hernández" styleClass="welcome-title"/>
+                    <Label text="Seleccione una opción para comenzar a trabajar." styleClass="welcome-subtitle"/>
+                </VBox>
+
+                <!-- Sección: Candidatos y Evaluaciones -->
+                <Label text="CANDIDATOS Y EVALUACIONES" styleClass="section-header"/>
+                
+                <GridPane hgap="15" vgap="15">
+                    <!-- Tarjeta 1: Candidatos (CU006) -->
+                    <HBox styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <StackPane styleClass="card-icon-bg">
+                            <Label text="📇" styleClass="card-icon"/>
+                        </StackPane>
+                        <VBox spacing="3">
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Candidatos" styleClass="card-title"/>
+                                <Label text="CU006" styleClass="badge"/>
+                            </HBox>
+                            <Label text="Importar candidatos" styleClass="card-desc"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Tarjeta 2: Evaluar candidatos (CU025) -->
+                    <HBox styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <StackPane styleClass="card-icon-bg">
+                            <Label text="📝" styleClass="card-icon"/>
+                        </StackPane>
+                        <VBox spacing="3">
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Evaluar candidatos" styleClass="card-title"/>
+                                <Label text="CU025" styleClass="badge"/>
+                            </HBox>
+                            <Label text="Asignar cuestionarios" styleClass="card-desc"/>
+                        </VBox>
+                    </HBox>
+                </GridPane>
+
             </VBox>
-            <Label layoutX="27.0" layoutY="329.0" prefHeight="26.0" prefWidth="251.0" text="CANDIDATOS Y EVALUACIONES">
-               <font>
-                  <Font size="17.0" />
-               </font>
-            </Label>
-            <VBox layoutX="3.0" layoutY="375.0" prefHeight="86.0" prefWidth="802.0">
-               <children>
-                  <HBox alignment="CENTER" prefHeight="60.0" prefWidth="800.0">
-                     <children>
-                        <Separator layoutX="170.0" layoutY="10.0" orientation="VERTICAL" prefHeight="73.0" prefWidth="59.0" />
-                        <Button fx:id="btnImportarCandidatos" mnemonicParsing="false" prefHeight="70.0" prefWidth="150.0" text="Importar Candidatos" textAlignment="CENTER">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Separator orientation="VERTICAL" prefHeight="58.0" prefWidth="59.0" />
-                        <Button fx:id="btnEvaluarCandidatos" mnemonicParsing="false" prefHeight="70.0" prefWidth="150.0" text="Evaluar Candidatos" textAlignment="CENTER">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Separator layoutX="229.0" layoutY="10.0" orientation="VERTICAL" prefHeight="107.0" prefWidth="59.0" />
-                        <Button fx:id="btnExportarResultados" layoutX="285.0" layoutY="10.0" mnemonicParsing="false" prefHeight="70.0" prefWidth="150.0" text="Exportar Resultados" textAlignment="CENTER">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Separator layoutX="445.0" layoutY="10.0" orientation="VERTICAL" prefHeight="107.0" prefWidth="59.0" />
-                     </children>
-                  </HBox>
-                  <Separator prefHeight="22.0" prefWidth="802.0" />
-               </children>
-            </VBox>
-         </children>
-      </AnchorPane>
-   </children>
-</StackPane>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -31,7 +31,7 @@ public class Evaluacion {
     private LocalTime horaCreacion;
 
 
-    @OneToMany(mappedBy = "evaluacion", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "evaluacion", cascade = CascadeType.ALL, orphanRemoval = true ,fetch = FetchType.LAZY)
     private List<Cuestionario> cuestionarios = new ArrayList<Cuestionario>();
 
     @ManyToOne(fetch = FetchType.LAZY)

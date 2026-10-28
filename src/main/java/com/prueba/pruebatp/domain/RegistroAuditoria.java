@@ -19,7 +19,7 @@ public class RegistroAuditoria {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idRegistro")
-    private Integer idRegistro;
+    private int idRegistro;
 
     @Column(name = "fecha", nullable = false)
     private LocalDate fecha;
@@ -38,6 +38,6 @@ public class RegistroAuditoria {
 
     //usuario que realizó la accion
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_usuario", nullable = true)
+    @JoinColumn(name = "idUsuario", nullable = true)
     private Usuario usuario;
 }
