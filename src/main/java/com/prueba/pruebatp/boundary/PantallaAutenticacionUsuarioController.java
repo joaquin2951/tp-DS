@@ -88,6 +88,7 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
             // Estilos activos para botones superiores
             btnRealizarCuestionario.getStyleClass().add("mode-btn-active");
             btnIngresarUsuarioConsultor.getStyleClass().remove("mode-btn-active");
+            //btnIngresarUsuarioConsultor.getStyleClass().remove("mode-btn-active");
         }else if(modoDeLogueo == TipoDeLogueo.CONSULTOR){
             panelConsultor.setVisible(true);
             panelConsultor.setManaged(true);

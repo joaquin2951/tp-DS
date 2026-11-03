@@ -25,7 +25,7 @@
 
                 <!-- Botones de Selector de Modo (Consultor / Candidato) -->
                 <HBox spacing="8" styleClass="mode-selector">
-                    <Button fx:id="btnIngresarUsuarioConsultor" onAction="#escucharClickIngresarUsuarioConsultor" styleClass="mode-btn, mode-btn-active" text="Consultor / Admin" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnIngresarUsuarioConsultor" onAction="#escucharClickIngresarUsuarioConsultor" styleClass="mode-btn" text="Consultor / Admin" HBox.hgrow="ALWAYS" />
                     <Button fx:id="btnRealizarCuestionario" onAction="#escucharClickRealizarCuestionario" styleClass="mode-btn" text="Candidato" HBox.hgrow="ALWAYS" />
                 </HBox>
 

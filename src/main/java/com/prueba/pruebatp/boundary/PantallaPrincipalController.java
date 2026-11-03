@@ -4,8 +4,14 @@ package com.prueba.pruebatp.boundary;
 import com.prueba.pruebatp.DTO.sesion.SesionActual;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.stage.Stage;
+import org.apache.tomcat.util.file.ConfigFileLoader;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Component;
 import com.prueba.pruebatp.services.GestorDePuestos;
 
@@ -23,6 +29,9 @@ public class PantallaPrincipalController {
     @FXML private Button btnExportarResultados;
 
     @Autowired
+    private ConfigurableApplicationContext springContext;
+
+    @Autowired
     private GestorDePuestos gestorDePuestos;// Spring inyecta el gestor
     @Autowired
     private SesionActual sesionActual;
@@ -38,4 +47,20 @@ public class PantallaPrincipalController {
     @FXML
     public void escucharClickCompetencias(ActionEvent actionEvent) {
     }
+
+    @FXML
+    public void escucharClickPreguntas(ActionEvent actionEvent){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/PantallaBusquedaPregunta.fxml"));
+            loader.setControllerFactory(springContext::getBean);
+            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(loader.load()));
+            stage.setTitle("Capital Humano - Gestor de Preguntas (CU020)");
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
 }

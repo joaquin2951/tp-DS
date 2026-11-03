@@ -3,79 +3,85 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane stylesheets="@PantallaPrincipal.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.prueba.pruebatp.boundary.PantallaPrincipalController">
+<BorderPane stylesheets="@PantallaPrincipal.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.prueba.pruebatp.boundary.PantallaPrincipalController">
 
     <!-- 1. Encabezado Superior -->
     <top>
         <HBox styleClass="header-bar">
-            <Label text="⚡ Capit@l Humano — Sistema de Evaluación de Perfiles" styleClass="header-title"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <HBox styleClass="user-container" spacing="10">
-                <Label text="CONSULTOR" styleClass="role-label"/>
-                <Label text="JH" styleClass="avatar-circle"/>
+            <Label styleClass="header-title" text="⚡ Capit@l Humano — Sistema de Evaluación de Perfiles" />
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox spacing="10" styleClass="user-container">
+                <Label styleClass="role-label" text="CONSULTOR" />
+                <Label styleClass="avatar-circle" text="JH" />
             </HBox>
         </HBox>
     </top>
 
     <!-- 2. Menú Lateral Izquierdo -->
     <left>
-        <VBox styleClass="sidebar" spacing="12" prefWidth="210">
-            <Label text="GESTIÓN" styleClass="sidebar-section-title"/>
-            <Button text="Inicio" styleClass="sidebar-btn, sidebar-btn-active"/>
-            <Button text="Candidatos" styleClass="sidebar-btn"/>
-            <Button text="Puestos" styleClass="sidebar-btn"/>
+        <VBox prefWidth="210" spacing="12" styleClass="sidebar">
+            <Label styleClass="sidebar-section-title" text="GESTIÓN" />
+            <Button styleClass="sidebar-btn, sidebar-btn-active" text="Inicio" />
+            <Button styleClass="sidebar-btn" text="Candidatos" />
+            <Button styleClass="sidebar-btn" text="Puestos" />
 
-            <Label text="CONTENIDO" styleClass="sidebar-section-title"/>
-            <Button text="Competencias" styleClass="sidebar-btn"/>
-            <Button text="Factores" styleClass="sidebar-btn"/>
-            <Button text="Preguntas" styleClass="sidebar-btn"/>
-            <Button text="Opciones resp." styleClass="sidebar-btn"/>
+            <Label styleClass="sidebar-section-title" text="CONTENIDO" />
+            <Button styleClass="sidebar-btn" text="Competencias" />
+            <Button styleClass="sidebar-btn" text="Factores" />
+            <Button onAction="#escucharClickPreguntas" styleClass="sidebar-btn" text="Preguntas" />
+            <Button styleClass="sidebar-btn" text="Opciones resp." />
         </VBox>
     </left>
 
     <!-- 3. Área Central (Tarjetas y Casos de Uso) -->
     <center>
         <ScrollPane fitToWidth="true" styleClass="main-scroll">
-            <VBox styleClass="content-area" spacing="20">
+            <VBox spacing="20" styleClass="content-area">
                 
                 <!-- Saludo -->
                 <VBox spacing="4">
-                    <Label text="Bienvenido, Joaquín Hernández" styleClass="welcome-title"/>
-                    <Label text="Seleccione una opción para comenzar a trabajar." styleClass="welcome-subtitle"/>
+                    <Label styleClass="welcome-title" text="Bienvenido, Joaquín Hernández" />
+                    <Label styleClass="welcome-subtitle" text="Seleccione una opción para comenzar a trabajar." />
                 </VBox>
 
                 <!-- Sección: Candidatos y Evaluaciones -->
-                <Label text="CANDIDATOS Y EVALUACIONES" styleClass="section-header"/>
+                <Label styleClass="section-header" text="CANDIDATOS Y EVALUACIONES" />
                 
                 <GridPane hgap="15" vgap="15">
                     <!-- Tarjeta 1: Candidatos (CU006) -->
                     <HBox styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0">
                         <StackPane styleClass="card-icon-bg">
-                            <Label text="📇" styleClass="card-icon"/>
+                            <Label styleClass="card-icon" text="📇" />
                         </StackPane>
                         <VBox spacing="3">
-                            <HBox spacing="8" alignment="CENTER_LEFT">
-                                <Label text="Candidatos" styleClass="card-title"/>
-                                <Label text="CU006" styleClass="badge"/>
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label styleClass="card-title" text="Candidatos" />
+                                <Label styleClass="badge" text="CU006" />
                             </HBox>
-                            <Label text="Importar candidatos" styleClass="card-desc"/>
+                            <Label styleClass="card-desc" text="Importar candidatos" />
                         </VBox>
                     </HBox>
 
                     <!-- Tarjeta 2: Evaluar candidatos (CU025) -->
                     <HBox styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="0">
                         <StackPane styleClass="card-icon-bg">
-                            <Label text="📝" styleClass="card-icon"/>
+                            <Label styleClass="card-icon" text="📝" />
                         </StackPane>
                         <VBox spacing="3">
-                            <HBox spacing="8" alignment="CENTER_LEFT">
-                                <Label text="Evaluar candidatos" styleClass="card-title"/>
-                                <Label text="CU025" styleClass="badge"/>
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label styleClass="card-title" text="Evaluar candidatos" />
+                                <Label styleClass="badge" text="CU025" />
                             </HBox>
-                            <Label text="Asignar cuestionarios" styleClass="card-desc"/>
+                            <Label styleClass="card-desc" text="Asignar cuestionarios" />
                         </VBox>
                     </HBox>
+               <columnConstraints>
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
 
             </VBox>
