@@ -12,7 +12,7 @@
             <Region HBox.hgrow="ALWAYS" />
             <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CONSULTOR" />
-                <Label styleClass="avatar-circle" text="JH" />
+                <Label fx:id="lblAvatar" styleClass="avatar-circle" text="--" />
             </HBox>
         </HBox>
     </top>
@@ -45,7 +45,7 @@
                         <!-- Filtro Competencia -->
                         <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
                             <Label styleClass="field-label" text="Competencia:" />
-                            <ComboBox fx:id="drpCompetencia" maxWidth="Infinity" promptText="Seleccionar..." styleClass="custom-combo" />
+                            <ComboBox fx:id="drpCompetencia" maxWidth="Infinity" onAction="#escucharCambioCompetencia" promptText="Seleccionar..." styleClass="custom-combo" />
                         </VBox>
 
                         <!-- Filtro Factor -->

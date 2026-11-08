@@ -147,13 +147,16 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
         }
     }
 
-    // CU026 (Completar Cuestionario) se implementa en un paso posterior.
+    // CU026: el candidato autenticado pasa a la pantalla de instrucciones del cuestionario
     private void abrirPantallaCuestionario(CandidatoDTO candidato) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Ingreso correcto");
-        alert.setHeaderText("Bienvenido/a, " + candidato.getNombre() + " " + candidato.getApellido());
-        alert.setContentText("La pantalla del cuestionario (CU026) todavía no está implementada.");
-        alert.showAndWait();
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaCuestionarioInstrucciones.fxml",
+                    "Capital Humano - Cuestionario (CU026)", btnIngresar,
+                    (PantallaCuestionarioInstruccionesController pantalla) -> pantalla.inicializar(candidato.getLegajo()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarPopUpMensajeError("No se pudo abrir la pantalla del cuestionario");
+        }
     }
 
     public void mostrarPopUpMensajeError(String error) {

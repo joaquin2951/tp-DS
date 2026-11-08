@@ -192,3 +192,44 @@
     -fx-background-color: #30363d;
     -fx-text-fill: #ffffff;
 }
+
+/* --- Desplegables: texto claro en el valor elegido y en la lista --- */
+.custom-combo .list-cell {
+    -fx-text-fill: #e6edf3;
+    -fx-background-color: transparent;
+}
+.combo-box-popup .list-view {
+    -fx-background-color: #161b22;
+    -fx-border-color: #30363d;
+}
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #161b22;
+    -fx-text-fill: #e6edf3;
+    -fx-padding: 8px 10px;
+}
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: #21262d;
+    -fx-text-fill: #ffffff;
+}
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #1f6feb;
+    -fx-text-fill: #ffffff;
+}
+.custom-combo .arrow { -fx-background-color: #8b949e; }
+
+/* --- Tabla: el color del texto va en la celda, no en la fila --- */
+.custom-table .table-cell {
+    -fx-text-fill: #e6edf3;
+    -fx-alignment: center-left;
+}
+.custom-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+.custom-table .table-cell .text-field {
+    -fx-background-color: #0d1117;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #58a6ff;
+}
+.custom-table .radio-button:selected .dot {
+    -fx-background-color: #1f6feb;
+}

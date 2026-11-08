@@ -16,6 +16,8 @@ public interface ICuestionarioDAO extends JpaRepository<Cuestionario, Integer> {
 
     default void modificar(Cuestionario cuestionario) { save(cuestionario); }
 
+    boolean existsByClaveAcceso(String claveAcceso);
+
     default Optional<Cuestionario> buscarPorId(int idCuestionario) { return findById(idCuestionario); }
 
     @Query("""

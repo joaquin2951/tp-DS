@@ -96,7 +96,14 @@ public class PantallaPrincipalController implements Initializable {
 
     @FXML
     public void escucharClickEvaluarCandidatos() {
-        mostrarEnConstruccion("CU025 - Evaluar Candidatos");
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaCandidato.fxml",
+                    "Capital Humano - Evaluar Candidatos (CU025)", lblBienvenida,
+                    (PantallaBusquedaCandidatoController pantalla) -> pantalla.inicializar());
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla de evaluación de candidatos");
+        }
     }
 
     @FXML
