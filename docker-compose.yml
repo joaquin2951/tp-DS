@@ -1,0 +1,36 @@
+# Base de datos PostgreSQL para Capit@l Humano
+#   Levantar:   docker compose up -d
+#   Ver estado: docker compose ps
+#   Apagar:     docker compose down        (conserva los datos)
+#   Reiniciar de cero: docker compose down -v
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: capitalhumano-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: capitalhumano
+      POSTGRES_USER: capital
+      POSTGRES_PASSWORD: capital
+    ports:
+      - "5432:5432"
+    volumes:
+      - capitalhumano-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U capital -d capitalhumano"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Opcional, para mostrar las tablas en la demo:  docker compose --profile tools up -d
+  # Entrar en http://localhost:8081  (sistema: PostgreSQL, servidor: db, usuario/clave: capital)
+  adminer:
+    image: adminer
+    profiles: ["tools"]
+    ports:
+      - "8081:8080"
+    depends_on:
+      - db
+
+volumes:
+  capitalhumano-data:
