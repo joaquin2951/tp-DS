@@ -12,7 +12,7 @@
             <Region HBox.hgrow="ALWAYS" />
             <HBox spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CONSULTOR" />
-                <Label styleClass="avatar-circle" text="JH" />
+                <Label fx:id="lblAvatar" styleClass="avatar-circle" text="--" />
             </HBox>
         </HBox>
     </top>
@@ -22,14 +22,16 @@
         <VBox prefWidth="210" spacing="12" styleClass="sidebar">
             <Label styleClass="sidebar-section-title" text="GESTIÓN" />
             <Button styleClass="sidebar-btn, sidebar-btn-active" text="Inicio" />
-            <Button styleClass="sidebar-btn" text="Candidatos" />
-            <Button styleClass="sidebar-btn" text="Puestos" />
+            <Button fx:id="btnPuestos" onAction="#escucharClickPuestos" styleClass="sidebar-btn" text="Puestos" />
 
             <Label styleClass="sidebar-section-title" text="CONTENIDO" />
-            <Button styleClass="sidebar-btn" text="Competencias" />
-            <Button styleClass="sidebar-btn" text="Factores" />
-            <Button onAction="#escucharClickPreguntas" styleClass="sidebar-btn" text="Preguntas" />
-            <Button styleClass="sidebar-btn" text="Opciones resp." />
+            <Button fx:id="btnCompetencias" onAction="#escucharClickCompetencias" styleClass="sidebar-btn" text="Competencias" />
+            <Button fx:id="btnFactores" onAction="#escucharClickFactores" styleClass="sidebar-btn" text="Factores" />
+            <Button fx:id="btnPreguntas" onAction="#escucharClickPreguntas" styleClass="sidebar-btn" text="Preguntas" />
+            <Button fx:id="btnOpcionesDeRespuestas" onAction="#escucharClickOpcionesDeRespuestas" styleClass="sidebar-btn" text="Opciones resp." />
+
+            <Region VBox.vgrow="ALWAYS" />
+            <Button fx:id="btnSalir" onAction="#escucharClickSalir" styleClass="sidebar-btn" text="Salir" />
         </VBox>
     </left>
 
@@ -40,39 +42,47 @@
                 
                 <!-- Saludo -->
                 <VBox spacing="4">
-                    <Label styleClass="welcome-title" text="Bienvenido, Joaquín Hernández" />
+                    <Label fx:id="lblBienvenida" styleClass="welcome-title" text="Bienvenido" />
                     <Label styleClass="welcome-subtitle" text="Seleccione una opción para comenzar a trabajar." />
                 </VBox>
 
                 <!-- Sección: Candidatos y Evaluaciones -->
-                <Label styleClass="section-header" text="CANDIDATOS Y EVALUACIONES" />
+                <Label styleClass="section-header" text="EVALUACIONES Y REPORTES" />
                 
                 <GridPane hgap="15" vgap="15">
-                    <!-- Tarjeta 1: Candidatos (CU006) -->
-                    <HBox styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                        <StackPane styleClass="card-icon-bg">
-                            <Label styleClass="card-icon" text="📇" />
-                        </StackPane>
-                        <VBox spacing="3">
-                            <HBox alignment="CENTER_LEFT" spacing="8">
-                                <Label styleClass="card-title" text="Candidatos" />
-                                <Label styleClass="badge" text="CU006" />
-                            </HBox>
-                            <Label styleClass="card-desc" text="Importar candidatos" />
-                        </VBox>
-                    </HBox>
-
-                    <!-- Tarjeta 2: Evaluar candidatos (CU025) -->
-                    <HBox styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <HBox fx:id="btnEvaluarCandidatos" onMouseClicked="#escucharClickEvaluarCandidatos" style="-fx-cursor: hand;" styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0">
                         <StackPane styleClass="card-icon-bg">
                             <Label styleClass="card-icon" text="📝" />
                         </StackPane>
                         <VBox spacing="3">
                             <HBox alignment="CENTER_LEFT" spacing="8">
                                 <Label styleClass="card-title" text="Evaluar candidatos" />
-                                <Label styleClass="badge" text="CU025" />
+                            <Label styleClass="badge" text="CU025" />
                             </HBox>
                             <Label styleClass="card-desc" text="Asignar cuestionarios" />
+                        </VBox>
+                    </HBox>
+                    <HBox fx:id="btnOrdenDeMeritos" onMouseClicked="#escucharClickOrdenDeMeritos" style="-fx-cursor: hand;" styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <StackPane styleClass="card-icon-bg">
+                            <Label styleClass="card-icon" text="🏆" />
+                        </StackPane>
+                        <VBox spacing="3">
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label styleClass="card-title" text="Orden de mérito" />
+                            <Label styleClass="badge" text="CU028" />
+                            </HBox>
+                            <Label styleClass="card-desc" text="Emitir el ranking de un puesto" />
+                        </VBox>
+                    </HBox>
+                    <HBox fx:id="btnReporteComparativo" onMouseClicked="#escucharClickReporteComparativo" style="-fx-cursor: hand;" styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <StackPane styleClass="card-icon-bg">
+                            <Label styleClass="card-icon" text="📊" />
+                        </StackPane>
+                        <VBox spacing="3">
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label styleClass="card-title" text="Reporte comparativo" />
+                            </HBox>
+                            <Label styleClass="card-desc" text="Comparar candidatos" />
                         </VBox>
                     </HBox>
                <columnConstraints>
@@ -80,6 +90,7 @@
                   <ColumnConstraints />
                </columnConstraints>
                <rowConstraints>
+                  <RowConstraints />
                   <RowConstraints />
                </rowConstraints>
                 </GridPane>

@@ -1,36 +1,36 @@
 package com.prueba.pruebatp.boundary;
 
-import com.prueba.pruebatp.DTO.auth.ResultadoAutenticacionDTO;
-import com.prueba.pruebatp.DTO.auth.SolicitudAutenticacionDTO;
+import com.prueba.pruebatp.DTO.CandidatoDTO;
+import com.prueba.pruebatp.DTO.UsuarioDTO;
 import com.prueba.pruebatp.DTO.sesion.SesionActual;
 import com.prueba.pruebatp.enums.TipoDeLogueo;
 import com.prueba.pruebatp.services.GestorDeAutenticacion;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Component;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
-@Component //@Component para que Spring pueda inyectarle dependencias
+@Component // para que Spring pueda inyectarle dependencias
 public class PantallaAutenticacionUsuarioController implements Initializable {
 
+    private static final String ESTILO_MODO_ACTIVO = "mode-btn-active";
 
     @Autowired
     private SesionActual sesionActual;
     @Autowired
     private GestorDeAutenticacion gestorDeAutenticacion;
-
     @Autowired
-    private ConfigurableApplicationContext springContext;
+    private NavegadorPantallas navegador;
 
     @FXML private VBox panelAcciones;
 
@@ -39,7 +39,7 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
     @FXML private PasswordField txtContrasenia;
 
     @FXML private VBox panelCandidato;
-    @FXML private ComboBox drpTipoDocumento;
+    @FXML private ComboBox<String> drpTipoDocumento;
     @FXML private TextField txtNroDocumento;
     @FXML private PasswordField txtClaveAcceso;
 
@@ -47,209 +47,127 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
     @FXML private Button btnRealizarCuestionario;
     @FXML private Button btnIngresar;
     @FXML private Button btnCancelar;
-    @FXML private TipoDeLogueo modoDeLogueo;
 
+    private TipoDeLogueo modoDeLogueo;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
-        if (drpTipoDocumento != null) {
-            drpTipoDocumento.getItems().addAll("DNI", "LE", "LC", "PP");
-            drpTipoDocumento.setValue("DNI");
-        }
+        drpTipoDocumento.getItems().addAll("DNI", "LE", "LC", "PP");
+        drpTipoDocumento.setValue("DNI");
 
         // Estado por defecto al abrir la ventana: Consultor seleccionado
-        modoDeLogueo = TipoDeLogueo.CONSULTOR;
-        mostrarPanel(modoDeLogueo);
+        inicializarFormularioLogin(TipoDeLogueo.CONSULTOR);
+    }
+
+    public void inicializarFormularioLogin(TipoDeLogueo modo) {
+        this.modoDeLogueo = modo;
+        boolean esCandidato = modo == TipoDeLogueo.CANDIDATO;
+
+        panelCandidato.setVisible(esCandidato);
+        panelCandidato.setManaged(esCandidato);
+        panelConsultor.setVisible(!esCandidato);
+        panelConsultor.setManaged(!esCandidato);
+
+        marcarModoActivo(esCandidato ? btnRealizarCuestionario : btnIngresarUsuarioConsultor,
+                esCandidato ? btnIngresarUsuarioConsultor : btnRealizarCuestionario);
+        limpiarCampos();
+    }
+
+    private void marcarModoActivo(Button activo, Button inactivo) {
+        if (!activo.getStyleClass().contains(ESTILO_MODO_ACTIVO)) {
+            activo.getStyleClass().add(ESTILO_MODO_ACTIVO);
+        }
+        inactivo.getStyleClass().remove(ESTILO_MODO_ACTIVO);
     }
 
     @FXML
-    public void escucharClickIngresarUsuarioConsultor(ActionEvent actionEvent) {
-        modoDeLogueo = TipoDeLogueo.CONSULTOR;
-        mostrarPanel(modoDeLogueo);
+    public void escucharClickIngresarUsuarioConsultor() {
+        inicializarFormularioLogin(TipoDeLogueo.CONSULTOR);
+    }
+
+    @FXML
+    public void escucharClickRealizarCuestionario() {
+        inicializarFormularioLogin(TipoDeLogueo.CANDIDATO);
+    }
+
+    @FXML
+    public void escucharClickCancelar() {
         limpiarCampos();
     }
 
     @FXML
-    public void escucharClickRealizarCuestionario(ActionEvent actionEvent) {
-        modoDeLogueo = TipoDeLogueo.CANDIDATO;
-        mostrarPanel(modoDeLogueo);
-        limpiarCampos();
+    public void escucharClickIngresar() {
+        if (modoDeLogueo == TipoDeLogueo.CANDIDATO) {
+            ingresarComoCandidato();
+        } else {
+            ingresarComoConsultor();
+        }
     }
 
-    @FXML
-    public void mostrarPanel(TipoDeLogueo modoDeLogueo){
+    private void ingresarComoConsultor() {
+        String nombreUsuario = txtNombreUsuario.getText().trim();
+        String contrasenia = txtContrasenia.getText();
 
-        if(modoDeLogueo == TipoDeLogueo.CANDIDATO){
-            panelCandidato.setVisible(true);
-            panelCandidato.setManaged(true);
-            panelConsultor.setVisible(false);
-            panelConsultor.setManaged(false);
-            // Estilos activos para botones superiores
-            btnRealizarCuestionario.getStyleClass().add("mode-btn-active");
-            btnIngresarUsuarioConsultor.getStyleClass().remove("mode-btn-active");
-            //btnIngresarUsuarioConsultor.getStyleClass().remove("mode-btn-active");
-        }else if(modoDeLogueo == TipoDeLogueo.CONSULTOR){
-            panelConsultor.setVisible(true);
-            panelConsultor.setManaged(true);
-            panelCandidato.setVisible(false);
-            panelCandidato.setManaged(false);
-
-            // Estilos activos para botones superiores
-            btnIngresarUsuarioConsultor.getStyleClass().add("mode-btn-active");
-            btnRealizarCuestionario.getStyleClass().remove("mode-btn-active");
+        if (nombreUsuario.isEmpty() || contrasenia.isEmpty()) {
+            mostrarPopUpMensajeError("Se deben completar todos los campos");
+            return;
         }
 
-        //btnIngresar.setVisible(true);
-        //btnCancelar.setVisible(true);
-        //btnIngresarUsuarioConsultor.setVisible(false);
-        //btnRealizarCuestionario.setVisible(false);
+        try {
+            UsuarioDTO usuario = gestorDeAutenticacion.autenticarConsultor(nombreUsuario, contrasenia);
+            sesionActual.setUsuarioLogueado(usuario);
+            navegador.abrirEnNuevaVentana("/fxml/PantallaPrincipal.fxml",
+                    "Capital Humano - Panel Principal", btnIngresar);
+        } catch (IllegalArgumentException e) {
+            mostrarPopUpMensajeError(e.getMessage());
+            limpiarCampos();
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarPopUpMensajeError("No se pudo abrir la pantalla principal");
+        }
     }
 
-    @FXML
-    public void ocultarPanel(TipoDeLogueo modoDeLogueo){
-        panelCandidato.setVisible(false);
-        panelCandidato.setManaged(false);
+    private void ingresarComoCandidato() {
+        String tipoDoc = drpTipoDocumento.getValue();
+        String nroDoc = txtNroDocumento.getText().trim();
+        String clave = txtClaveAcceso.getText();
 
-        panelConsultor.setVisible(false);
-        panelConsultor.setManaged(false);
-
-        panelAcciones.setVisible(false);
-        panelAcciones.setManaged(false);
-
-        // Volver a mostrar los botones principales de selección
-        btnRealizarCuestionario.setVisible(true);
-        btnRealizarCuestionario.setManaged(true);
-        btnIngresarUsuarioConsultor.setVisible(true);
-        btnIngresarUsuarioConsultor.setManaged(true);
-
-        limpiarCampos();
-        /*
-        if(modoDeLogueo == TipoDeLogueo.CANDIDATO){
-            panelCandidato.setVisible(false);
-        }else if(modoDeLogueo == TipoDeLogueo.CONSULTOR){
-            panelConsultor.setVisible(false);
+        if (tipoDoc == null || nroDoc.isEmpty() || clave.isEmpty()) {
+            mostrarPopUpMensajeError("Se deben completar todos los campos");
+            return;
         }
 
-        btnIngresar.setVisible(false);
-        btnCancelar.setVisible(false);
-        btnRealizarCuestionario.setVisible(true);
-        btnIngresarUsuarioConsultor.setVisible(true);
-        limpiarCampos();
-        */
-
+        try {
+            CandidatoDTO candidato = gestorDeAutenticacion.autenticarCandidato(tipoDoc, nroDoc, clave);
+            sesionActual.setCandidatoLogueado(candidato);
+            abrirPantallaCuestionario(candidato);
+        } catch (IllegalArgumentException e) {
+            mostrarPopUpMensajeError(e.getMessage());
+            limpiarCampos();
+        }
     }
 
-    @FXML
-    public void limpiarCampos(){
+    // CU026 (Completar Cuestionario) se implementa en un paso posterior.
+    private void abrirPantallaCuestionario(CandidatoDTO candidato) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Ingreso correcto");
+        alert.setHeaderText("Bienvenido/a, " + candidato.getNombre() + " " + candidato.getApellido());
+        alert.setContentText("La pantalla del cuestionario (CU026) todavía no está implementada.");
+        alert.showAndWait();
+    }
+
+    public void mostrarPopUpMensajeError(String error) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Error al ingresar");
+        alert.setContentText(error);
+        alert.showAndWait();
+    }
+
+    private void limpiarCampos() {
         txtClaveAcceso.clear();
         txtContrasenia.clear();
         txtNombreUsuario.clear();
         txtNroDocumento.clear();
     }
-
-    public void escucharClickCancelar(ActionEvent actionEvent) {
-        //ocultarPanel(modoDeLogueo);
-        limpiarCampos();
-    }
-
-    public void escucharClickIngresar(ActionEvent actionEvent) {
-
-        if(modoDeLogueo == TipoDeLogueo.CANDIDATO){
-            String tipoDoc = drpTipoDocumento.getValue().toString();
-            String nroDoc = txtNroDocumento.getText();
-            String claveAcceso = txtClaveAcceso.getText();
-            //System.out.println(tipoDoc + ":"+nroDoc+":"+claveAcceso);
-
-            if(tipoDoc == null || nroDoc.isEmpty() || claveAcceso.isEmpty()){
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error");
-                alert.setHeaderText("Error - Campos incompletos");
-                alert.setContentText("Se deben completar todos los campos");
-                alert.showAndWait();
-            }else{
-                SolicitudAutenticacionDTO solicitudAutenticacionDTO = new SolicitudAutenticacionDTO();
-                solicitudAutenticacionDTO.setTipoDocumento(tipoDoc);
-                solicitudAutenticacionDTO.setNroDocumento(nroDoc);
-                solicitudAutenticacionDTO.setClaveAcceso(claveAcceso);
-
-                try{
-                    ResultadoAutenticacionDTO resultadoAutenticacionDTO = gestorDeAutenticacion.autenticarCandidato(solicitudAutenticacionDTO);
-                    // Autenticación exitosa: abrimos la pantalla Cuestionario
-                    sesionActual.setUsuarioLogueado(resultadoAutenticacionDTO);
-                    abrirPantallaCuestionario();
-                } catch (IllegalArgumentException e) {
-                    Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setTitle("Error");
-                    alert.setHeaderText("Error al ingresar al Cuestionario");
-                    alert.setContentText("....");
-                    alert.showAndWait();
-                    limpiarCampos();
-                }
-
-            }
-
-
-        }else if(modoDeLogueo == TipoDeLogueo.CONSULTOR){
-
-            String nombreUsuario = txtNombreUsuario.getText();
-            String contrasenia = txtContrasenia.getText();
-
-
-            if(nombreUsuario.isEmpty() || contrasenia.isEmpty()){
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error");
-                alert.setHeaderText("Error - Campos incompletos");
-                alert.setContentText("Se deben completar todos los campos");
-                alert.showAndWait();
-            }else{
-                SolicitudAutenticacionDTO solicitudAutenticacionDTO = new SolicitudAutenticacionDTO();
-                solicitudAutenticacionDTO.setNombreUsuario(nombreUsuario);
-                solicitudAutenticacionDTO.setContrasenia(contrasenia);
-
-                try{
-                    ResultadoAutenticacionDTO resultadoAutenticacionDTO = gestorDeAutenticacion.autenticarConsultor(solicitudAutenticacionDTO);
-                    sesionActual.setUsuarioLogueado(resultadoAutenticacionDTO);
-                    abrirPantallaPrincipal();
-                } catch (IllegalArgumentException e) {
-                    Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setTitle("Error");
-                    alert.setHeaderText("Error al iniciar sesión");
-                    alert.setContentText("Usuario o Contraseña inválidos");
-                    alert.showAndWait();
-                    limpiarCampos();
-                }
-
-            }
-        }
-    }
-
-    @FXML
-    public void abrirPantallaPrincipal(){
-        //System.out.println("pantalla princ");
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/PantallaPrincipal.fxml")
-            );
-            loader.setControllerFactory(springContext::getBean);
-            Stage stage = new Stage();
-            stage.setTitle("Capital Humano - Panel Principal");
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-            // Cerramos la pantalla de login
-            btnIngresar.getScene().getWindow().hide();
-        } catch (Exception e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Error al abrir Pantalla");
-            alert.setContentText("Pantalla Principal no disponible");
-            alert.showAndWait();
-        }
-    }
-
-    @FXML
-    public void abrirPantallaCuestionario(){
-        System.out.println("pantalla Cuest");
-    }
-
 }

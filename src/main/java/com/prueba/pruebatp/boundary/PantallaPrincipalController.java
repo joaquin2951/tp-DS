@@ -1,65 +1,127 @@
 package com.prueba.pruebatp.boundary;
 
-
+import com.prueba.pruebatp.DTO.UsuarioDTO;
 import com.prueba.pruebatp.DTO.sesion.SesionActual;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Component;
-import com.prueba.pruebatp.services.GestorDePuestos;
 
+import java.net.URL;
+import java.util.ResourceBundle;
 
-@Component  //@Component para que Spring pueda inyectarle dependencias
-public class PantallaPrincipalController {
+@Component // para que Spring pueda inyectarle dependencias
+public class PantallaPrincipalController implements Initializable {
 
+    @FXML private Label lblBienvenida;
+    @FXML private Label lblAvatar;
+
+    @FXML private Button btnSalir;
     @FXML private Button btnPuestos;
     @FXML private Button btnCompetencias;
     @FXML private Button btnFactores;
     @FXML private Button btnPreguntas;
     @FXML private Button btnOpcionesDeRespuestas;
-    @FXML private Button btnImportarCandidatos;
-    @FXML private Button btnEvaluarCandidatos;
-    @FXML private Button btnExportarResultados;
+    // En la pantalla estas tres opciones son tarjetas (HBox) clickeables
+    @FXML private HBox btnEvaluarCandidatos;
+    @FXML private HBox btnReporteComparativo;
+    @FXML private HBox btnOrdenDeMeritos;
 
-    @Autowired
-    private ConfigurableApplicationContext springContext;
-
-    @Autowired
-    private GestorDePuestos gestorDePuestos;// Spring inyecta el gestor
     @Autowired
     private SesionActual sesionActual;
+    @Autowired
+    private NavegadorPantallas navegador;
 
-    // en initialize() o cuando se necesite:
-    //ResultadoAutenticacionDTO usuario = sesionActual.getUsuarioLogueado();
-
-    @FXML
-    public void escucharClickPuestos(ActionEvent actionEvent) {
-        // abre la pantalla de búsqueda de puestos
-    }
-
-    @FXML
-    public void escucharClickCompetencias(ActionEvent actionEvent) {
-    }
-
-    @FXML
-    public void escucharClickPreguntas(ActionEvent actionEvent){
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/PantallaBusquedaPregunta.fxml"));
-            loader.setControllerFactory(springContext::getBean);
-            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.setTitle("Capital Humano - Gestor de Preguntas (CU020)");
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        UsuarioDTO usuario = sesionActual.getUsuarioLogueado();
+        if (usuario != null) {
+            lblBienvenida.setText("Bienvenido, " + usuario.getNombre() + " " + usuario.getApellido());
+            lblAvatar.setText(iniciales(usuario));
         }
     }
 
+    private String iniciales(UsuarioDTO u) {
+        String n = u.getNombre() == null || u.getNombre().isEmpty() ? "" : u.getNombre().substring(0, 1);
+        String a = u.getApellido() == null || u.getApellido().isEmpty() ? "" : u.getApellido().substring(0, 1);
+        return (n + a).toUpperCase();
+    }
 
+    @FXML
+    public void escucharClickSalir() {
+        sesionActual.cerrarSesion();
+        try {
+            navegador.abrirEnNuevaVentana("/fxml/PantallaAutenticacionUsuario.fxml",
+                    "Sistema de Evaluación de Candidatos", lblBienvenida);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo volver a la pantalla de ingreso");
+        }
+    }
+
+    @FXML
+    public void escucharClickPuestos() {
+        mostrarEnConstruccion("Gestionar Puestos");
+    }
+
+    @FXML
+    public void escucharClickCompetencias() {
+        mostrarEnConstruccion("Gestionar Competencias");
+    }
+
+    @FXML
+    public void escucharClickFactores() {
+        mostrarEnConstruccion("Gestionar Factores");
+    }
+
+    @FXML
+    public void escucharClickPreguntas() {
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaPregunta.fxml",
+                    "Capital Humano - Gestor de Preguntas (CU020)", lblBienvenida);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla de preguntas");
+        }
+    }
+
+    @FXML
+    public void escucharClickOpcionesDeRespuestas() {
+        mostrarEnConstruccion("Gestionar Opciones de Respuestas");
+    }
+
+    @FXML
+    public void escucharClickEvaluarCandidatos() {
+        mostrarEnConstruccion("CU025 - Evaluar Candidatos");
+    }
+
+    @FXML
+    public void escucharClickReporteComparativo() {
+        mostrarEnConstruccion("Reporte Comparativo");
+    }
+
+    @FXML
+    public void escucharClickOrdenDeMeritos() {
+        mostrarEnConstruccion("CU028 - Emitir Orden de Mérito");
+    }
+
+    private void mostrarEnConstruccion(String funcionalidad) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("En construcción");
+        alert.setHeaderText(funcionalidad);
+        alert.setContentText("Esta funcionalidad todavía no está implementada.");
+        alert.showAndWait();
+    }
+
+    private void mostrarError(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Error al abrir la pantalla");
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
 }
