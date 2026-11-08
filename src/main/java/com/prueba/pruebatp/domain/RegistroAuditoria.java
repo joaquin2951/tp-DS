@@ -1,17 +1,15 @@
 package com.prueba.pruebatp.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-
-
-@Data
-@AllArgsConstructor
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "REGISTRO_AUDITORIA")
@@ -22,10 +20,10 @@ public class RegistroAuditoria {
     private int idRegistro;
 
     @Column(name = "fecha", nullable = false)
-    private LocalDate fecha;
+    private LocalDate fecha = LocalDate.now();
 
     @Column(name = "hora", nullable = false)
-    private LocalTime hora;
+    private LocalTime hora = LocalTime.now();
 
     @Column(name = "accion", nullable = false)
     private String accion;
@@ -36,8 +34,16 @@ public class RegistroAuditoria {
     @Column(name = "idEntidadAfectada")
     private Integer idEntidadAfectada;
 
-    //usuario que realizó la accion
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idUsuario", nullable = true)
+    // usuario que realizó la acción
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idUsuario", nullable = false)
     private Usuario usuario;
+
+    // new RegistroAuditoria(usuario, accion, entidadAfectada, idEntidadAfectada)
+    public RegistroAuditoria(Usuario usuario, String accion, String entidadAfectada, Integer idEntidadAfectada) {
+        this.usuario = usuario;
+        this.accion = accion;
+        this.entidadAfectada = entidadAfectada;
+        this.idEntidadAfectada = idEntidadAfectada;
+    }
 }

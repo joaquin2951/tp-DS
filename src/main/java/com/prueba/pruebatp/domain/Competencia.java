@@ -1,18 +1,17 @@
 package com.prueba.pruebatp.domain;
 
 import com.prueba.pruebatp.enums.TipoCompetencia;
-import com.prueba.pruebatp.jpa.PuestoCompetencia;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 @Entity
 @Table(name = "COMPETENCIA")
 public class Competencia {
@@ -20,25 +19,38 @@ public class Competencia {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idCompetencia")
     private int idCompetencia;
+
     @Column(name = "codigo", nullable = false, unique = true)
     private int codigo;
+
     @Column(name = "nombre", nullable = false)
     private String nombre;
+
     @Column(name = "descripcion")
     private String descripcion;
+
     @Column(name = "estaActivo", nullable = false)
-    private boolean estaActivo;
+    private boolean estaActivo = true;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo", nullable = false)
     private TipoCompetencia tipo;
 
-    @OneToMany(mappedBy = "competencia", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<PuestoCompetencia> puestos = new ArrayList<PuestoCompetencia>();
+    @OneToMany(mappedBy = "competencia", fetch = FetchType.LAZY)
+    private List<PuestoCompetencia> puestos = new ArrayList<>();
 
-    @OneToMany(mappedBy = "competencia", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "competencia", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OrderBy("nroOrden")
     private List<Factor> factores = new ArrayList<>();
 
-    //para sincronizar ambos lados de nuestra relacion
+    public Competencia(int codigo, String nombre, String descripcion, TipoCompetencia tipo) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.tipo = tipo;
+    }
+
+    // sincroniza ambos lados de la relación
     public void agregarFactor(Factor factor) {
         factores.add(factor);
         factor.setCompetencia(this);

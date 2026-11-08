@@ -2,20 +2,22 @@ package com.prueba.pruebatp.domain;
 
 import com.prueba.pruebatp.enums.EstadoCuestionario;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "CUESTIONARIO")
 public class Cuestionario {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idCuestionario")
@@ -29,10 +31,10 @@ public class Cuestionario {
     private EstadoCuestionario estado;
 
     @Column(name = "fechaCreacion", nullable = false)
-    private LocalDate fechaCreacion;
+    private LocalDate fechaCreacion = LocalDate.now();
 
     @Column(name = "horaCreacion", nullable = false)
-    private LocalTime horaCreacion;
+    private LocalTime horaCreacion = LocalTime.now();
 
     @Column(name = "fechaFinalizacion")
     private LocalDate fechaFinalizacion;
@@ -40,44 +42,57 @@ public class Cuestionario {
     @Column(name = "horaFinalizacion")
     private LocalTime horaFinalizacion;
 
+    @Column(name = "fechaHoraInicio")
+    private LocalDateTime fechaHoraInicio;
+
+    @Column(name = "fechaHoraUltimoIngreso")
+    private LocalDateTime fechaHoraUltimoIngreso;
+
+    @Column(name = "fechaHoraCambioEstado")
+    private LocalDateTime fechaHoraCambioEstado = LocalDateTime.now();
+
     @Column(name = "cantidadAccesos", nullable = false)
     private int cantidadAccesos;
 
     @Column(name = "accesosPermitidos", nullable = false)
     private int accesosPermitidos;
 
-    @Column(name = "tiempoMaximo", nullable = false)
-    private int tiempoMaximo; //está en minutos
+    @Column(name = "tiempoMaximoMinutos", nullable = false)
+    private int tiempoMaximoMinutos;
 
-
-    //un cuestionario pertenece a una evaluacion
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idEvaluacion",nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idEvaluacion", nullable = false)
     private Evaluacion evaluacion;
 
-    //un cuestionario tiene varios bloques
-    @OneToMany(mappedBy = "cuestionario", cascade = CascadeType.ALL, orphanRemoval = true ,fetch = FetchType.LAZY)
+    // Candidato extiende Rol (JOINED): la FK apunta a la clave primaria de CANDIDATO
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idCandidato", nullable = false)
+    private Candidato candidato;
+
+    @OneToMany(mappedBy = "cuestionario", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OrderBy("numeroBloque")
     private List<BloqueCuestionario> bloques = new ArrayList<>();
 
-
-    //un cuestionario tiene varios resultados...
     @OneToMany(mappedBy = "cuestionario", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<ResultadoFactor> resultadosFactor = new ArrayList<>();
 
     @OneToMany(mappedBy = "cuestionario", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<ResultadoCompetencia> resultadosCompetencia = new ArrayList<>();
 
-    /*
-    //un cuestionario tiene varias respuestas
-    private List<RespuestaCandidato> respuestas = new ArrayList<>();//NO VA, ACTUALIZADO POR BLOQUEPREGUNTA
-    */
+    // new Cuestionario(claveAcceso, estado, candidato, evaluacion, accesosPermitidos, tiempoMaximoMinutos)
+    public Cuestionario(String claveAcceso, EstadoCuestionario estado, Candidato candidato,
+                        Evaluacion evaluacion, int accesosPermitidos, int tiempoMaximoMinutos) {
+        this.claveAcceso = claveAcceso;
+        this.estado = estado;
+        this.candidato = candidato;
+        this.accesosPermitidos = accesosPermitidos;
+        this.tiempoMaximoMinutos = tiempoMaximoMinutos;
+        evaluacion.agregarCuestionario(this);
+    }
 
-
-    //muchos cuestionarios pueden ser realizados por UN MISMO CANDIDATO
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idRol", nullable = false)
-    private Candidato candidato;
-
-
-
+    // Cambia el estado y registra el momento del cambio
+    public void actualizarEstado(EstadoCuestionario nuevoEstado) {
+        this.estado = nuevoEstado;
+        this.fechaHoraCambioEstado = LocalDateTime.now();
+    }
 }

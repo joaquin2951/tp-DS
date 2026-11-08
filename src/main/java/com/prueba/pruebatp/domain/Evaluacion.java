@@ -1,42 +1,52 @@
 package com.prueba.pruebatp.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 @Entity
-@Table(name = "EVALUACION")
+@Table(name = "EVALUACION",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"idPuesto", "nroEvaluacion"}))
 public class Evaluacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idEvaluacion")
     private int idEvaluacion;
 
-    @Column(name = "nroEvaluacion", nullable = false, unique = true)
+    // numeración correlativa dentro de cada puesto
+    @Column(name = "nroEvaluacion", nullable = false)
     private int nroEvaluacion;
 
     @Column(name = "fechaCreacion", nullable = false)
-    private LocalDate fechaCreacion;
+    private LocalDate fechaCreacion = LocalDate.now();
 
     @Column(name = "horaCreacion", nullable = false)
-    private LocalTime horaCreacion;
+    private LocalTime horaCreacion = LocalTime.now();
 
-
-    @OneToMany(mappedBy = "evaluacion", cascade = CascadeType.ALL, orphanRemoval = true ,fetch = FetchType.LAZY)
-    private List<Cuestionario> cuestionarios = new ArrayList<Cuestionario>();
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idPuesto",nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idPuesto", nullable = false)
     private Puesto puesto;
 
+    // composición: los cuestionarios se persisten con la evaluación
+    @OneToMany(mappedBy = "evaluacion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Cuestionario> cuestionarios = new ArrayList<>();
 
+    public Evaluacion(int nroEvaluacion, Puesto puesto) {
+        this.nroEvaluacion = nroEvaluacion;
+        this.puesto = puesto;
+    }
+
+    public void agregarCuestionario(Cuestionario cuestionario) {
+        cuestionarios.add(cuestionario);
+        cuestionario.setEvaluacion(this);
+    }
 }

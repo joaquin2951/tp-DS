@@ -1,13 +1,15 @@
 package com.prueba.pruebatp.domain;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "PREGUNTA")
@@ -20,24 +22,34 @@ public class Pregunta {
     @Column(name = "nombre", nullable = false)
     private String nombre;
 
-    @Column(name = "descripcion", nullable = false)
+    // texto que ve el candidato
+    @Column(name = "pregunta", nullable = false, length = 500)
+    private String pregunta;
+
+    @Column(name = "descripcion", length = 500)
     private String descripcion;
 
     @Column(name = "estaActiva", nullable = false)
-    private boolean estaActiva;
+    private boolean estaActiva = true;
 
-    //Muchas preguntas son parte de UN factor
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumns({
-            @JoinColumn(name = "nro_orden", nullable = false),
-            @JoinColumn(name = "id_competencia",  nullable = false)
-    })
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idFactor", nullable = false)
     private Factor factor;
 
-
-    //Una pregunta puede tener varias OPCIONES de respuesta
-    @OneToMany(mappedBy = "pregunta", fetch = FetchType.LAZY)
+    // composición: las opciones se persisten junto con la pregunta
+    @OneToMany(mappedBy = "pregunta", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OrderBy("idOpcion")
     private List<Opcion> opciones = new ArrayList<>();
 
+    public Pregunta(String nombre, String pregunta, String descripcion, Factor factor) {
+        this.nombre = nombre;
+        this.pregunta = pregunta;
+        this.descripcion = descripcion;
+        this.factor = factor;
+    }
 
+    public void agregarOpcion(Opcion opcion) {
+        opciones.add(opcion);
+        opcion.setPregunta(this);
+    }
 }

@@ -1,46 +1,51 @@
 package com.prueba.pruebatp.domain;
 
-import com.prueba.pruebatp.jpa.FactorId;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
+@Getter
+@Setter
 @NoArgsConstructor
-@Data
-@Table(name = "FACTOR")
+@Entity
+@Table(name = "FACTOR",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"idCompetencia", "nroOrden"}))
 public class Factor {
-    @EmbeddedId
-    private FactorId id = new FactorId();
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idFactor")
+    private int idFactor;
 
     @Column(name = "codigo", nullable = false, unique = true)
     private int codigo;
+
     @Column(name = "nombre", nullable = false)
     private String nombre;
+
     @Column(name = "descripcion")
     private String descripcion;
+
+    @Column(name = "nroOrden", nullable = false)
+    private int nroOrden;
+
     @Column(name = "estaActivo", nullable = false)
-    private boolean estaActivo;
+    private boolean estaActivo = true;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @MapsId("idCompetencia")
     @JoinColumn(name = "idCompetencia", nullable = false)
     private Competencia competencia;
 
-    @OneToMany(mappedBy = "factor", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Pregunta> preguntas = new ArrayList<Pregunta>();
+    @OneToMany(mappedBy = "factor", fetch = FetchType.LAZY)
+    private List<Pregunta> preguntas = new ArrayList<>();
 
-    public int getNroOrden() {
-        return id != null ? id.getNroOrden() : null;
+    public Factor(int codigo, String nombre, String descripcion, int nroOrden) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.nroOrden = nroOrden;
     }
-
-    public void setNroOrden(int nroOrden) {
-        if (this.id == null)
-            this.id = new FactorId();
-        this.id.setNroOrden(nroOrden);
-    }
-
 }

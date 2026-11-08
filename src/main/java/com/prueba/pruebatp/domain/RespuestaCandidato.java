@@ -1,50 +1,40 @@
 package com.prueba.pruebatp.domain;
 
-import com.prueba.pruebatp.jpa.BloqueCuestionarioPregunta;
-import com.prueba.pruebatp.jpa.BloqueCuestionarioPreguntaId;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+import java.time.LocalDateTime;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-
-/**
- * Entidad debil de Cuestionario.
- * Registra qué opcion eligio el candidato para una pregunta
- * dentro de un cuestionario especifico.
- */
-
-@Data
+/* Opción elegida por el candidato para una pregunta de un bloque */
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "RESPUESTA_CANDIDATO")
 public class RespuestaCandidato {
-    @EmbeddedId
-    private BloqueCuestionarioPreguntaId id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idRespuestaCandidato")
+    private int idRespuestaCandidato;
 
-    @Column(name = "fechaRespuesta", nullable = false)
-    private LocalDate fechaRespuesta;
+    @Column(name = "fechaHoraRespuesta", nullable = false)
+    private LocalDateTime fechaHoraRespuesta;
 
-    @Column(name = "horaRespuesta", nullable = false)
-    private LocalTime horaRespuesta;
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idBloquePregunta", nullable = false, unique = true)
+    private BloquePregunta bloquePregunta;
 
-    //Relación 1 a 1 con la tupla Bloque-Pregunta (comparte la clave primaria)
-    @OneToOne(fetch = FetchType.LAZY)
-    @MapsId("id")
-    @JoinColumns({
-            @JoinColumn(name = "id_bloque_cuestionario", referencedColumnName = "idBloqueCuestionario"),
-            @JoinColumn(name = "id_pregunta", referencedColumnName = "idPregunta")
-    })
-    private BloqueCuestionarioPregunta bloqueCuestionarioPregunta;
-
-    //Relación N a 1 con la Opción elegida (que tiene clave compuesta en Opcion)
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumns({
-            @JoinColumn(name = "id_opcion", nullable = false),
-            @JoinColumn(name = "id_pregunta_opcion", nullable = false)
-    })
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idOpcion", nullable = false)
     private Opcion opcion;
 
+    // new RespuestaCandidato(bloquePregunta, opcion, ahora)
+    public RespuestaCandidato(BloquePregunta bloquePregunta, Opcion opcion, LocalDateTime fechaHoraRespuesta) {
+        this.bloquePregunta = bloquePregunta;
+        this.opcion = opcion;
+        this.fechaHoraRespuesta = fechaHoraRespuesta;
+        bloquePregunta.setRespuesta(this);
+    }
 }

@@ -1,30 +1,38 @@
 package com.prueba.pruebatp.domain;
 
-import com.prueba.pruebatp.jpa.ResultadoCompetenciaId;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 @Entity
-@Table(name = "RESULTADO_COMPETENCIA")
-public class ResultadoCompetencia{
-    @EmbeddedId
-    private ResultadoCompetenciaId resultadoCompetenciaId = new ResultadoCompetenciaId();
+@Table(name = "RESULTADO_COMPETENCIA",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"idCuestionario", "idCompetencia"}))
+public class ResultadoCompetencia {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idResultadoCompetencia")
+    private int idResultadoCompetencia;
 
     @Column(name = "puntajeObtenido", nullable = false)
-    private Double puntajeObtenido;
+    private double puntajeObtenido;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("idCuestionario")
-    @JoinColumn(name = "idCuestionario")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idCuestionario", nullable = false)
     private Cuestionario cuestionario;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("idCompetencia")
-    @JoinColumn(name = "idCompetencia")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idCompetencia", nullable = false)
     private Competencia competencia;
+
+    // new ResultadoCompetencia(cuestionario, competencia, puntajeObtenido)
+    public ResultadoCompetencia(Cuestionario cuestionario, Competencia competencia, double puntajeObtenido) {
+        this.cuestionario = cuestionario;
+        this.competencia = competencia;
+        this.puntajeObtenido = puntajeObtenido;
+        cuestionario.getResultadosCompetencia().add(this);
+    }
 }

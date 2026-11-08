@@ -1,41 +1,39 @@
 package com.prueba.pruebatp.domain;
 
-import com.prueba.pruebatp.jpa.OpcionId;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "OPCION")
 public class Opcion {
-    @EmbeddedId
-    private OpcionId id = new OpcionId();;
-
-    @Column(name = "nombre", nullable = false)
-    private String nombre;
-
-    @Column(name = "descripcion", nullable = false)
-    private String descripcion;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idOpcion")
+    private int idOpcion;
 
     @Column(name = "estaActiva", nullable = false)
-    private boolean estaActiva;
+    private boolean estaActiva = true;
 
-    @Column(name = "ponderacion")
+    @Column(name = "ponderacion", nullable = false)
     private double ponderacion;
 
-    //Varias Opciones son parte de UNA Pregunta
-    @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("idPregunta")
-    @JoinColumn(name = "idPregunta",nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idPregunta", nullable = false)
     private Pregunta pregunta;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idItemOpcion", nullable = false)
+    private ItemOpcion itemOpcion;
 
-    //private int ordenDeVisualizacion; //fijarse si es util
-    //otra forma: el orden de visualizacion puede ser por idOpcion
-
-
-
-
+    // Se agrega a la pregunta (sincroniza ambos lados): new Opcion(pregunta, itemOpcion, ponderacion)
+    public Opcion(Pregunta pregunta, ItemOpcion itemOpcion, double ponderacion) {
+        this.itemOpcion = itemOpcion;
+        this.ponderacion = ponderacion;
+        pregunta.agregarOpcion(this);
+    }
 }
