@@ -25,10 +25,12 @@ public class PruebaTpApplication extends Application {
 
         // Carga la vista
         Parent root = fxmlLoader.load();
-        Scene scene = new Scene(root);
+        javafx.geometry.Rectangle2D pantalla = javafx.stage.Screen.getPrimary().getVisualBounds();
+        Scene scene = new Scene(root, pantalla.getWidth(), pantalla.getHeight());
 
         stage.setTitle("Sistema de Evaluación de Candidatos");
         stage.setScene(scene);
+        stage.setMaximized(true); // todas las ventanas se abren maximizadas
         stage.show();
     }
 

@@ -3,8 +3,10 @@ package com.prueba.pruebatp.boundary;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.stage.Modality;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -49,18 +51,23 @@ public class NavegadorPantallas {
         T controlador = loader.getController();
         inicializador.accept(controlador);
 
-        Stage stage = (Stage) origen.getScene().getWindow();
-        stage.setScene(new Scene(raiz));
+        // Se cambia solo la raíz de la escena (no la escena entera): así la ventana conserva su tamaño
+        // y no vuelve a achicarse al navegar de una pantalla a otra.
+        Scene escena = origen.getScene();
+        Stage stage = (Stage) escena.getWindow();
+        escena.setRoot(raiz);
         stage.setTitle(titulo);
-        stage.show();
+        stage.setMaximized(true);
     }
 
     /** Abre una ventana nueva y cierra la ventana donde está el nodo "origen". */
     public void abrirEnNuevaVentana(String fxml, String titulo, Node origen) throws IOException {
         Parent raiz = prepararCarga(fxml).load();
+        Rectangle2D pantalla = Screen.getPrimary().getVisualBounds();
         Stage nueva = new Stage();
         nueva.setTitle(titulo);
-        nueva.setScene(new Scene(raiz));
+        nueva.setScene(new Scene(raiz, pantalla.getWidth(), pantalla.getHeight()));
+        nueva.setMaximized(true);
         nueva.show();
         origen.getScene().getWindow().hide();
     }
@@ -76,11 +83,16 @@ public class NavegadorPantallas {
         T controlador = loader.getController();
         inicializador.accept(controlador);
 
+        // El modal ocupa el mismo lugar y tamaño que la ventana desde la que se abre (que está maximizada)
+        javafx.stage.Window duenio = origen.getScene().getWindow();
         Stage modal = new Stage();
-        modal.initOwner(origen.getScene().getWindow());
+        modal.initOwner(duenio);
         modal.initModality(Modality.WINDOW_MODAL);
         modal.setTitle(titulo);
-        modal.setScene(new Scene(raiz, 1000, 820));
+        modal.setScene(new Scene(raiz, duenio.getWidth(), duenio.getHeight()));
+        modal.setX(duenio.getX());
+        modal.setY(duenio.getY());
+        modal.setMaximized(true);
         modal.showAndWait();
     }
 }
