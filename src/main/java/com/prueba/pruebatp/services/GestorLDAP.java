@@ -12,7 +12,9 @@ import java.util.Map;
 public class GestorLDAP {
 
     // usuario -> contraseña (simulación)
-    private static final Map<String, String> DIRECTORIO = Map.of("ADMIN", "123");
+    private static final Map<String, String> DIRECTORIO = Map.of("ADMIN", "123",
+        "MGARCIA", "123",
+        "RPEREZ", "123");
 
     public Boolean validarCredenciales(String usuario, String contrasenia) {
         if (usuario == null || contrasenia == null) return false;
