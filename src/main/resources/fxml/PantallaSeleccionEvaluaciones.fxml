@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="480" spacing="18" styleClass="modal-root" stylesheets="@PantallaOrdenDeMerito.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.prueba.pruebatp.boundary.PantallaSeleccionEvaluacionesController">
+
+    <!-- Encabezado Modal -->
+    <VBox spacing="4" styleClass="modal-header">
+        <Label styleClass="card-section-title" text="Seleccionar Evaluaciones" />
+        <HBox spacing="6">
+            <Label styleClass="field-label" text="Puesto seleccionado:" />
+            <Label fx:id="lblPuestoSeleccionado" styleClass="highlight-label" text="NombrePuesto" />
+        </HBox>
+    </VBox>
+
+    <Label styleClass="welcome-subtitle" text="Indique las evaluaciones a incluir en el Orden de Mérito:" />
+
+    <!-- Lista de Checkboxes de Evaluaciones -->
+    <VBox spacing="10" styleClass="card-panel">
+        <CheckBox fx:id="chkTodos" onAction="#escucharClickTodas" styleClass="custom-checkbox-bold" text="TODAS" />
+        <Separator styleClass="login-separator" />
+        <ScrollPane fitToWidth="true" maxHeight="200" styleClass="modal-scroll">
+            <VBox fx:id="containerEvaluaciones" spacing="10" />
+        </ScrollPane>
+    </VBox>
+
+    <!-- Botones Modal -->
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Button fx:id="btnAceptar" onAction="#escucharClickAceptar" styleClass="btn-primary" text="✔ Aceptar" />
+        <Button fx:id="btnCancelar" onAction="#escucharClickCancelar" styleClass="btn-cancel" text="❌ Cancelar" />
+    </HBox>
+</VBox>

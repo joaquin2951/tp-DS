@@ -113,7 +113,12 @@ public class PantallaPrincipalController implements Initializable {
 
     @FXML
     public void escucharClickOrdenDeMeritos() {
-        mostrarEnConstruccion("CU028 - Emitir Orden de Mérito");
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaOrdenDeMerito.fxml", "Capital Humano - Orden de Mérito", btnOrdenDeMeritos);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla de orden de mérito");
+        }
     }
 
     private void mostrarEnConstruccion(String funcionalidad) {

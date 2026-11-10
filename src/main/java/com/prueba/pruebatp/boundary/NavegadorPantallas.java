@@ -95,4 +95,28 @@ public class NavegadorPantallas {
         modal.setMaximized(true);
         modal.showAndWait();
     }
+
+    /**
+     * Abre un diálogo modal chico con su tamaño natural, centrado sobre la ventana del nodo "origen"
+     * (a diferencia de abrirModal, que ocupa toda la ventana). Espera a que se cierre.
+     */
+    public <T> void abrirDialogo(String fxml, String titulo, Node origen, Consumer<T> inicializador) throws IOException {
+        FXMLLoader loader = prepararCarga(fxml);
+        Parent raiz = loader.load();
+        T controlador = loader.getController();
+        inicializador.accept(controlador);
+
+        javafx.stage.Window duenio = origen.getScene().getWindow();
+        Stage dialogo = new Stage();
+        dialogo.initOwner(duenio);
+        dialogo.initModality(Modality.WINDOW_MODAL);
+        dialogo.setTitle(titulo);
+        dialogo.setScene(new Scene(raiz));
+        dialogo.setResizable(false);
+        dialogo.setOnShown(e -> {
+            dialogo.setX(duenio.getX() + (duenio.getWidth() - dialogo.getWidth()) / 2);
+            dialogo.setY(duenio.getY() + (duenio.getHeight() - dialogo.getHeight()) / 2);
+        });
+        dialogo.showAndWait();
+    }
 }

@@ -121,3 +121,46 @@
     -fx-cursor: hand;
 }
 .btn-cancel:hover { -fx-background-color: #30363d; -fx-text-fill: #ffffff; }
+
+/* ---- Ajustes tema oscuro ---- */
+.custom-table .table-cell { -fx-text-fill: #e6edf3; -fx-alignment: CENTER-LEFT; }
+.custom-table .table-row-cell:selected .table-cell { -fx-text-fill: #ffffff; }
+.custom-table .placeholder .label { -fx-text-fill: #8b949e; }
+.custom-table .column-header-background .filler { -fx-background-color: #21262d; }
+.custom-table .corner { -fx-background-color: #21262d; }
+.custom-table .scroll-bar { -fx-background-color: #0d1117; }
+
+.custom-list-view .list-cell:odd { -fx-background-color: #0d1117; }
+.custom-list-view .list-cell:filled:selected { -fx-background-color: #1f6feb; -fx-text-fill: #ffffff; }
+
+.radio-button { -fx-text-fill: #e6edf3; }
+.radio-button .radio {
+    -fx-background-color: #0d1117;
+    -fx-border-color: #8b949e;
+    -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+}
+.radio-button:selected .radio { -fx-border-color: #58a6ff; }
+.radio-button .radio .dot { -fx-background-color: transparent; }
+.radio-button:selected .radio .dot { -fx-background-color: #58a6ff; }
+
+.check-box .box {
+    -fx-background-color: #0d1117;
+    -fx-border-color: #8b949e;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+.check-box:selected .box { -fx-background-color: #1f6feb; -fx-border-color: #58a6ff; }
+.check-box .mark { -fx-background-color: transparent; }
+.check-box:selected .mark { -fx-background-color: #ffffff; }
+
+.modal-scroll { -fx-background: #161b22; -fx-background-color: #161b22; }
+.modal-scroll .viewport { -fx-background-color: #161b22; }
+.modal-scroll > .viewport > .container { -fx-background-color: #161b22; }
+.login-separator .line { -fx-border-color: #30363d; }
+
+.btn-secondary:disabled { -fx-opacity: 0.4; }
+
+.modal-scroll .scroll-bar { -fx-background-color: #161b22; }
+.modal-scroll .scroll-bar .thumb { -fx-background-color: #30363d; }
+.modal-scroll .scroll-bar .increment-button, .modal-scroll .scroll-bar .decrement-button { -fx-background-color: #161b22; }
