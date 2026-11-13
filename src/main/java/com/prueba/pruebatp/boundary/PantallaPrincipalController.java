@@ -70,7 +70,13 @@ public class PantallaPrincipalController implements Initializable {
 
     @FXML
     public void escucharClickCompetencias() {
-        mostrarEnConstruccion("Gestionar Competencias");
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaCompetencia.fxml",
+                    "Capital Humano - Gestor de Competencias", lblBienvenida);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla de competencias");
+        }
     }
 
     @FXML

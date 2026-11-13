@@ -22,4 +22,15 @@ public interface ICompetenciaDAO extends JpaRepository<Competencia, Integer> {
     // nombre "" devuelve todas
     @Query("SELECT c FROM Competencia c WHERE LOWER(c.nombre) LIKE LOWER(CONCAT('%', :nombre, '%')) ORDER BY c.nombre")
     List<Competencia> buscarPorNombre(@Param("nombre") String nombre);
+
+    // ¿hay otra competencia activa (de código distinto) con ese nombre?
+    boolean existsByNombreIgnoreCaseAndEstaActivoTrueAndCodigoNot(String nombre, int codigo);
+
+    default boolean existeNombreActivo(String nombre, int codigoAExcluir) {
+        return existsByNombreIgnoreCaseAndEstaActivoTrueAndCodigoNot(nombre, codigoAExcluir);
+    }
+
+    // cantidad de puestos activos que piden esta competencia
+    @Query("SELECT COUNT(pc) FROM PuestoCompetencia pc WHERE pc.competencia.codigo = :codigo AND pc.puesto.estaActivo = true")
+    long contarPuestosActivosQueLaRequieren(@Param("codigo") int codigo);
 }
