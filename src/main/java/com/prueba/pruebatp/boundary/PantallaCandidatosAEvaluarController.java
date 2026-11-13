@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** CU025 - Evaluar Candidatos, pantalla 3: claves generadas, confirmación y exportación a Excel. */
+/** Evaluar Candidatos - claves generadas, confirmación y exportación a Excel. */
 @Component
 @Scope("prototype")
 public class PantallaCandidatosAEvaluarController implements Initializable {
@@ -94,7 +94,7 @@ public class PantallaCandidatosAEvaluarController implements Initializable {
         PantallaBusquedaCandidatoController.volverAPantallaPrincipal(navegador, btnFinalizar);
     }
 
-    // MSG025_05: devuelve true si el consultor quiere exportar
+    // devuelve true si el consultor quiere exportar
     private boolean mostrarPopUpExportar() {
         ButtonType si = new ButtonType("SI", javafx.scene.control.ButtonBar.ButtonData.YES);
         ButtonType no = new ButtonType("NO", javafx.scene.control.ButtonBar.ButtonData.NO);
@@ -147,7 +147,7 @@ public class PantallaCandidatosAEvaluarController implements Initializable {
         return chooser.showDialog(btnFinalizar.getScene().getWindow());
     }
 
-    // el nombre del puesto va en el nombre del archivo: se sacan los caracteres no válidos
+    // el nombre del puesto va en el nombre del archivo y scamos los caracteres no validos
     private String nombreSeguro(String nombre) {
         return nombre.replaceAll("[\\\\/:*?\"<>|]", "").trim().replaceAll("\\s+", "");
     }

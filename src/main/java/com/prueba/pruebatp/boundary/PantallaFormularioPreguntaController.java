@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** CU021 - Dar de alta pregunta. Habla únicamente con GestorDePreguntas. */
+/** Dar de alta pregunta. Habla únicamente con GestorDePreguntas. */
 @Component
 @Scope("prototype")
 public class PantallaFormularioPreguntaController implements Initializable {
@@ -223,15 +223,15 @@ public class PantallaFormularioPreguntaController implements Initializable {
                             + " y el factor " + factor.getNombre() + "."); // MSG020_03
             case OK -> {
                 if (mostrarPopUpCargarOtraPregunta(nombre)) {
-                    inicializar(TipoModoFormulario.ALTA, null); // el CU reinicia desde el paso 1
+                    inicializar(TipoModoFormulario.ALTA, null);
                 } else {
-                    cerrarVentana(); // vuelve al CU020
+                    cerrarVentana();
                 }
             }
         }
     }
 
-    // MSG020_04: devuelve true si el consultor elige SI
+    // devuelve true si el consultor elige SI
     public boolean mostrarPopUpCargarOtraPregunta(String nombrePregunta) {
         ButtonType si = new ButtonType("SI", ButtonBar.ButtonData.YES);
         ButtonType no = new ButtonType("NO", ButtonBar.ButtonData.NO);
@@ -243,7 +243,6 @@ public class PantallaFormularioPreguntaController implements Initializable {
         return respuesta.isPresent() && respuesta.get() == si;
     }
 
-    // ---------- internos ----------
 
     private boolean validarTexto(Label etiquetaError, String valor, int maximo, boolean obligatorio) {
         if (obligatorio && valor.isEmpty()) {

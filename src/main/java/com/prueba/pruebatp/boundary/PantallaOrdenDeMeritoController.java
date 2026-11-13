@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 import java.util.function.Function;
 
-/** CU028 - Emitir Orden de Mérito (selección del puesto). Habla únicamente con GestorDeOrdenDeMerito. */
+/** Emitir Orden de Mérito (selección del puesto). Habla únicamente con GestorDeOrdenDeMerito. */
 @Component
 @Scope("prototype")
 public class PantallaOrdenDeMeritoController implements Initializable {
@@ -90,7 +90,7 @@ public class PantallaOrdenDeMeritoController implements Initializable {
         escucharClickBuscar();
     }
 
-    /** Muestra los textos separados por coma; el tooltip tiene el detalle completo. */
+    /** Muestra los textos separados por coma. */
     private void configurarColumnaLista(TableColumn<PuestoOrdenMeritoDTO, String> columna,
                                         Function<PuestoOrdenMeritoDTO, List<String>> origen) {
         columna.setCellValueFactory(c -> new SimpleStringProperty(String.join(", ", origen.apply(c.getValue()))));
@@ -130,7 +130,6 @@ public class PantallaOrdenDeMeritoController implements Initializable {
             List<EvaluacionDTO> evaluaciones = gestorDeOrdenDeMerito.seleccionarEvaluaciones(puesto.getCodigo());
 
             if (evaluaciones.isEmpty()) {
-                // MSG028_01
                 Alert alerta = new Alert(Alert.AlertType.INFORMATION);
                 alerta.setTitle("Seleccionar Evaluaciones");
                 alerta.setHeaderText("Puesto seleccionado: " + puesto.getNombre());

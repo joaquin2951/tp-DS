@@ -147,11 +147,11 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
         }
     }
 
-    // CU026: el candidato autenticado pasa a la pantalla de instrucciones del cuestionario
+    //El candidato autenticado pasa a la pantalla de instrucciones del cuestionario
     private void abrirPantallaCuestionario(CandidatoDTO candidato) {
         try {
             navegador.abrirEnMismaVentana("/fxml/PantallaCuestionarioInstrucciones.fxml",
-                    "Capital Humano - Cuestionario (CU026)", btnIngresar,
+                    "Capital Humano - Cuestionario", btnIngresar,
                     (PantallaCuestionarioInstruccionesController pantalla) -> pantalla.inicializar(candidato.getLegajo()));
         } catch (Exception e) {
             e.printStackTrace();

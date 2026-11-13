@@ -26,7 +26,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-/** CU025 - Evaluar Candidatos, pantalla 2: selección de la función (puesto) a evaluar. */
+/** Evaluar Candidatos - selección de la función (puesto) a evaluar. */
 @Component
 @Scope("prototype")
 public class PantallaEvaluacionCandidatoController implements Initializable {
@@ -96,7 +96,7 @@ public class PantallaEvaluacionCandidatoController implements Initializable {
 
         List<CompetenciaDTO> noEvaluables = gestorDeEvaluaciones.verificarCompetenciasEvaluables(puestoSeleccionado.getCodigo());
         if (!noEvaluables.isEmpty()) {
-            // MSG025_03: el caso de uso termina
+            //el caso de uso termina
             String lista = String.join(", ", noEvaluables.stream().map(CompetenciaDTO::getNombre).toList());
             Alert alert = new Alert(Alert.AlertType.ERROR, "Las siguientes competencias no pueden ser evaluadas: "
                     + lista + ".", new ButtonType("Entendido"));

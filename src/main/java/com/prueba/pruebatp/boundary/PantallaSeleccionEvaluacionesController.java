@@ -22,7 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** CU028 - Seleccionar Evaluaciones (diálogo). Habla únicamente con GestorDeOrdenDeMerito. */
+/** Seleccionar Evaluaciones. Habla únicamente con GestorDeOrdenDeMerito. */
 @Component
 @Scope("prototype")
 public class PantallaSeleccionEvaluacionesController {
@@ -101,7 +101,7 @@ public class PantallaSeleccionEvaluacionesController {
         try {
             OrdenDeMeritoDTO orden = gestorDeOrdenDeMerito.generarOrdenDeMerito(puesto.getCodigo(), elegidas);
 
-            // la pantalla del reporte reemplaza a la de búsqueda en la ventana principal (dueña del diálogo)
+            // la pantalla del reporte reemplaza a la de búsqueda en la ventana principal
             Node origen = dialogo.getOwner().getScene().getRoot();
             dialogo.close();
             navegador.<PantallaEmitirOrdenDeMeritoController>abrirEnMismaVentana(

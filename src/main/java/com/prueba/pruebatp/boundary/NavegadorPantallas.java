@@ -16,8 +16,7 @@ import java.io.IOException;
 import java.util.function.Consumer;
 
 /**
- * Carga pantallas FXML haciendo que Spring cree los controladores (así reciben sus gestores inyectados).
- * Es un recurso de la implementación JavaFX, no forma parte del diagrama.
+ * Cargamos las pantallas FXML haciendo que Spring cree los controladores (así reciben sus gestores inyectados).
  */
 @Component
 public class NavegadorPantallas {
@@ -41,8 +40,8 @@ public class NavegadorPantallas {
     }
 
     /**
-     * Igual que la anterior, pero antes de mostrar la pantalla le da a su controlador la oportunidad
-     * de inicializarse con datos (por ejemplo inicializar(candidatos)).
+     * Antes de mostrar la pantalla le da a su controlador la oportunidad
+     * de inicializarse con datos (inicializar(candidatos)).
      */
     public <T> void abrirEnMismaVentana(String fxml, String titulo, Node origen, Consumer<T> inicializador)
             throws IOException {
@@ -51,8 +50,8 @@ public class NavegadorPantallas {
         T controlador = loader.getController();
         inicializador.accept(controlador);
 
-        // Se cambia solo la raíz de la escena (no la escena entera): así la ventana conserva su tamaño
-        // y no vuelve a achicarse al navegar de una pantalla a otra.
+        // Cambiamos solo la raíz de la escena (no la escena entera): así la ventana conserva su tamaño
+        // Hicimos esto porque teniamos el problema de que se achicaba al navegar de una pantalla a otra.
         Scene escena = origen.getScene();
         Stage stage = (Stage) escena.getWindow();
         escena.setRoot(raiz);
@@ -75,7 +74,7 @@ public class NavegadorPantallas {
     /**
      * Abre una pantalla como ventana modal sobre la ventana del nodo "origen" y espera a que se cierre.
      * Antes de mostrarla le da al controlador de la pantalla la oportunidad de inicializarse
-     * (por ejemplo inicializar(modo, datos)).
+     * (inicializar(modo, datos)).
      */
     public <T> void abrirModal(String fxml, String titulo, Node origen, Consumer<T> inicializador) throws IOException {
         FXMLLoader loader = prepararCarga(fxml);
@@ -83,7 +82,7 @@ public class NavegadorPantallas {
         T controlador = loader.getController();
         inicializador.accept(controlador);
 
-        // El modal ocupa el mismo lugar y tamaño que la ventana desde la que se abre (que está maximizada)
+        // El modal ocupa el mismo lugar y tamaño que la ventana desde la que se abre
         javafx.stage.Window duenio = origen.getScene().getWindow();
         Stage modal = new Stage();
         modal.initOwner(duenio);
@@ -98,7 +97,7 @@ public class NavegadorPantallas {
 
     /**
      * Abre un diálogo modal chico con su tamaño natural, centrado sobre la ventana del nodo "origen"
-     * (a diferencia de abrirModal, que ocupa toda la ventana). Espera a que se cierre.
+     * Espera a que se cierre.
      */
     public <T> void abrirDialogo(String fxml, String titulo, Node origen, Consumer<T> inicializador) throws IOException {
         FXMLLoader loader = prepararCarga(fxml);

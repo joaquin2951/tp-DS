@@ -23,11 +23,13 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-/** CU025 - Evaluar Candidatos, pantalla 1: búsqueda y selección de candidatos. Habla solo con GestorDeEvaluaciones. */
+/** Evaluar Candidatos, pantalla 1: búsqueda y selección de candidatos. Conoce solo a GestorDeEvaluaciones. */
 @Component
 @Scope("prototype")
 public class PantallaBusquedaCandidatoController implements Initializable {
 
+    //les ponemos el mensaje que pusimos para la entrega 1 del TP.
+    //Comentario Joaquín
     static final String MSG025_01 = "No ha seleccionado ningún candidato. Para continuar, seleccione al menos un candidato.";
     static final String MSG025_02 = "Existen uno o más candidatos seleccionados que tienen un cuestionario activo o en proceso. "
             + "Para continuar, quítelos de la grilla candidatos a evaluar.";
@@ -92,9 +94,9 @@ public class PantallaBusquedaCandidatoController implements Initializable {
         tblAEvaluar.setPlaceholder(new Label("Todavía no agregó candidatos"));
     }
 
-    /** Punto de entrada desde la pantalla principal (todavía no hay datos que recibir). */
+    /** Punto de entrada desde la pantalla principal  */
     public void inicializar() {
-        // sin datos previos: arranca con las grillas vacías
+
     }
 
     @FXML

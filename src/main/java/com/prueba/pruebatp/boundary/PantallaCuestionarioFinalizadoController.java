@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-/** CU026 - pop-up de finalización del cuestionario ("Cuestionario Finalizado - ¡Gracias por su tiempo!"). */
+/** pop-up de finalización del cuestionario */
 @Component
 @Scope("prototype")
 public class PantallaCuestionarioFinalizadoController implements Initializable {

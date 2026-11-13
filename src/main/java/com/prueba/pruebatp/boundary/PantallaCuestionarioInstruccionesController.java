@@ -19,7 +19,7 @@ import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
-/** CU026 - Completar Cuestionario, instrucciones. Habla únicamente con GestorDeCuestionario. */
+/* Completar Cuestionario, instrucciones. Habla únicamente con GestorDeCuestionario. */
 @Component
 @Scope("prototype")
 public class PantallaCuestionarioInstruccionesController implements Initializable {
@@ -48,7 +48,8 @@ public class PantallaCuestionarioInstruccionesController implements Initializabl
     }
 
     /**
-     * Lo invoca la autenticación (CU001) con el legajo del candidato. La verificación se hace cuando la
+     * Lo invoca la autenticación con el legajo del candidato
+     * La verificación se hace cuando la
      * pantalla ya está en la ventana, porque si el cuestionario venció se muestra un mensaje y se vuelve al ingreso.
      */
     public void inicializar(int legajo) {

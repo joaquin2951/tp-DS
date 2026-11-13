@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
 
-/** CU028 - Reporte del Orden de Mérito. Habla únicamente con GestorDeOrdenDeMerito. */
+/* Reporte del Orden de Mérito. Habla únicamente con GestorDeOrdenDeMerito. */
 @Component
 @Scope("prototype")
 public class PantallaEmitirOrdenDeMeritoController {

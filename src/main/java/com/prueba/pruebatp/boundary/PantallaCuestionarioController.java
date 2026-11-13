@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 
-/** CU026 - Completar Cuestionario, bloque en curso. Habla únicamente con GestorDeCuestionario. */
+/** Completar Cuestionario, bloque en curso. Habla únicamente con GestorDeCuestionario. */
 @Component
 @Scope("prototype")
 public class PantallaCuestionarioController implements Initializable {
@@ -128,7 +128,7 @@ public class PantallaCuestionarioController implements Initializable {
         lblTiempoRestante.setText(String.format("Tiempo Restante: %02d:%02d", s / 60, s % 60));
     }
 
-    // 5.A: se agotó el tiempo máximo; queda INCOMPLETO si faltaban bloques
+    //se agotó el tiempo máximo; queda INCOMPLETO si faltaban bloques
     private void forzarCierrePorTiempoExpirado() {
         if (cerrando) {
             return;
@@ -143,7 +143,6 @@ public class PantallaCuestionarioController implements Initializable {
         mostrarPopUpFinalizacionCuestionario();
     }
 
-    // ---------- acciones ----------
 
     @FXML
     public void escucharClickSiguiente() {
