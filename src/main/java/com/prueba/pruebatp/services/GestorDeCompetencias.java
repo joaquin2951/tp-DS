@@ -82,6 +82,12 @@ public class GestorDeCompetencias {
         return ResultadoABM.OK;
     }
 
+    /** Se usa entre gestores. */
+    @Transactional(readOnly = true)
+    public Competencia obtenerCompetencia(int codigo) {
+        return obtener(codigo);
+    }
+
     private Competencia obtener(int codigo) {
         return competenciaDAO.buscarPorCodigo(codigo)
                 .orElseThrow(() -> new IllegalArgumentException("No existe la competencia " + codigo));

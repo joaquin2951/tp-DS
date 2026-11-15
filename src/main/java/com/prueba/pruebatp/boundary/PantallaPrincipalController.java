@@ -81,7 +81,13 @@ public class PantallaPrincipalController implements Initializable {
 
     @FXML
     public void escucharClickFactores() {
-        mostrarEnConstruccion("Gestionar Factores");
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaFactor.fxml",
+                    "Capital Humano - Gestor de Factores", lblBienvenida);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla de factores");
+        }
     }
 
     @FXML
