@@ -22,9 +22,22 @@ public interface IOpcionDeRespuestaDAO extends JpaRepository<OpcionDeRespuesta, 
     @Query("SELECT o FROM OpcionDeRespuesta o WHERE LOWER(o.nombre) LIKE LOWER(CONCAT('%', :nombre, '%')) ORDER BY o.nombre")
     List<OpcionDeRespuesta> buscarPorNombre(@Param("nombre") String nombre);
 
-    // cantidad de opciones de preguntas que usan algún ítem de este conjunto
+    // el nombre es único (incluso entre las dadas de baja)
+    boolean existsByNombreIgnoreCase(String nombre);
+
+    default boolean existeNombre(String nombre) { return existsByNombreIgnoreCase(nombre); }
+
+    // cantidad de opciones de preguntas que usan algún ítem de este conjunto (activas o no)
     @Query("SELECT COUNT(o) FROM Opcion o WHERE o.itemOpcion.opcionDeRespuesta.idOpcionDeRespuesta = :id")
     long contarUsos(@Param("id") int idOpcionDeRespuesta);
 
     default boolean estaEnUso(int idOpcionDeRespuesta) { return contarUsos(idOpcionDeRespuesta) > 0; }
+
+    // cantidad de preguntas activas que usan este conjunto
+    @Query("""
+            SELECT COUNT(DISTINCT o.pregunta.idPregunta) FROM Opcion o
+            WHERE o.estaActiva = true AND o.pregunta.estaActiva = true
+              AND o.itemOpcion.opcionDeRespuesta.idOpcionDeRespuesta = :id
+            """)
+    long contarPreguntasActivas(@Param("id") int idOpcionDeRespuesta);
 }

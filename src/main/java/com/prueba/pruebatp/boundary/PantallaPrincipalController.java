@@ -103,7 +103,13 @@ public class PantallaPrincipalController implements Initializable {
 
     @FXML
     public void escucharClickOpcionesDeRespuestas() {
-        mostrarEnConstruccion("Gestionar Opciones de Respuestas");
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaRespuesta.fxml",
+                    "Capital Humano - Gestor de Opciones de Respuesta", lblBienvenida);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla de opciones de respuesta");
+        }
     }
 
     @FXML
