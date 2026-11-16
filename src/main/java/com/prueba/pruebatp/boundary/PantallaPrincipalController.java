@@ -132,7 +132,12 @@ public class PantallaPrincipalController implements Initializable {
 
     @FXML
     public void escucharClickReporteComparativo() {
-        mostrarEnConstruccion("Reporte Comparativo");
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaFunciones.fxml", "Capital Humano - Reporte Comparativo", btnReporteComparativo);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla del reporte comparativo");
+        }
     }
 
     @FXML
