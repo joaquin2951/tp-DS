@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Gestionar Preguntas. Habla únicamente con GestorDePreguntas. */
+/** CU020 - Gestionar Preguntas. Habla únicamente con GestorDePreguntas. */
 @Component
 @Scope("prototype")
 public class PantallaBusquedaPreguntaController implements Initializable {
@@ -167,11 +167,21 @@ public class PantallaBusquedaPreguntaController implements Initializable {
 
     @FXML
     public void escucharClickModificar() {
-        mostrarAviso(Alert.AlertType.INFORMATION, "En construcción",
-                "CU022 - Modificar Pregunta todavía no está implementado.");
+        PreguntaDTO seleccionada = tblPreguntas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) return;
+        try {
+            navegador.abrirModal("/fxml/PantallaFormularioPregunta.fxml", "Modificar pregunta", btnModificar,
+                    (PantallaFormularioPreguntaController formulario) ->
+                            formulario.inicializar(TipoModoFormulario.MODIFICACION, seleccionada)); // CU022
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAviso(Alert.AlertType.ERROR, "Error", "No se pudo abrir la pantalla de modificación de preguntas");
+            return;
+        }
+        refrescarGrilla(); // vuelve al CU020 y actualiza la grilla
     }
 
-    // Dar de baja pregunta
+    // CU023 - Dar de baja pregunta
     @FXML
     public void escucharClickEliminar() {
         PreguntaDTO seleccionada = tblPreguntas.getSelectionModel().getSelectedItem();

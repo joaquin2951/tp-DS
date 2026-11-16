@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Comparator;
 import java.util.List;
 
-/** CU020 (gestionar), CU021 (alta) y CU023 (baja) de preguntas. */
+/** CU020 (gestionar), CU021 (alta), CU022 (modificación) y CU023 (baja) de preguntas. */
 @Service
 public class GestorDePreguntas {
 
@@ -122,6 +122,72 @@ public class GestorDePreguntas {
 
         preguntaDAO.guardar(nueva); // persiste la pregunta y sus opciones (composición)
         gestorDeAuditoria.registrar(idUsuario, "ALTA", "Pregunta", nueva.getIdPregunta());
+        return ResultadoAltaPregunta.OK;
+    }
+
+    // ---------- CU022: modificación ----------
+
+    /**
+     * La competencia y el factor de una pregunta no se modifican. Si se mantiene la misma opción de respuesta, se
+     * actualizan las ponderaciones en el lugar. Si se elige otra, las opciones anteriores se dan de baja (quedan para
+     * las respuestas de cuestionarios ya contestados) y se crean las nuevas.
+     */
+    @Transactional
+    public ResultadoAltaPregunta modificarPregunta(int idPregunta, String nombre, String pregunta, String descripcion,
+                                                   int idOpcionDeRespuesta, List<OpcionDTO> opciones,
+                                                   int idUsuario) {
+        if (!validarPonderaciones(opciones)) {
+            return ResultadoAltaPregunta.PONDERACIONES_INVALIDAS;
+        }
+
+        Pregunta entidad = preguntaDAO.findById(idPregunta)
+                .orElseThrow(() -> new IllegalArgumentException("No existe la pregunta " + idPregunta));
+        if (!entidad.isEstaActiva()) {
+            throw new IllegalArgumentException("La pregunta " + idPregunta + " está dada de baja");
+        }
+
+        int codigoFactor = entidad.getFactor().getCodigo();
+        if (preguntaDAO.existeOtraPorNombreEnFactor(nombre, codigoFactor, idPregunta)
+                || preguntaDAO.existeOtraPorPreguntaEnFactor(pregunta, codigoFactor, idPregunta)) {
+            return ResultadoAltaPregunta.PREGUNTA_DUPLICADA;
+        }
+
+        OpcionDeRespuesta conjunto = gestorOpcionesDeRespuestas.obtenerOpcionDeRespuesta(idOpcionDeRespuesta);
+
+        entidad.setNombre(nombre);
+        entidad.setPregunta(pregunta);
+        entidad.setDescripcion(descripcion);
+
+        List<Opcion> vigentes = entidad.getOpciones().stream().filter(Opcion::isEstaActiva).toList();
+        boolean mismoConjunto = !vigentes.isEmpty() && vigentes.get(0).getItemOpcion()
+                .getOpcionDeRespuesta().getIdOpcionDeRespuesta() == idOpcionDeRespuesta;
+
+        if (mismoConjunto) {
+            if (opciones.size() != vigentes.size()) {
+                throw new IllegalArgumentException("Las opciones no coinciden con las de la pregunta");
+            }
+            for (Opcion existente : vigentes) {
+                OpcionDTO dto = opciones.stream()
+                        .filter(d -> d.getIdItemOpcion() == existente.getItemOpcion().getIdItemOpcion())
+                        .findFirst()
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "Falta la ponderación del ítem " + existente.getItemOpcion().getIdItemOpcion()));
+                existente.setPonderacion(dto.getPonderacion());
+            }
+        } else {
+            vigentes.forEach(o -> o.setEstaActiva(false));
+            for (OpcionDTO dto : opciones) {
+                ItemOpcion item = conjunto.getItems().stream()
+                        .filter(i -> i.getIdItemOpcion() == dto.getIdItemOpcion())
+                        .findFirst()
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "El ítem " + dto.getIdItemOpcion() + " no pertenece a la opción de respuesta seleccionada"));
+                new Opcion(entidad, item, dto.getPonderacion()); // se agrega a la pregunta
+            }
+        }
+
+        preguntaDAO.modificar(entidad);
+        gestorDeAuditoria.registrar(idUsuario, "MODIFICACION", "Pregunta", idPregunta);
         return ResultadoAltaPregunta.OK;
     }
 

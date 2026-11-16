@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Dar de alta pregunta. Habla únicamente con GestorDePreguntas. */
+/** CU021 - Dar de alta pregunta y CU022 - Modificar pregunta. Habla únicamente con GestorDePreguntas. */
 @Component
 @Scope("prototype")
 public class PantallaFormularioPreguntaController implements Initializable {
@@ -52,6 +52,10 @@ public class PantallaFormularioPreguntaController implements Initializable {
             "Las ponderaciones deben ser positivas o cero y su suma debe ser igual a 10.";
 
     @FXML private Label lblAvatar;
+    @FXML private Label lblCabecera;
+    @FXML private Label lblTitulo;
+    @FXML private Label lblBadgeCU;
+    @FXML private Label lblSubtitulo;
     @FXML private TextField txtNombrePregunta;
     @FXML private TextArea txtPregunta;
     @FXML private TextArea txtDescripcion;
@@ -83,6 +87,7 @@ public class PantallaFormularioPreguntaController implements Initializable {
     private SesionActual sesionActual;
 
     private TipoModoFormulario modoActivo = TipoModoFormulario.ALTA;
+    private PreguntaDTO preguntaEnEdicion; // solo en modo MODIFICACION
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -123,17 +128,30 @@ public class PantallaFormularioPreguntaController implements Initializable {
     }
 
     public void inicializar(TipoModoFormulario modo, PreguntaDTO datos) {
-        if (modo != TipoModoFormulario.ALTA) {
-            throw new UnsupportedOperationException("Solo está implementado el modo ALTA (CU021)");
-        }
         this.modoActivo = modo;
+        this.preguntaEnEdicion = modo == TipoModoFormulario.MODIFICACION ? datos : null;
         lblAvatar.setText(sesionActual.getInicialesUsuario());
         limpiarErrores();
+        tblOpciones.getItems().clear();
+
+        if (modo == TipoModoFormulario.MODIFICACION && datos != null) {
+            inicializarModificacion(datos);
+            return;
+        }
+
+        // CU021 - alta
+        lblCabecera.setText("⚡ Capit@l Humano — Dar de Alta Pregunta (CU021)");
+        lblTitulo.setText("Alta de Preguntas");
+        lblBadgeCU.setText("CU021");
+        lblSubtitulo.setText("Complete los datos obligatorios para registrar una nueva pregunta en el sistema.");
+        btnGenerarConIA.setVisible(true);
+        btnGenerarConIA.setManaged(true);
+        drpCompetencia.setDisable(false);
+        drpFactor.setDisable(false);
 
         txtNombrePregunta.clear();
         txtPregunta.clear();
         txtDescripcion.clear();
-        tblOpciones.getItems().clear();
 
         drpCompetencia.getItems().setAll(gestorDePreguntas.obtenerCompetencias());
         drpCompetencia.setValue(null);   // dispara escucharCambioCompetencia
@@ -141,8 +159,51 @@ public class PantallaFormularioPreguntaController implements Initializable {
         drpOpcionRespuesta.setValue(null); // dispara escucharCambioOpcionRespuesta
     }
 
+    // CU022 - modificación: competencia y factor son de solo lectura
+    private void inicializarModificacion(PreguntaDTO datos) {
+        lblCabecera.setText("⚡ Capit@l Humano — Modificar Pregunta (CU022)");
+        lblTitulo.setText("Modificar Pregunta");
+        lblBadgeCU.setText("CU022");
+        lblSubtitulo.setText("Modifique los datos que desee cambiar. La competencia y el factor no pueden cambiarse.");
+        btnGenerarConIA.setVisible(false);
+        btnGenerarConIA.setManaged(false);
+
+        txtNombrePregunta.setText(datos.getNombre());
+        txtPregunta.setText(datos.getPregunta());
+        txtDescripcion.setText(datos.getDescripcion() == null ? "" : datos.getDescripcion());
+
+        CompetenciaDTO competencia = new CompetenciaDTO(datos.getCodigoCompetencia(), datos.getNombreCompetencia(), "");
+        FactorDTO factor = new FactorDTO(datos.getCodigoFactor(), datos.getNombreFactor(), "",
+                datos.getNombreCompetencia(), datos.getCodigoCompetencia(), 0);
+        drpCompetencia.getItems().setAll(competencia);
+        drpCompetencia.setValue(competencia); // escucharCambioCompetencia no hace nada en modo MODIFICACION
+        drpFactor.getItems().setAll(factor);
+        drpFactor.setValue(factor);
+        drpCompetencia.setDisable(true);
+        drpFactor.setDisable(true);
+
+        // opciones de respuesta activas; si la actual ya no figura (fue dada de baja) se conserva igual
+        List<OpcionDeRespuestaDTO> disponibles = new ArrayList<>(gestorDePreguntas.obtenerOpcionesDeRespuesta());
+        OpcionDeRespuestaDTO actual = disponibles.stream()
+                .filter(o -> o.getIdOpcionDeRespuesta() == datos.getIdOpcionDeRespuesta())
+                .findFirst().orElse(null);
+        if (actual == null) {
+            List<ItemOpcionDTO> items = datos.getOpciones().stream()
+                    .map(o -> new ItemOpcionDTO(o.getIdItemOpcion(), o.getOrdenVisualizacion(), o.getDescripcion()))
+                    .toList();
+            actual = new OpcionDeRespuestaDTO(datos.getIdOpcionDeRespuesta(), datos.getNombreOpcionDeRespuesta(),
+                    "", items);
+            disponibles.add(actual);
+        }
+        drpOpcionRespuesta.getItems().setAll(disponibles);
+        drpOpcionRespuesta.setValue(actual); // dispara escucharCambioOpcionRespuesta
+    }
+
     @FXML
     public void escucharCambioCompetencia() {
+        if (modoActivo == TipoModoFormulario.MODIFICACION) {
+            return; // la competencia y el factor no se pueden cambiar
+        }
         drpFactor.getItems().clear();
         drpFactor.setValue(null);
         CompetenciaDTO competencia = drpCompetencia.getValue();
@@ -155,7 +216,14 @@ public class PantallaFormularioPreguntaController implements Initializable {
     public void escucharCambioOpcionRespuesta() {
         OpcionDeRespuestaDTO seleccionada = drpOpcionRespuesta.getValue();
         List<OpcionDTO> filas = new ArrayList<>();
-        if (seleccionada != null) {
+        if (seleccionada != null && preguntaEnEdicion != null
+                && seleccionada.getIdOpcionDeRespuesta() == preguntaEnEdicion.getIdOpcionDeRespuesta()) {
+            // misma opción de respuesta que ya tiene la pregunta: se muestran sus ponderaciones actuales
+            for (OpcionDTO o : preguntaEnEdicion.getOpciones()) {
+                filas.add(new OpcionDTO(o.getIdItemOpcion(), o.getOrdenVisualizacion(), o.getDescripcion(),
+                        o.getPonderacion()));
+            }
+        } else if (seleccionada != null) {
             for (ItemOpcionDTO item : seleccionada.getItems()) {
                 filas.add(new OpcionDTO(item.getIdItemOpcion(), item.getOrdenVisualizacion(),
                         item.getDescripcion(), 0.0));
@@ -205,33 +273,42 @@ public class PantallaFormularioPreguntaController implements Initializable {
 
         ResultadoAltaPregunta resultado;
         try {
-            resultado = gestorDePreguntas.altaPregunta(nombre, pregunta,
-                    descripcion.isEmpty() ? null : descripcion,
-                    factor.getCodigo(), opcionDeRespuesta.getIdOpcionDeRespuesta(),
-                    new ArrayList<>(tblOpciones.getItems()),
-                    sesionActual.getUsuarioLogueado().getIdUsuario());
+            String desc = descripcion.isEmpty() ? null : descripcion;
+            int idUsuario = sesionActual.getUsuarioLogueado().getIdUsuario();
+            List<OpcionDTO> opciones = new ArrayList<>(tblOpciones.getItems());
+            resultado = modoActivo == TipoModoFormulario.ALTA
+                    ? gestorDePreguntas.altaPregunta(nombre, pregunta, desc, factor.getCodigo(),
+                            opcionDeRespuesta.getIdOpcionDeRespuesta(), opciones, idUsuario)
+                    : gestorDePreguntas.modificarPregunta(preguntaEnEdicion.getIdPregunta(), nombre, pregunta, desc,
+                            opcionDeRespuesta.getIdOpcionDeRespuesta(), opciones, idUsuario);
         } catch (Exception e) {
             e.printStackTrace();
-            mostrarAviso(Alert.AlertType.ERROR, "Error", "No se pudo registrar la pregunta: " + e.getMessage());
+            mostrarAviso(Alert.AlertType.ERROR, "Error", "No se pudo guardar la pregunta: " + e.getMessage());
             return;
         }
 
         switch (resultado) {
             case PONDERACIONES_INVALIDAS -> mostrarError(lblErrorPonderacion, MSG020_05);
-            case PREGUNTA_DUPLICADA -> mostrarAviso(Alert.AlertType.INFORMATION, "Aviso",
-                    "La pregunta realizada ya existe para la competencia " + competencia.getNombre()
-                            + " y el factor " + factor.getNombre() + "."); // MSG020_03
+            case PREGUNTA_DUPLICADA -> {
+                mostrarAviso(Alert.AlertType.INFORMATION, "Aviso",
+                        "La pregunta realizada ya existe para la competencia " + competencia.getNombre()
+                                + " y el factor " + factor.getNombre() + "."); // MSG020_03
+                txtNombrePregunta.requestFocus(); // CU022 2.C.2: foco en el campo Nombre
+            }
             case OK -> {
-                if (mostrarPopUpCargarOtraPregunta(nombre)) {
-                    inicializar(TipoModoFormulario.ALTA, null);
+                if (modoActivo == TipoModoFormulario.MODIFICACION) {
+                    mostrarAviso(Alert.AlertType.INFORMATION, "Aviso", "La operación ha culminado con éxito");
+                    cerrarVentana(); // vuelve al CU020
+                } else if (mostrarPopUpCargarOtraPregunta(nombre)) {
+                    inicializar(TipoModoFormulario.ALTA, null); // el CU reinicia desde el paso 1
                 } else {
-                    cerrarVentana();
+                    cerrarVentana(); // vuelve al CU020
                 }
             }
         }
     }
 
-    // devuelve true si el consultor elige SI
+    // MSG020_04: devuelve true si el consultor elige SI
     public boolean mostrarPopUpCargarOtraPregunta(String nombrePregunta) {
         ButtonType si = new ButtonType("SI", ButtonBar.ButtonData.YES);
         ButtonType no = new ButtonType("NO", ButtonBar.ButtonData.NO);
@@ -243,6 +320,7 @@ public class PantallaFormularioPreguntaController implements Initializable {
         return respuesta.isPresent() && respuesta.get() == si;
     }
 
+    // ---------- internos ----------
 
     private boolean validarTexto(Label etiquetaError, String valor, int maximo, boolean obligatorio) {
         if (obligatorio && valor.isEmpty()) {

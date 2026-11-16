@@ -24,6 +24,21 @@ public interface IPreguntaDAO extends JpaRepository<Pregunta, Integer> {
 
     boolean existsByPreguntaIgnoreCaseAndFactorCodigoAndEstaActivaTrue(String pregunta, int codigoFactor);
 
+    // idem, pero ignorando a la propia pregunta (para la modificación)
+    boolean existsByNombreIgnoreCaseAndFactorCodigoAndEstaActivaTrueAndIdPreguntaNot(
+            String nombre, int codigoFactor, int idPregunta);
+
+    boolean existsByPreguntaIgnoreCaseAndFactorCodigoAndEstaActivaTrueAndIdPreguntaNot(
+            String pregunta, int codigoFactor, int idPregunta);
+
+    default boolean existeOtraPorNombreEnFactor(String nombre, int codigoFactor, int idPregunta) {
+        return existsByNombreIgnoreCaseAndFactorCodigoAndEstaActivaTrueAndIdPreguntaNot(nombre, codigoFactor, idPregunta);
+    }
+
+    default boolean existeOtraPorPreguntaEnFactor(String pregunta, int codigoFactor, int idPregunta) {
+        return existsByPreguntaIgnoreCaseAndFactorCodigoAndEstaActivaTrueAndIdPreguntaNot(pregunta, codigoFactor, idPregunta);
+    }
+
     default boolean existePorNombreEnFactor(String nombre, int codigoFactor) {
         return existsByNombreIgnoreCaseAndFactorCodigoAndEstaActivaTrue(nombre, codigoFactor);
     }

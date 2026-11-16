@@ -8,7 +8,7 @@
     <!-- Encabezado Superior -->
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Dar de Alta Pregunta (CU021)" />
+            <Label fx:id="lblCabecera" styleClass="header-title" text="⚡ Capit@l Humano — Dar de Alta Pregunta (CU021)" />
             <Region HBox.hgrow="ALWAYS" />
             <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CONSULTOR" />
@@ -32,10 +32,10 @@
                 <!-- Título de la Sección -->
                 <VBox spacing="4">
                     <HBox alignment="CENTER_LEFT" spacing="10">
-                        <Label styleClass="welcome-title" text="Alta de Preguntas" />
-                        <Label styleClass="badge-cu" text="CU021" />
+                        <Label fx:id="lblTitulo" styleClass="welcome-title" text="Alta de Preguntas" />
+                        <Label fx:id="lblBadgeCU" styleClass="badge-cu" text="CU021" />
                     </HBox>
-                    <Label styleClass="welcome-subtitle" text="Complete los datos obligatorios para registrar una nueva pregunta en el sistema." />
+                    <Label fx:id="lblSubtitulo" styleClass="welcome-subtitle" text="Complete los datos obligatorios para registrar una nueva pregunta en el sistema." />
                 </VBox>
 
                 <!-- Formulario Principal -->
@@ -114,7 +114,7 @@
 
                 <!-- Botones de Acción Inferiores -->
                 <HBox alignment="CENTER_RIGHT" spacing="12" style="-fx-padding: 10 0 0 0;">
-                    <Button fx:id="btnAceptar" onAction="#escucharClickAceptar" styleClass="btn-primary" text="✔️ Aceptar" />
+                    <Button fx:id="btnAceptar" onAction="#escucharClickAceptar" styleClass="btn-primary" text="✔ Aceptar" />
                     <Button fx:id="btnCancelar" onAction="#escucharClickCancelar" styleClass="btn-cancel" text="❌ Cancelar" />
                 </HBox>
 
