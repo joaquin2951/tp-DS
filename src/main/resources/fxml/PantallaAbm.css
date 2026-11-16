@@ -274,3 +274,11 @@
 .btn-link:hover { -fx-underline: true; }
 
 .btn-action:disabled, .btn-danger:disabled { -fx-opacity: 0.4; }
+
+/* --- Desplegable editable (empresa del puesto): el campo de texto interno hereda el tema oscuro --- */
+.custom-combo > .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e6edf3;
+    -fx-prompt-text-fill: #484f58;
+    -fx-padding: 0 4px 0 0;
+}

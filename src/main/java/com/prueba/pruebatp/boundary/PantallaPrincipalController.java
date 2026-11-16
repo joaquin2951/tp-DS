@@ -65,7 +65,13 @@ public class PantallaPrincipalController implements Initializable {
 
     @FXML
     public void escucharClickPuestos() {
-        mostrarEnConstruccion("Gestionar Puestos");
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaPuesto.fxml",
+                    "Capital Humano - Gestor de Puestos", lblBienvenida);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla de puestos");
+        }
     }
 
     @FXML

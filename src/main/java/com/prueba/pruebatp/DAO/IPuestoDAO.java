@@ -1,10 +1,12 @@
 package com.prueba.pruebatp.DAO;
 
 import com.prueba.pruebatp.domain.Puesto;
+import com.prueba.pruebatp.enums.EstadoCuestionario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,4 +32,31 @@ public interface IPuestoDAO extends JpaRepository<Puesto, Integer> {
     List<Puesto> buscarPorFiltros(@Param("codigo") String codigo,
                                   @Param("nombre") String nombre,
                                   @Param("empresa") String empresa);
+
+    // empresas de los puestos activos (para el desplegable)
+    @Query("SELECT DISTINCT p.nombreEmpresa FROM Puesto p WHERE p.estaActivo = true ORDER BY p.nombreEmpresa")
+    List<String> buscarEmpresasActivas();
+
+    // ¿hay otro puesto activo (de código distinto) con ese nombre en esa empresa?
+    boolean existsByNombreIgnoreCaseAndNombreEmpresaIgnoreCaseAndEstaActivoTrueAndCodigoNot(
+            String nombre, String nombreEmpresa, int codigoAExcluir);
+
+    default boolean existeNombreActivoEnEmpresa(String nombre, String empresa, int codigoAExcluir) {
+        return existsByNombreIgnoreCaseAndNombreEmpresaIgnoreCaseAndEstaActivoTrueAndCodigoNot(
+                nombre, empresa, codigoAExcluir);
+    }
+
+    // cuestionarios del puesto (en cualquiera de sus evaluaciones) que están en alguno de esos estados
+    @Query("""
+            SELECT COUNT(c) FROM Cuestionario c
+            WHERE c.evaluacion.puesto.codigo = :codigo AND c.estado IN :estados
+            """)
+    long contarCuestionariosEnEstados(@Param("codigo") int codigo,
+                                      @Param("estados") Collection<EstadoCuestionario> estados);
+
+    // candidatos que todavía pueden contestar (ACTIVO) o están contestando (EN_PROCESO)
+    default long contarCuestionariosPendientes(int codigo) {
+        return contarCuestionariosEnEstados(codigo,
+                List.of(EstadoCuestionario.ACTIVO, EstadoCuestionario.EN_PROCESO));
+    }
 }
