@@ -154,7 +154,7 @@ public class PantallaFormularioCompetenciaController implements Initializable {
                     }
                 } else {
                     mostrarAviso(Alert.AlertType.INFORMATION, "Aviso",
-                            "La competencia " + nombre + " se ha modificado correctamente.");
+                            "La operación ha culminado con éxito");
                     cerrarVentana();
                 }
             }

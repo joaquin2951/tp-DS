@@ -181,13 +181,9 @@ public class PantallaBusquedaFactorController implements Initializable {
 
     // devuelve true si el consultor confirma la eliminación
     public boolean mostrarPopUpConfirmacion(FactorDTO factor) {
-        String texto = "Los datos del factor " + factor.getNombre() + " serán eliminados del sistema.";
-        if (factor.getCantidadPreguntas() > 0) {
-            texto += "\n\nTambién se eliminarán sus " + factor.getCantidadPreguntas()
-                    + (factor.getCantidadPreguntas() == 1 ? " pregunta." : " preguntas.");
-        }
-        ButtonType eliminar = new ButtonType("Eliminar", ButtonBar.ButtonData.OK_DONE);
-        ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        String texto = "Los datos del factor " + factor.getNombre() + " y sus preguntas serán eliminados del sistema."; // CU019
+        ButtonType eliminar = new ButtonType("ELIMINAR", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelar = new ButtonType("CANCELAR", ButtonBar.ButtonData.CANCEL_CLOSE);
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION, texto, eliminar, cancelar);
         confirmacion.setTitle("Confirmar Eliminación");
         confirmacion.setHeaderText(null);

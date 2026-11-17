@@ -202,7 +202,7 @@ public class PantallaFormularioFactorController implements Initializable {
                     }
                 } else {
                     mostrarAviso(Alert.AlertType.INFORMATION, "Aviso",
-                            "El factor " + nombre + " se ha modificado correctamente.");
+                            "La operación ha culminado con éxito");
                     cerrarVentana();
                 }
             }

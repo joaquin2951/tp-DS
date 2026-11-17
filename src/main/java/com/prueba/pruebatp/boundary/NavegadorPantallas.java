@@ -55,6 +55,7 @@ public class NavegadorPantallas {
         Scene escena = origen.getScene();
         Stage stage = (Stage) escena.getWindow();
         escena.setRoot(raiz);
+        ReglasDeEntrada.aplicar(escena); // mayúsculas y tecla Enter
         stage.setTitle(titulo);
         stage.setMaximized(true);
     }
@@ -66,6 +67,7 @@ public class NavegadorPantallas {
         Stage nueva = new Stage();
         nueva.setTitle(titulo);
         nueva.setScene(new Scene(raiz, pantalla.getWidth(), pantalla.getHeight()));
+        ReglasDeEntrada.aplicar(nueva.getScene());
         nueva.setMaximized(true);
         nueva.show();
         origen.getScene().getWindow().hide();
@@ -89,6 +91,7 @@ public class NavegadorPantallas {
         modal.initModality(Modality.WINDOW_MODAL);
         modal.setTitle(titulo);
         modal.setScene(new Scene(raiz, duenio.getWidth(), duenio.getHeight()));
+        ReglasDeEntrada.aplicar(modal.getScene());
         modal.setX(duenio.getX());
         modal.setY(duenio.getY());
         modal.setMaximized(true);
@@ -111,6 +114,7 @@ public class NavegadorPantallas {
         dialogo.initModality(Modality.WINDOW_MODAL);
         dialogo.setTitle(titulo);
         dialogo.setScene(new Scene(raiz));
+        ReglasDeEntrada.aplicar(dialogo.getScene());
         dialogo.setResizable(false);
         dialogo.setOnShown(e -> {
             dialogo.setX(duenio.getX() + (duenio.getWidth() - dialogo.getWidth()) / 2);

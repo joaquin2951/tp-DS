@@ -86,8 +86,8 @@
 
                     <!-- Botones de Acción Inferiores -->
                     <HBox alignment="CENTER_RIGHT" spacing="12" style="-fx-padding: 10 0 0 0;">
-                        <Button fx:id="btnModificar" disable="true" onAction="#escucharClickModificar" styleClass="btn-action" text="✏️ Modificar" />
-                        <Button fx:id="btnEliminar" disable="true" onAction="#escucharClickEliminar" styleClass="btn-danger" text="🗑️ Eliminar" />
+                        <Button fx:id="btnModificar" disable="true" onAction="#escucharClickModificar" styleClass="btn-action" text="✏ Modificar" />
+                        <Button fx:id="btnEliminar" disable="true" onAction="#escucharClickEliminar" styleClass="btn-danger" text="🗑 Eliminar" />
                         <Button fx:id="btnSalir" onAction="#escucharClickSalir" styleClass="btn-cancel" text="🚪 Salir" />
                     </HBox>
                 </VBox>

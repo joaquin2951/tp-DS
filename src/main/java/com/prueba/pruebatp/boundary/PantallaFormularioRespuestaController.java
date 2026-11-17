@@ -81,6 +81,8 @@ public class PantallaFormularioRespuestaController implements Initializable {
     private final ObservableList<ItemOpcionDTO> items = FXCollections.observableArrayList();
     // true cuando hay preguntas que usan la opción: no se pueden agregar, quitar ni reordenar ítems
     private final SimpleBooleanProperty estructuraBloqueada = new SimpleBooleanProperty(false);
+    // CU030: en la modificación nunca se pueden agregar ni quitar ítems
+    private final SimpleBooleanProperty sinAgregarNiQuitar = new SimpleBooleanProperty(false);
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -92,17 +94,17 @@ public class PantallaFormularioRespuestaController implements Initializable {
         colDescripcionItem.setSortable(false);
         colDescripcionItem.setCellFactory(TextFieldTableCell.forTableColumn());
         colDescripcionItem.setOnEditCommit(e -> {
-            e.getRowValue().setDescripcion(e.getNewValue() == null ? "" : e.getNewValue().trim());
+            e.getRowValue().setDescripcion(e.getNewValue() == null ? "" : e.getNewValue().trim().toUpperCase());
             tblOpciones.refresh();
         });
 
-        // agregar, quitar y mover solo cuando la estructura no está bloqueada
-        txtNuevoItem.disableProperty().bind(estructuraBloqueada);
-        btnAgregarItem.disableProperty().bind(estructuraBloqueada);
+        // agregar y quitar solo en el alta; mover solo si ninguna pregunta usa la opción
+        txtNuevoItem.disableProperty().bind(sinAgregarNiQuitar);
+        btnAgregarItem.disableProperty().bind(sinAgregarNiQuitar);
         var sinSeleccion = tblOpciones.getSelectionModel().selectedItemProperty().isNull();
         btnSubirItem.disableProperty().bind(sinSeleccion.or(estructuraBloqueada));
         btnBajarItem.disableProperty().bind(sinSeleccion.or(estructuraBloqueada));
-        btnQuitarItem.disableProperty().bind(sinSeleccion.or(estructuraBloqueada));
+        btnQuitarItem.disableProperty().bind(sinSeleccion.or(sinAgregarNiQuitar));
     }
 
     public void inicializar(TipoModoFormulario modo, OpcionDeRespuestaDTO datos) {
@@ -123,12 +125,14 @@ public class PantallaFormularioRespuestaController implements Initializable {
                 items.add(new ItemOpcionDTO(i.getIdItemOpcion(), i.getOrdenVisualizacion(), i.getDescripcion()));
             }
             estructuraBloqueada.set(datos.isEstructuraBloqueada());
-            if (datos.isEstructuraBloqueada()) {
-                lblAvisoEnUso.setText("Esta opción de respuesta está siendo usada por preguntas: solo puede "
-                        + "modificar la descripción de sus ítems. No se pueden agregar, quitar ni reordenar.");
-                lblAvisoEnUso.setVisible(true);
-                lblAvisoEnUso.setManaged(true);
-            }
+            sinAgregarNiQuitar.set(true);
+            lblAvisoEnUso.setText(datos.isEstructuraBloqueada()
+                    ? "Esta opción de respuesta está siendo usada por preguntas: solo puede modificar la "
+                      + "descripción de sus ítems. No se pueden agregar, quitar ni reordenar."
+                    : "En la modificación no se pueden agregar ni quitar ítems: puede cambiar su descripción "
+                      + "y su orden.");
+            lblAvisoEnUso.setVisible(true);
+            lblAvisoEnUso.setManaged(true);
         } else {
             idOpcionEnEdicion = 0;
             lblTitulo.setText("Alta de Opciones de Respuesta");
@@ -137,12 +141,15 @@ public class PantallaFormularioRespuestaController implements Initializable {
             txtNombre.setDisable(false);
             txtDescripcion.clear();
             estructuraBloqueada.set(false);
+            sinAgregarNiQuitar.set(false);
+            lblAvisoEnUso.setVisible(false);
+            lblAvisoEnUso.setManaged(false);
         }
     }
 
     @FXML
     public void escucharClickAgregarItem() {
-        if (estructuraBloqueada.get()) return;
+        if (sinAgregarNiQuitar.get()) return;
         String descripcion = txtNuevoItem.getText() == null ? "" : txtNuevoItem.getText().trim();
         ocultar(lblErrorItems);
         if (descripcion.isEmpty()) {
@@ -153,6 +160,11 @@ public class PantallaFormularioRespuestaController implements Initializable {
             mostrarError(lblErrorItems, "La descripción del ítem excede su longitud máxima (" + MAX_ITEM + ").");
             return;
         }
+        if (descripcionRepetida(descripcion, null)) {
+            mostrarError(lblErrorItems, "Ya existe un ítem con la descripción " + descripcion + "."); // CU029 2.D
+            txtNuevoItem.requestFocus();
+            return;
+        }
         items.add(new ItemOpcionDTO(0, items.size() + 1, descripcion));
         txtNuevoItem.clear();
         txtNuevoItem.requestFocus();
@@ -161,7 +173,7 @@ public class PantallaFormularioRespuestaController implements Initializable {
     @FXML
     public void escucharClickQuitarItem() {
         int indice = tblOpciones.getSelectionModel().getSelectedIndex();
-        if (indice < 0 || estructuraBloqueada.get()) return;
+        if (indice < 0 || sinAgregarNiQuitar.get()) return;
         items.remove(indice);
         renumerar();
     }
@@ -227,7 +239,7 @@ public class PantallaFormularioRespuestaController implements Initializable {
         switch (resultado) {
             case NOMBRE_DUPLICADO -> mostrarError(lblErrorNombre, "Ya existe una opción de respuesta con ese nombre.");
             case EN_USO -> mostrarError(lblErrorItems, "La opción de respuesta está siendo usada por preguntas: "
-                    + "no se pueden agregar, quitar ni reordenar sus ítems.");
+                    + "no se pueden reordenar sus ítems.");
             case OK -> {
                 if (modoActivo == TipoModoFormulario.ALTA) {
                     if (mostrarPopUpCargarOtraOpcionRespuesta(nombre)) {
@@ -237,7 +249,7 @@ public class PantallaFormularioRespuestaController implements Initializable {
                     }
                 } else {
                     mostrarAviso(Alert.AlertType.INFORMATION, "Aviso",
-                            "La opción de respuesta " + nombre + " se ha modificado correctamente.");
+                            "La operación ha culminado con éxito");
                     cerrarVentana();
                 }
             }
@@ -276,8 +288,26 @@ public class PantallaFormularioRespuestaController implements Initializable {
                         + " caracteres).");
                 return false;
             }
+            // CU029 2.D / CU030 2.C: descripciones repetidas
+            if (descripcionRepetida(d, i)) {
+                mostrarError(lblErrorItems, "La descripción del ítem " + d + " está repetida: cada ítem debe "
+                        + "tener una descripción distinta.");
+                tblOpciones.getSelectionModel().select(i);
+                return false;
+            }
         }
         return true;
+    }
+
+    // ¿otro ítem (distinto de "excluido") tiene la misma descripción, sin distinguir mayúsculas?
+    private boolean descripcionRepetida(String descripcion, ItemOpcionDTO excluido) {
+        for (ItemOpcionDTO otro : items) {
+            if (otro != excluido && otro.getDescripcion() != null
+                    && otro.getDescripcion().trim().equalsIgnoreCase(descripcion.trim())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private String texto(TextField campo) {

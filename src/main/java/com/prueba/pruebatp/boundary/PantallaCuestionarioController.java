@@ -76,7 +76,7 @@ public class PantallaCuestionarioController implements Initializable {
 
         lblTituloBloque.setText("Bloque " + datosBloque.getNumeroBloque() + " de " + datosBloque.getTotalBloques());
         progressBarBloques.setProgress((datosBloque.getNumeroBloque() - 1) / (double) datosBloque.getTotalBloques());
-        btnSiguiente.setText(datosBloque.isEsUltimoBloque() ? "Finalizar ✔️" : "Siguiente Bloque ➔");
+        btnSiguiente.setText(datosBloque.isEsUltimoBloque() ? "Finalizar ✔" : "Siguiente Bloque ➔");
 
         contenedorPreguntas.getChildren().clear();
         gruposPorPregunta.clear();

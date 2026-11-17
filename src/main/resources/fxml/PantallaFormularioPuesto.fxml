@@ -85,7 +85,7 @@
                     </TableView>
 
                     <HBox alignment="CENTER_LEFT" spacing="12">
-                        <Button fx:id="btnSacarCompetencia" disable="true" onAction="#escucharClickSacarCompetencia" styleClass="btn-danger" text="🗑️ Sacar" />
+                        <Button fx:id="btnSacarCompetencia" disable="true" onAction="#escucharClickSacarCompetencia" styleClass="btn-danger" text="🗑 Sacar" />
                     </HBox>
 
                     <Label fx:id="lblErrorCompetencias" managed="false" styleClass="error-banner" text="" visible="false" wrapText="true" />

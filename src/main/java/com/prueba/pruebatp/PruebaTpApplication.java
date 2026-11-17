@@ -27,6 +27,8 @@ public class PruebaTpApplication extends Application {
         Parent root = fxmlLoader.load();
         javafx.geometry.Rectangle2D pantalla = javafx.stage.Screen.getPrimary().getVisualBounds();
         Scene scene = new Scene(root, pantalla.getWidth(), pantalla.getHeight());
+        // mayúsculas en los campos de texto y Enter = clic sobre un botón (requerimientos especiales de los CU)
+        com.prueba.pruebatp.boundary.ReglasDeEntrada.aplicar(scene);
 
         stage.setTitle("Sistema de Evaluación de Candidatos");
         stage.setScene(scene);

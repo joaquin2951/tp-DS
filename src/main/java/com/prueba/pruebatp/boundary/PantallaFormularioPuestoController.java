@@ -234,8 +234,17 @@ public class PantallaFormularioPuestoController implements Initializable {
 
         switch (resultado) {
             case CODIGO_DUPLICADO -> mostrarError(lblErrorCodigo, "Ya existe un puesto con ese código.");
-            case NOMBRE_DUPLICADO -> mostrarError(lblErrorNombre,
-                    "Ya existe un puesto activo con ese nombre en la empresa.");
+            case NOMBRE_DUPLICADO -> {
+                mostrarError(lblErrorNombre, "Ya existe un puesto activo con ese nombre en la empresa.");
+                txtNombrePuesto.requestFocus(); // CU010 2.B.2
+            }
+            case EN_USO -> {
+                // CU010 2.C
+                mostrarAviso(Alert.AlertType.WARNING, "Aviso", "Ya existen cuestionarios generados para el puesto "
+                        + nombre + ": no se pueden agregar ni quitar competencias. Sí puede modificar sus "
+                        + "puntajes mínimos.");
+                txtNombrePuesto.requestFocus(); // CU010 2.C.2
+            }
             case OK -> {
                 if (modoActivo == TipoModoFormulario.ALTA) {
                     if (mostrarPopUpCargarOtroPuesto(nombre)) {
@@ -245,7 +254,7 @@ public class PantallaFormularioPuestoController implements Initializable {
                     }
                 } else {
                     mostrarAviso(Alert.AlertType.INFORMATION, "Aviso",
-                            "El puesto " + nombre + " se ha modificado correctamente.");
+                            "La operación ha culminado con éxito");
                     cerrarVentana();
                 }
             }

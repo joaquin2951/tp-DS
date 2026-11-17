@@ -69,11 +69,13 @@ public class GestorDeCompetencias {
         return ResultadoABM.OK;
     }
 
-    /** Baja lógica. No se permite si algún puesto activo requiere la competencia. */
+    /** Baja lógica. No se permite si la competencia tiene factores activos o la requiere algún puesto activo. */
     @Transactional
     public ResultadoABM bajaCompetencia(int codigo, int idUsuario) {
         Competencia competencia = obtener(codigo);
-        if (competenciaDAO.contarPuestosActivosQueLaRequieren(codigo) > 0) {
+        // CU015 2.A: en uso si tiene factores asociados o está asociada a un puesto
+        if (competenciaDAO.contarFactoresActivos(codigo) > 0
+                || competenciaDAO.contarPuestosActivosQueLaRequieren(codigo) > 0) {
             return ResultadoABM.EN_USO;
         }
         competencia.setEstaActivo(false);

@@ -54,6 +54,15 @@ public interface IPuestoDAO extends JpaRepository<Puesto, Integer> {
     long contarCuestionariosEnEstados(@Param("codigo") int codigo,
                                       @Param("estados") Collection<EstadoCuestionario> estados);
 
+    // CU011: un puesto está en uso si tiene evaluaciones asociadas
+    @Query("SELECT COUNT(e) FROM Evaluacion e WHERE e.puesto.codigo = :codigo")
+    long contarEvaluaciones(@Param("codigo") int codigo);
+
+    // todos los cuestionarios generados para el puesto, en cualquier estado (CU010 2.C)
+    default long contarCuestionarios(int codigo) {
+        return contarCuestionariosEnEstados(codigo, List.of(EstadoCuestionario.values()));
+    }
+
     // candidatos que todavía pueden contestar (ACTIVO) o están contestando (EN_PROCESO)
     default long contarCuestionariosPendientes(int codigo) {
         return contarCuestionariosEnEstados(codigo,

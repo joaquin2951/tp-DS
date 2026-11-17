@@ -75,7 +75,7 @@
                     <HBox fx:id="boxMoverItems" alignment="CENTER_LEFT" spacing="12">
                         <Button fx:id="btnSubirItem" disable="true" onAction="#escucharClickSubirItem" styleClass="btn-cancel" text="▲ Subir" />
                         <Button fx:id="btnBajarItem" disable="true" onAction="#escucharClickBajarItem" styleClass="btn-cancel" text="▼ Bajar" />
-                        <Button fx:id="btnQuitarItem" disable="true" onAction="#escucharClickQuitarItem" styleClass="btn-danger" text="🗑️ Quitar" />
+                        <Button fx:id="btnQuitarItem" disable="true" onAction="#escucharClickQuitarItem" styleClass="btn-danger" text="🗑 Quitar" />
                     </HBox>
 
                     <Label fx:id="lblErrorItems" managed="false" styleClass="error-banner" text="" visible="false" wrapText="true" />

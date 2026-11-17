@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TableCell;
@@ -31,6 +32,8 @@ import java.util.ResourceBundle;
 public class PantallaBusquedaFuncionesController implements Initializable {
 
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    static final String MSG027_01 = "No ha seleccionado ningún candidato. Para continuar, seleccione un candidato "
+            + "de la grilla de Candidatos Evaluados.";
 
     @FXML private Label lblAvatar;
     @FXML private TextField txtNombreFuncion;
@@ -90,8 +93,8 @@ public class PantallaBusquedaFuncionesController implements Initializable {
         btnBuscarCandidatos.disableProperty().bind(tblFunciones.getSelectionModel().selectedItemProperty().isNull());
         tblFunciones.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) -> {
             tblCandidatosAEvaluar.getItems().clear();
-            lblFuncionSeleccionada.setText(actual == null ? "" : "Función: " + actual.getNombre()
-                    + " — " + actual.getNombreEmpresa());
+            lblFuncionSeleccionada.setText(actual == null ? "" : "PARA LA FUNCIÓN " + actual.getNombre().toUpperCase()
+                    + " (" + actual.getNombreEmpresa() + ")");
         });
 
         // se listan todas las funciones con candidatos evaluados al abrir; los filtros acotan la lista
@@ -149,8 +152,10 @@ public class PantallaBusquedaFuncionesController implements Initializable {
         CandidatoEvaluadoDTO candidato = tblCandidatosAEvaluar.getSelectionModel().getSelectedItem();
         if (candidato == null) {
             // 6.A: vuelve al paso 5 (la lista de candidatos sigue visible)
-            mostrarAviso(Alert.AlertType.WARNING, "Reporte Comparativo",
-                    "Debe seleccionar al menos un candidato de la lista.");
+            Alert aviso = new Alert(Alert.AlertType.WARNING, MSG027_01, new ButtonType("Entendido"));
+            aviso.setTitle("Aviso");
+            aviso.setHeaderText(null);
+            aviso.showAndWait();
             return;
         }
         try {

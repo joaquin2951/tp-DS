@@ -33,4 +33,7 @@ public interface ICompetenciaDAO extends JpaRepository<Competencia, Integer> {
     // cantidad de puestos activos que piden esta competencia
     @Query("SELECT COUNT(pc) FROM PuestoCompetencia pc WHERE pc.competencia.codigo = :codigo AND pc.puesto.estaActivo = true")
     long contarPuestosActivosQueLaRequieren(@Param("codigo") int codigo);
+
+    @Query("SELECT COUNT(f) FROM Factor f WHERE f.competencia.codigo = :codigo AND f.estaActivo = true")
+    long contarFactoresActivos(@Param("codigo") int codigo);
 }

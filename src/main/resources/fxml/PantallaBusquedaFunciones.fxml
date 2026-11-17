@@ -80,7 +80,7 @@
                 <!-- Candidatos evaluados -->
                 <VBox spacing="14" styleClass="card-panel">
                     <HBox alignment="CENTER_LEFT" spacing="12">
-                        <Label styleClass="card-section-title" text="Candidatos evaluados" />
+                        <Label styleClass="card-section-title" text="CANDIDATOS EVALUADOS" />
                         <Label fx:id="lblFuncionSeleccionada" styleClass="welcome-subtitle" text="" />
                     </HBox>
 

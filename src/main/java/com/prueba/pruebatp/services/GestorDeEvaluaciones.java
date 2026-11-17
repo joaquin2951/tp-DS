@@ -108,8 +108,9 @@ public class GestorDeEvaluaciones {
     }
 
     /**
-     * Devuelve las competencias del puesto que NO se pueden evaluar: las que no tienen factores
-     * o tienen algún factor con menos de 2 preguntas activas (se sortean 2 por factor).
+     * Devuelve las competencias del puesto que NO se pueden evaluar: las que no tienen ningún factor activo
+     * con al menos 2 preguntas activas (se sortean 2 por factor). Los factores con menos de 2 preguntas
+     * no impiden evaluar la competencia: simplemente no entran en el cuestionario (CU026, paso 3).
      */
     @Transactional(readOnly = true)
     public List<CompetenciaDTO> verificarCompetenciasEvaluables(int codigoPuesto) {
@@ -122,11 +123,11 @@ public class GestorDeEvaluaciones {
                     .filter(Factor::isEstaActivo)
                     .toList();
 
-            boolean evaluable = !factores.isEmpty();
+            boolean evaluable = false;
             for (Factor factor : factores) {
                 if (gestorDePreguntas.buscarPreguntasPorFactor(factor.getCodigo()).size()
-                        < MINIMO_PREGUNTAS_POR_FACTOR) {
-                    evaluable = false;
+                        >= MINIMO_PREGUNTAS_POR_FACTOR) {
+                    evaluable = true;
                     break;
                 }
             }

@@ -256,8 +256,11 @@ public class GestorDeCuestionario {
                     continue;
                 }
                 List<Pregunta> delFactor = new ArrayList<>(gestorDePreguntas.buscarPreguntasPorFactor(factor.getCodigo()));
+                if (delFactor.size() < PREGUNTAS_POR_FACTOR) {
+                    continue; // solo se evalúan los factores que disponen de al menos 2 preguntas
+                }
                 Collections.shuffle(delFactor, azar);
-                seleccionadas.addAll(delFactor.subList(0, Math.min(PREGUNTAS_POR_FACTOR, delFactor.size())));
+                seleccionadas.addAll(delFactor.subList(0, PREGUNTAS_POR_FACTOR));
             }
         }
         if (seleccionadas.isEmpty()) {

@@ -95,8 +95,8 @@ public class GestorDePuestos {
     }
 
     /**
-     * El código no se modifica. Cambiar las competencias requeridas o los puntajes mínimos afecta también
-     * a cómo se arman los nuevos órdenes de mérito, porque se comparan contra lo vigente del puesto.
+     * El código no se modifica. Si ya existen cuestionarios generados para el puesto no se pueden agregar ni
+     * quitar competencias (CU010 2.C) y se devuelve EN_USO; los puntajes mínimos sí se pueden cambiar.
      */
     @Transactional
     public ResultadoABM modificarPuesto(int codigo, String nombre, String descripcion, String empresa,
@@ -108,6 +108,14 @@ public class GestorDePuestos {
         }
         if (puestoDAO.existeNombreActivoEnEmpresa(nombre, empresa, codigo)) {
             return ResultadoABM.NOMBRE_DUPLICADO;
+        }
+
+        Set<Integer> codigosActuales = new HashSet<>();
+        puesto.getCompetenciasRequeridas().forEach(pc -> codigosActuales.add(pc.getCompetencia().getCodigo()));
+        Set<Integer> codigosPedidos = new HashSet<>();
+        caracteristicas.forEach(c -> codigosPedidos.add(c.getCodigoCompetencia()));
+        if (!codigosActuales.equals(codigosPedidos) && puestoDAO.contarCuestionarios(codigo) > 0) {
+            return ResultadoABM.EN_USO;
         }
 
         puesto.setNombre(nombre);
@@ -136,14 +144,13 @@ public class GestorDePuestos {
     }
 
     /**
-     * Baja lógica (se conservan sus evaluaciones y resultados). No se permite si hay candidatos con
-     * cuestionarios pendientes (activos o en proceso) en alguna de sus evaluaciones.
+     * Baja lógica. No se permite si el puesto tiene evaluaciones asociadas (CU011 2.A).
      */
     @Transactional
     public ResultadoABM bajaPuesto(int codigo, int idUsuario) {
         Puesto puesto = buscarPuestoPorCodigo(codigo);
-        if (puestoDAO.contarCuestionariosPendientes(codigo) > 0) {
-            return ResultadoABM.EN_USO;
+        if (puestoDAO.contarEvaluaciones(codigo) > 0) {
+            return ResultadoABM.EN_USO; // CU011 2.A: tiene evaluaciones asociadas
         }
         puesto.setEstaActivo(false);
         puestoDAO.modificar(puesto);

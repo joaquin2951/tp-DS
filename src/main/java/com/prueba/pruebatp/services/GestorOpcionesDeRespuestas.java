@@ -80,8 +80,9 @@ public class GestorOpcionesDeRespuestas {
     }
 
     /**
-     * El nombre no se modifica. Los ítems existentes llegan con su id; los nuevos con id 0.
-     * Devuelve EN_USO si hay preguntas que usan la opción y se intentó cambiar la estructura de ítems.
+     * El nombre no se modifica y no se pueden agregar ni quitar ítems (CU030): llegan los mismos ítems, con su id.
+     * Se puede cambiar su descripción y, si ninguna pregunta usa la opción, también su orden.
+     * Devuelve EN_USO si hay preguntas que usan la opción y se intentó reordenar los ítems.
      */
     @Transactional
     public ResultadoABM modificarOpcion(int idOpcionDeRespuesta, String descripcion,
@@ -91,6 +92,12 @@ public class GestorOpcionesDeRespuestas {
 
         Map<Integer, ItemOpcion> existentes = new HashMap<>();
         opcion.getItems().forEach(i -> existentes.put(i.getIdItemOpcion(), i));
+
+        Set<Integer> idsRecibidos = new HashSet<>();
+        items.forEach(i -> idsRecibidos.add(i.getIdItemOpcion()));
+        if (items.size() != existentes.size() || !idsRecibidos.equals(existentes.keySet())) {
+            throw new IllegalArgumentException("En la modificación no se pueden agregar ni quitar ítems");
+        }
 
         boolean bloqueada = opcionDeRespuestaDAO.estaEnUso(idOpcionDeRespuesta);
         if (bloqueada) {
@@ -105,24 +112,11 @@ public class GestorOpcionesDeRespuestas {
 
         opcion.setDescripcion(descripcion);
 
-        Set<Integer> idsEntrantes = new HashSet<>();
-        items.forEach(i -> idsEntrantes.add(i.getIdItemOpcion()));
-        opcion.getItems().removeIf(i -> !idsEntrantes.contains(i.getIdItemOpcion())); // orphanRemoval los borra
-
         int orden = 1;
         for (ItemOpcionDTO dto : items) {
-            if (dto.getIdItemOpcion() > 0) {
-                ItemOpcion item = existentes.get(dto.getIdItemOpcion());
-                if (item == null) {
-                    throw new IllegalArgumentException(
-                            "El ítem " + dto.getIdItemOpcion() + " no pertenece a la opción de respuesta");
-                }
-                item.setDescripcion(dto.getDescripcion());
-                item.setOrdenVisualizacion(orden);
-            } else {
-                opcion.agregarItem(new ItemOpcion(orden, dto.getDescripcion()));
-            }
-            orden++;
+            ItemOpcion item = existentes.get(dto.getIdItemOpcion());
+            item.setDescripcion(dto.getDescripcion());
+            item.setOrdenVisualizacion(orden++);
         }
 
         opcionDeRespuestaDAO.modificar(opcion);
@@ -151,9 +145,15 @@ public class GestorOpcionesDeRespuestas {
         if (items == null || items.size() < MINIMO_ITEMS) {
             throw new IllegalArgumentException("Una opción de respuesta necesita al menos " + MINIMO_ITEMS + " ítems");
         }
+        Set<String> descripciones = new HashSet<>();
         for (ItemOpcionDTO i : items) {
             if (i.getDescripcion() == null || i.getDescripcion().isBlank()) {
                 throw new IllegalArgumentException("Todos los ítems deben tener descripción");
+            }
+            // CU029 2.D / CU030 2.C: no puede haber dos ítems con la misma descripción
+            if (!descripciones.add(i.getDescripcion().trim().toUpperCase())) {
+                throw new IllegalArgumentException("La descripción del ítem " + i.getDescripcion().trim()
+                        + " está repetida");
             }
         }
     }
