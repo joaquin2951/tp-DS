@@ -81,8 +81,21 @@
                         <VBox spacing="3">
                             <HBox alignment="CENTER_LEFT" spacing="8">
                                 <Label styleClass="card-title" text="Reporte comparativo" />
+                            <Label styleClass="badge" text="CU027" />
                             </HBox>
                             <Label styleClass="card-desc" text="Comparar candidatos" />
+                        </VBox>
+                    </HBox>
+                    <HBox fx:id="btnImportarCandidatos" onMouseClicked="#escucharClickImportarCandidatos" style="-fx-cursor: hand;" styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <StackPane styleClass="card-icon-bg">
+                            <Label styleClass="card-icon" text="📥" />
+                        </StackPane>
+                        <VBox spacing="3">
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label styleClass="card-title" text="Importar candidatos" />
+                            <Label styleClass="badge" text="CU006" />
+                            </HBox>
+                            <Label styleClass="card-desc" text="Desde el archivo CSV del sistema de CV" />
                         </VBox>
                     </HBox>
                <columnConstraints>

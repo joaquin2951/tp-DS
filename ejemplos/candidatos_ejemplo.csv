@@ -1,0 +1,9 @@
+Nro candidato;Apellido;Nombre;Nro documento;Tipo documento;Fecha de nacimiento;Género;Nacionalidad;Email;Escolaridad;Eliminado
+2001;Quiroga;Valeria;40123456;DNI;1998-03-14;M;Argentina;valeria.quiroga@mail.com;Universitario completo;False
+2002;Benegas;Ramiro;35987654;DNI;1991-11-02;H;Argentina;ramiro.benegas@mail.com;Terciario completo;False
+2003;Silva;João;FD123456;PP;1995-07-21;H;Brasil;joao.silva@mail.com;Universitario incompleto;False
+1001;Pérez;Juan Ignacio;20111222;DNI;1989-06-30;H;Argentina;juan.perez@mail.com;Universitario completo;False
+1002;;;;;;;;;;True
+2004;Ortiz;Mariana;27333444;DNI;1993-01-10;M;Argentina;mariana.ortiz@mail.com;Secundario completo;False
+2005;Luna;Pablo;41222333;DNI;10/05/1999;H;Argentina;pablo.luna@mail.com;Secundario completo;False
+ABC;Paz;Elena;42111000;DNI;2000-02-02;M;Argentina;elena.paz@mail.com;Secundario completo;False

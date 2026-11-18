@@ -30,6 +30,7 @@ public class PantallaPrincipalController implements Initializable {
     @FXML private HBox btnEvaluarCandidatos;
     @FXML private HBox btnReporteComparativo;
     @FXML private HBox btnOrdenDeMeritos;
+    @FXML private HBox btnImportarCandidatos;
 
     @Autowired
     private SesionActual sesionActual;
@@ -147,6 +148,16 @@ public class PantallaPrincipalController implements Initializable {
         } catch (Exception e) {
             e.printStackTrace();
             mostrarError("No se pudo abrir la pantalla de orden de mérito");
+        }
+    }
+
+    @FXML
+    public void escucharClickImportarCandidatos() {
+        try {
+            navegador.abrirEnMismaVentana("/fxml/PantallaImportarCandidatos.fxml", "Capital Humano - Importar Candidatos", btnImportarCandidatos);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir la pantalla de importación de candidatos");
         }
     }
 
