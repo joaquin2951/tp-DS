@@ -101,7 +101,7 @@ public class PantallaPrincipalController implements Initializable {
     public void escucharClickPreguntas() {
         try {
             navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaPregunta.fxml",
-                    "Capital Humano - Gestor de Preguntas (CU020)", lblBienvenida);
+                    "Capital Humano - Gestor de Preguntas", lblBienvenida);
         } catch (Exception e) {
             e.printStackTrace();
             mostrarError("No se pudo abrir la pantalla de preguntas");
@@ -123,7 +123,7 @@ public class PantallaPrincipalController implements Initializable {
     public void escucharClickEvaluarCandidatos() {
         try {
             navegador.abrirEnMismaVentana("/fxml/PantallaBusquedaCandidato.fxml",
-                    "Capital Humano - Evaluar Candidatos (CU025)", lblBienvenida,
+                    "Capital Humano - Evaluar Candidatos", lblBienvenida,
                     (PantallaBusquedaCandidatoController pantalla) -> pantalla.inicializar());
         } catch (Exception e) {
             e.printStackTrace();

@@ -7,7 +7,7 @@
 
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Cuestionario en Proceso (CU026)" />
+            <Label styleClass="header-title" text="Capit@l Humano — Cuestionario en Proceso" />
             <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="lblTiempoRestante" styleClass="timer-label" text="Tiempo Restante: 00:00" />
         </HBox>

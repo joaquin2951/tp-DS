@@ -5,10 +5,10 @@
 
 <BorderPane styleClass="main-root" stylesheets="@PantallaBusquedaPregunta.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.prueba.pruebatp.boundary.PantallaBusquedaPreguntaController">
 
-    <!-- 1. Encabezado Superior Coherente -->
+    
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Gestor de Preguntas (CU020)" />
+            <Label styleClass="header-title" text="Capit@l Humano — Gestor de Preguntas" />
             <Region HBox.hgrow="ALWAYS" />
             <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CONSULTOR" />
@@ -17,7 +17,7 @@
         </HBox>
     </top>
 
-    <!-- 2. Área Central -->
+    <!-- area Central -->
     <center>
         <ScrollPane fitToWidth="true" styleClass="main-scroll">
             <VBox spacing="20" styleClass="content-area">
@@ -26,7 +26,6 @@
                 <VBox spacing="4">
                     <HBox alignment="CENTER_LEFT" spacing="10">
                         <Label styleClass="welcome-title" text="Gestionar Preguntas" />
-                        <Label styleClass="badge-cu" text="CU020" />
                     </HBox>
                     <Label styleClass="welcome-subtitle" text="Filtre y seleccione una pregunta para modificar, eliminar o dar de alta una nueva." />
                 </VBox>
@@ -63,7 +62,7 @@
 
                     <!-- Botones de Acción de Búsqueda -->
                     <HBox alignment="CENTER_RIGHT" spacing="12" style="-fx-padding: 8 0 0 0;">
-                        <Button fx:id="btnNuevo" onAction="#escucharClickNuevo" styleClass="btn-secondary" text="➕ Nuevo (CU021)" />
+                        <Button fx:id="btnNuevo" onAction="#escucharClickNuevo" styleClass="btn-secondary" text="➕ Nuevo" />
                         <Button fx:id="btnBuscar" onAction="#escucharClickBuscar" styleClass="btn-primary" text="🔍 Buscar" />
                     </HBox>
                 </VBox>

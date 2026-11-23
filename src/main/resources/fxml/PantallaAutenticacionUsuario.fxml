@@ -8,7 +8,7 @@
     <!-- Encabezado Superior Coherente -->
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Sistema de Evaluación de Perfiles" />
+            <Label styleClass="header-title" text="Capit@l Humano — Sistema de Evaluación de Perfiles" />
         </HBox>
     </top>
 

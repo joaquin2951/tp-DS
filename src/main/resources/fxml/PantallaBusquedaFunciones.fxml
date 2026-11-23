@@ -5,10 +5,10 @@
 
 <BorderPane styleClass="main-root" stylesheets="@PantallaOrdenDeMerito.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.prueba.pruebatp.boundary.PantallaBusquedaFuncionesController">
 
-    <!-- Encabezado Superior -->
+    <!-- Encabezado -->
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Reporte Comparativo (CU027)" />
+            <Label styleClass="header-title" text="Capit@l Humano — Reporte Comparativo" />
             <Region HBox.hgrow="ALWAYS" />
             <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CONSULTOR" />
@@ -24,7 +24,6 @@
                 <VBox spacing="4">
                     <HBox alignment="CENTER_LEFT" spacing="10">
                         <Label styleClass="welcome-title" text="Emitir Reporte Comparativo" />
-                        <Label styleClass="badge-cu" text="CU027" />
                     </HBox>
                     <Label styleClass="welcome-subtitle" text="Seleccione una función, luego un candidato evaluado y compare lo requerido con lo obtenido." />
                 </VBox>

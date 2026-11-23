@@ -7,7 +7,7 @@
 
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Evaluar a Candidatos (CU025)" />
+            <Label styleClass="header-title" text="Capit@l Humano — Evaluar a Candidatos" />
             <Region HBox.hgrow="ALWAYS" />
             <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CONSULTOR" />
@@ -23,7 +23,6 @@
                 <VBox spacing="4">
                     <HBox alignment="CENTER_LEFT" spacing="10">
                         <Label styleClass="welcome-title" text="Búsqueda de Candidatos" />
-                        <Label styleClass="badge-cu" text="CU025" />
                     </HBox>
                     <Label styleClass="welcome-subtitle" text="Filtre, seleccione y agregue candidatos a la lista de evaluación. Sin filtros se listan todos los candidatos activos." />
                 </VBox>

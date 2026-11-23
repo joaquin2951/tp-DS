@@ -5,7 +5,7 @@
 
 <VBox prefWidth="480" spacing="18" styleClass="modal-root" stylesheets="@PantallaOrdenDeMerito.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.prueba.pruebatp.boundary.PantallaSeleccionEvaluacionesController">
 
-    <!-- Encabezado Modal -->
+    <!-- Encabezado -->
     <VBox spacing="4" styleClass="modal-header">
         <Label styleClass="card-section-title" text="Seleccionar Evaluaciones" />
         <HBox spacing="6">

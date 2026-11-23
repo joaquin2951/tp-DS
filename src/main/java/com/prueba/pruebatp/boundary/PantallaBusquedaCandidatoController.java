@@ -153,7 +153,7 @@ public class PantallaBusquedaCandidatoController implements Initializable {
         }
         try {
             navegador.abrirEnMismaVentana("/fxml/PantallaEvaluacionCandidato.fxml",
-                    "Capital Humano - Función a Evaluar (CU025)", btnSiguiente,
+                    "Capital Humano - Función a Evaluar", btnSiguiente,
                     (PantallaEvaluacionCandidatoController pantalla) -> pantalla.inicializar(candidatos));
         } catch (Exception e) {
             e.printStackTrace();

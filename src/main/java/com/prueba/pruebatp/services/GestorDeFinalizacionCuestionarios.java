@@ -15,13 +15,12 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 
 /**
- * CU032 - Finalizar cuestionarios. El actor es el Sistema: lo dispara periódicamente PlanificadorDeProcesos.
- * Aplica las mismas reglas de vencimiento que CU026 al ingresar el candidato.
+ * Finalizar cuestionarios. El actor es el Sistema: lo dispara periódicamente PlanificadorDeProcesos.
  */
 @Service
 public class GestorDeFinalizacionCuestionarios {
 
-    public static final String NOMBRE_PROCESO = "CU032 - Finalizar cuestionarios";
+    public static final String NOMBRE_PROCESO = "Finalizar cuestionarios";
 
     /** Cuántos cuestionarios cambiaron de estado en una ejecución. */
     public record ResultadoFinalizacion(int incompletos, int sinContestar) {
@@ -45,10 +44,10 @@ public class GestorDeFinalizacionCuestionarios {
         this.registroEjecucionDAO = registroEjecucionDAO;
     }
 
-    /** Pasos 2 y 3 del CU032, en una sola transacción. */
+    /** transaccion */
     @Transactional
     public ResultadoFinalizacion finalizarCuestionariosVencidos() {
-        // Paso 2: EN_PROCESO que superaron el tiempo máximo para completarse -> INCOMPLETO
+        // EN_PROCESO que superaron el tiempo máximo para completarse -> INCOMPLETO
         int incompletos = 0;
         for (Cuestionario c : cuestionarioDAO.buscarVencidos()) {
             c.actualizarEstado(EstadoCuestionario.INCOMPLETO); // actualiza también la fecha y hora del cambio
@@ -56,7 +55,7 @@ public class GestorDeFinalizacionCuestionarios {
             incompletos++;
         }
 
-        // Paso 3: ACTIVO (sin iniciar) que superaron el tiempo máximo permitido en ese estado -> SIN_CONTESTAR
+        // ACTIVO (sin iniciar) que superaron el tiempo máximo permitido en ese estado -> SIN_CONTESTAR
         ConfiguracionSistema configuracion = configuracionDAO.obtener();
         LocalDateTime ahora = LocalDateTime.now();
         int sinContestar = 0;
@@ -72,8 +71,8 @@ public class GestorDeFinalizacionCuestionarios {
     }
 
     /**
-     * Registro de ejecución (requerimiento especial). Va en su propia transacción para que el INICIO quede
-     * grabado aunque el procesamiento falle.
+     * Registro de ejecucion. Va en su propia transacción para que el INICIO quede
+     * grabado aunque el procesamiento falle
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void registrarEjecucion(String accion, String detalle) {

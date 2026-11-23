@@ -113,7 +113,7 @@ public class PantallaCuestionarioInstruccionesController implements Initializabl
                 return;
             }
             navegador.abrirEnMismaVentana("/fxml/PantallaCuestionario.fxml",
-                    "Capital Humano - Cuestionario (CU026)", btnAceptar,
+                    "Capital Humano - Cuestionario", btnAceptar,
                     (PantallaCuestionarioController pantalla) -> pantalla.inicializar(bloque));
         } catch (Exception e) {
             e.printStackTrace();

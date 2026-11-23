@@ -8,7 +8,7 @@
     <!-- 1. Encabezado Superior -->
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Sistema de Evaluación de Perfiles" />
+            <Label styleClass="header-title" text="Capit@l Humano — Sistema de Evaluación de Perfiles" />
             <Region HBox.hgrow="ALWAYS" />
             <HBox spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CONSULTOR" />
@@ -57,7 +57,6 @@
                         <VBox spacing="3">
                             <HBox alignment="CENTER_LEFT" spacing="8">
                                 <Label styleClass="card-title" text="Evaluar candidatos" />
-                            <Label styleClass="badge" text="CU025" />
                             </HBox>
                             <Label styleClass="card-desc" text="Asignar cuestionarios" />
                         </VBox>
@@ -69,7 +68,6 @@
                         <VBox spacing="3">
                             <HBox alignment="CENTER_LEFT" spacing="8">
                                 <Label styleClass="card-title" text="Orden de mérito" />
-                            <Label styleClass="badge" text="CU028" />
                             </HBox>
                             <Label styleClass="card-desc" text="Emitir el ranking de un puesto" />
                         </VBox>
@@ -81,7 +79,6 @@
                         <VBox spacing="3">
                             <HBox alignment="CENTER_LEFT" spacing="8">
                                 <Label styleClass="card-title" text="Reporte comparativo" />
-                            <Label styleClass="badge" text="CU027" />
                             </HBox>
                             <Label styleClass="card-desc" text="Comparar candidatos" />
                         </VBox>
@@ -93,7 +90,6 @@
                         <VBox spacing="3">
                             <HBox alignment="CENTER_LEFT" spacing="8">
                                 <Label styleClass="card-title" text="Importar candidatos" />
-                            <Label styleClass="badge" text="CU006" />
                             </HBox>
                             <Label styleClass="card-desc" text="Desde el archivo CSV del sistema de CV" />
                         </VBox>

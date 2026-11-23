@@ -11,7 +11,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 
 /**
- * Procesos que ejecuta el Sistema en forma periódica. Por ahora, CU032 - Finalizar cuestionarios.
+ * Procesos que ejecuta el Sistema en forma periódica.
  * La frecuencia se configura en application.properties (app.proceso.finalizar-cuestionarios.*), donde
  * también se puede apagar el proceso con app.proceso.finalizar-cuestionarios.habilitado=false.
  */

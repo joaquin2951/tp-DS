@@ -7,7 +7,7 @@
 
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Cuestionario: Instrucciones (CU026)" />
+            <Label styleClass="header-title" text="Capit@l Humano — Cuestionario: Instrucciones" />
             <Region HBox.hgrow="ALWAYS" />
             <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CANDIDATO" />
@@ -22,7 +22,6 @@
 
                 <VBox alignment="CENTER" spacing="6">
                     <Label styleClass="welcome-title" text="Cuestionario" />
-                    <Label styleClass="badge-cu" text="CU026" />
                 </VBox>
 
                 <VBox alignment="CENTER" spacing="12" styleClass="instructions-container">

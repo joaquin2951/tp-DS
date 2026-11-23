@@ -15,7 +15,7 @@
     <!-- Encabezado Superior -->
     <top>
         <HBox styleClass="header-bar">
-            <Label styleClass="header-title" text="⚡ Capit@l Humano — Reporte de Candidato (CU027)" />
+            <Label styleClass="header-title" text="Capit@l Humano — Reporte de Candidato" />
             <Region HBox.hgrow="ALWAYS" />
             <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="user-container">
                 <Label styleClass="role-label" text="CONSULTOR" />

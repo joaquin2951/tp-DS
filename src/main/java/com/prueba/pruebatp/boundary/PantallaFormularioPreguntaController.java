@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** CU021 - Dar de alta pregunta y CU022 - Modificar pregunta. Habla únicamente con GestorDePreguntas. */
+/** Dar de alta pregunta y Modificar pregunta. Habla únicamente con GestorDePreguntas. */
 @Component
 @Scope("prototype")
 public class PantallaFormularioPreguntaController implements Initializable {
@@ -54,7 +54,6 @@ public class PantallaFormularioPreguntaController implements Initializable {
     @FXML private Label lblAvatar;
     @FXML private Label lblCabecera;
     @FXML private Label lblTitulo;
-    @FXML private Label lblBadgeCU;
     @FXML private Label lblSubtitulo;
     @FXML private TextField txtNombrePregunta;
     @FXML private TextArea txtPregunta;
@@ -140,9 +139,8 @@ public class PantallaFormularioPreguntaController implements Initializable {
         }
 
         // CU021 - alta
-        lblCabecera.setText("⚡ Capit@l Humano — Dar de Alta Pregunta (CU021)");
+        lblCabecera.setText("⚡ Capit@l Humano — Dar de Alta Pregunta");
         lblTitulo.setText("Alta de Preguntas");
-        lblBadgeCU.setText("CU021");
         lblSubtitulo.setText("Complete los datos obligatorios para registrar una nueva pregunta en el sistema.");
         btnGenerarConIA.setVisible(true);
         btnGenerarConIA.setManaged(true);
@@ -161,9 +159,8 @@ public class PantallaFormularioPreguntaController implements Initializable {
 
     // CU022 - modificación: competencia y factor son de solo lectura
     private void inicializarModificacion(PreguntaDTO datos) {
-        lblCabecera.setText("⚡ Capit@l Humano — Modificar Pregunta (CU022)");
+        lblCabecera.setText("⚡ Capit@l Humano — Modificar Pregunta");
         lblTitulo.setText("Modificar Pregunta");
-        lblBadgeCU.setText("CU022");
         lblSubtitulo.setText("Modifique los datos que desee cambiar. La competencia y el factor no pueden cambiarse.");
         btnGenerarConIA.setVisible(false);
         btnGenerarConIA.setManaged(false);
@@ -235,7 +232,7 @@ public class PantallaFormularioPreguntaController implements Initializable {
     @FXML
     public void escucharClickGenerarConIA() {
         mostrarAviso(Alert.AlertType.INFORMATION, "En construcción",
-                "CU033 - Generar Pregunta con IA todavía no está implementado.");
+                "La generación de preguntas con IA todavía no está disponible.");
     }
 
     @FXML

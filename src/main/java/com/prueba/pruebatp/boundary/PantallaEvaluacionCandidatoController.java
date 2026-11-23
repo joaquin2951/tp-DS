@@ -26,7 +26,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-/** Evaluar Candidatos - selección de la función (puesto) a evaluar. */
+/** Evaluar Candidatos - selección del puesto a evaluar. */
 @Component
 @Scope("prototype")
 public class PantallaEvaluacionCandidatoController implements Initializable {
@@ -111,7 +111,7 @@ public class PantallaEvaluacionCandidatoController implements Initializable {
         PuestoDTO puesto = puestoSeleccionado;
         try {
             navegador.abrirEnMismaVentana("/fxml/PantallaCandidatosAEvaluar.fxml",
-                    "Capital Humano - Candidatos a Evaluar (CU025)", btnSiguiente,
+                    "Capital Humano - Candidatos a Evaluar", btnSiguiente,
                     (PantallaCandidatosAEvaluarController pantalla) -> pantalla.inicializar(puesto, claves));
         } catch (Exception e) {
             e.printStackTrace();
