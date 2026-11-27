@@ -84,7 +84,7 @@ import java.util.Random;
  *    1018 Díaz        ACTIVO con accesos agotados: el ingreso muestra el límite          clave DEMO0018
  *
  *  Libres para probar CU025: 1001 a 1005 y 1017. 1019 está dado de baja (no aparece en la búsqueda).
- *  Puestos sin evaluaciones (MSG028_01): 3, 4, 5, 6, 7 y 8.
+ *  Puestos sin evaluaciones: 3, 4, 5, 6, 7 y 8.
  */
 @Component
 @Order(2)
@@ -111,7 +111,6 @@ public class CatalogoInitializer implements CommandLineRunner {
     private final GestorDeEvaluaciones gestorDeEvaluaciones;
     private final GestorDeCuestionario gestorDeCuestionario;
 
-    //fijamos la semilla para que los datos de demostración sean los mismos siempre
     private final Random azar = new Random(2026);
     private int proximoCodigoFactor = 1;
 
@@ -356,8 +355,7 @@ public class CatalogoInitializer implements CommandLineRunner {
     }
 
 
-    // Evaluaciones ya generadas (en todos los estados posibles)
-
+    // Evaluaciones ya generadas
     private enum Tipo {
         COMPLETO, INCOMPLETO, SIN_CONTESTAR,
         ACTIVO_VIGENTE, ACTIVO_VENCIDO, ACTIVO_SIN_ACCESOS,

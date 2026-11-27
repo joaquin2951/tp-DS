@@ -46,11 +46,11 @@ public class Usuario {
     @Column (name = "email")
     private String email;
 
-    // CU006: viene en el archivo de importación de candidatos
+    //viene en el archivo de importación de candidatos
     @Column (name = "escolaridad")
     private String escolaridad;
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Rol> roles = new ArrayList<Rol>();
-    //public Rol[] obtenerRolesActivos(){}
+
 }

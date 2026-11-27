@@ -34,20 +34,18 @@ public class BloqueCuestionario {
     @OrderBy("orden")
     private List<BloquePregunta> preguntas = new ArrayList<>();
 
-    // new BloqueCuestionario(numeroBloque, cuestionario)
     public BloqueCuestionario(int numeroBloque, Cuestionario cuestionario) {
         this.numeroBloque = numeroBloque;
         this.cuestionario = cuestionario;
         cuestionario.getBloques().add(this);
     }
 
-    // atributo derivado
     @Transient
     public int getCantidadPreguntas() {
         return preguntas.size();
     }
 
-    // true si todas las preguntas del bloque tienen respuesta
+    //true si todas las preguntas del bloque tienen respuesta
     public boolean validarBloqueRespondido() {
         return !preguntas.isEmpty() && preguntas.stream().allMatch(bp -> bp.getRespuesta() != null);
     }

@@ -27,7 +27,7 @@ import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Gestionar Factores. Habla únicamente con GestorDeFactores. */
+/** Gestionar Factores. */
 @Component
 @Scope("prototype")
 public class PantallaBusquedaFactorController implements Initializable {
@@ -191,7 +191,6 @@ public class PantallaBusquedaFactorController implements Initializable {
         return respuesta.isPresent() && respuesta.get() == eliminar;
     }
 
-    // ---------- internos ----------
 
     private void abrirFormulario(TipoModoFormulario modo, FactorDTO datos, Button origen, String titulo) {
         try {

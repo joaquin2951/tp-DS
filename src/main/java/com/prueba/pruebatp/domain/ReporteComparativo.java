@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Reporte imprimible del comparativo: tabla y gráfico de barras (SVG). Genera una página HTML en la carpeta
+ * Reporte imprimible del comparativo: tabla y gráfico de barras. Genera una página HTML en la carpeta
  * CapitalHumano-Reportes del usuario y la abre en el navegador, que muestra directamente el diálogo de impresión
  * (se puede imprimir en papel o guardar como PDF).
  */
@@ -55,7 +55,6 @@ public class ReporteComparativo implements Reportable {
         return archivoGenerado;
     }
 
-    // ---------- HTML ----------
 
     private String construirHtml() {
         StringBuilder sb = new StringBuilder();
@@ -117,7 +116,7 @@ public class ReporteComparativo implements Reportable {
         return sb.toString();
     }
 
-    // Gráfico de barras horizontales (requerido arriba, obtenido abajo) por competencia, en SVG
+    // Gráfico de barras horizontales por competencia
     private String graficoSvg(List<FilaComparativaDTO> filas) {
         final int ancho = 720, izq = 170, der = 30, arriba = 10, abajo = 30, barra = 18, separacion = 16;
         double max = 10;

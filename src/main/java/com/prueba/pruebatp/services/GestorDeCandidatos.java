@@ -31,7 +31,6 @@ import java.util.function.DoubleConsumer;
 @Service
 public class GestorDeCandidatos {
 
-    // CU006 - Requerimientos especiales: 11 columnas separadas por punto y coma, con encabezado
     private static final String SEPARADOR = ";";
     private static final int CANTIDAD_COLUMNAS = 11;
     private static final Set<String> TIPOS_DOCUMENTO = Set.of("DNI", "LE", "LC", "PP");
@@ -55,18 +54,18 @@ public class GestorDeCandidatos {
                 .orElseThrow(() -> new IllegalArgumentException("No existe el candidato " + legajo));
     }
 
-    /** Búsqueda "contiene"; los filtros vacíos ("") no filtran. */
+    /** Los filtros vacíos ("") no filtran */
     @Transactional(readOnly = true)
     public List<Candidato> buscarCandidatos(String nombre, String apellido, String nroCandidato) {
         return candidatoDAO.buscarPorFiltros(nombre, apellido, nroCandidato);
     }
 
-    // ---------- CU006: importar candidatos ----------
 
+    //importar candidatos
     /**
      * Importa el archivo CSV del sistema de gestión de candidatos y CV. La clave de cada fila es el Nro candidato:
      * si no existe se crea, si existe se actualiza y si la columna Eliminado es True se da de baja (baja lógica).
-     * Las filas con errores se informan y no se importan; el resto sí. Todo ocurre en una sola transacción.
+     * Las filas con errores se informan y no se importan; el resto sí. Hacemos todo en una sola transaccion.
      *
      * @param progreso recibe el avance entre 0 y 1, para la barra de progreso de la pantalla
      * @throws IllegalArgumentException si el archivo no se puede leer o no tiene el formato esperado
@@ -135,7 +134,7 @@ public class GestorDeCandidatos {
             candidato.setEstaActivo(true);
             candidato.setUsuario(usuario);
             usuario.getRoles().add(candidato);
-            usuarioDAO.save(usuario); // guarda también el candidato (cascada)
+            usuarioDAO.save(usuario); // guarda también el candidato
             gestorDeAuditoria.registrar(idUsuario, "ALTA", "Candidato", candidato.getIdRol());
             resultado.setCreados(resultado.getCreados() + 1);
             return;
@@ -154,7 +153,6 @@ public class GestorDeCandidatos {
         resultado.setActualizados(resultado.getActualizados() + 1);
     }
 
-    // UTF-8 (con o sin BOM); si el archivo no es UTF-8 válido se lee como Windows-1252, que es lo que guarda Excel
     private List<String> leerLineas(String rutaArchivo) {
         if (rutaArchivo == null || rutaArchivo.isBlank()) {
             throw new IllegalArgumentException("Debe seleccionar el archivo CSV a importar.");

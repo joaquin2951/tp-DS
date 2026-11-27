@@ -36,7 +36,7 @@ public interface ICuestionarioDAO extends JpaRepository<Cuestionario, Integer> {
 
     List<Cuestionario> findByEstado(EstadoCuestionario estado);
 
-    // EN_PROCESO cuyo tiempo máximo ya se superó (lo usa el proceso batch, CU032)
+    // EN_PROCESO cuyo tiempo maximo ya se supero
     default List<Cuestionario> buscarVencidos() {
         java.time.LocalDateTime ahora = java.time.LocalDateTime.now();
         return findByEstado(EstadoCuestionario.EN_PROCESO).stream()
@@ -46,7 +46,7 @@ public interface ICuestionarioDAO extends JpaRepository<Cuestionario, Integer> {
     }
 
     // ACTIVO sin iniciar: devuelve todos los ACTIVO; el gestor aplica el límite tiempoMaximoActivoHoras
-    // de la configuración (el DAO no conoce la configuración).
+    // de la configuración
     default List<Cuestionario> buscarSinContestar() {
         return findByEstado(EstadoCuestionario.ACTIVO);
     }

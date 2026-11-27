@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Dar de alta pregunta y Modificar pregunta. Habla únicamente con GestorDePreguntas. */
+/** Dar de alta pregunta y Modificar pregunta. */
 @Component
 @Scope("prototype")
 public class PantallaFormularioPreguntaController implements Initializable {
@@ -157,7 +157,7 @@ public class PantallaFormularioPreguntaController implements Initializable {
         drpOpcionRespuesta.setValue(null); // dispara escucharCambioOpcionRespuesta
     }
 
-    // CU022 - modificación: competencia y factor son de solo lectura
+    //modificación: competencia y factor son de solo lectura
     private void inicializarModificacion(PreguntaDTO datos) {
         lblCabecera.setText("⚡ Capit@l Humano — Modificar Pregunta");
         lblTitulo.setText("Modificar Pregunta");
@@ -256,7 +256,7 @@ public class PantallaFormularioPreguntaController implements Initializable {
         FactorDTO factor = drpFactor.getValue();
         OpcionDeRespuestaDTO opcionDeRespuesta = drpOpcionRespuesta.getValue();
 
-        // 2.A - datos obligatorios y 2.B - longitudes: se informan TODOS los errores a la vez
+        //datos obligatorios y longitudes: se informan TODOS los errores a la vez
         boolean valido = true;
         valido &= validarTexto(lblErrorNombre, nombre, MAX_NOMBRE, true);
         valido &= validarTexto(lblErrorPregunta, pregunta, MAX_PREGUNTA, true);
@@ -305,7 +305,7 @@ public class PantallaFormularioPreguntaController implements Initializable {
         }
     }
 
-    // MSG020_04: devuelve true si el consultor elige SI
+    //devuelve true si el consultor elige SI
     public boolean mostrarPopUpCargarOtraPregunta(String nombrePregunta) {
         ButtonType si = new ButtonType("SI", ButtonBar.ButtonData.YES);
         ButtonType no = new ButtonType("NO", ButtonBar.ButtonData.NO);
@@ -317,7 +317,6 @@ public class PantallaFormularioPreguntaController implements Initializable {
         return respuesta.isPresent() && respuesta.get() == si;
     }
 
-    // ---------- internos ----------
 
     private boolean validarTexto(Label etiquetaError, String valor, int maximo, boolean obligatorio) {
         if (obligatorio && valor.isEmpty()) {

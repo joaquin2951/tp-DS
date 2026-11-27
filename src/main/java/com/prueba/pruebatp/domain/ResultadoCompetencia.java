@@ -28,7 +28,7 @@ public class ResultadoCompetencia {
     @JoinColumn(name = "idCompetencia", nullable = false)
     private Competencia competencia;
 
-    // new ResultadoCompetencia(cuestionario, competencia, puntajeObtenido)
+
     public ResultadoCompetencia(Cuestionario cuestionario, Competencia competencia, double puntajeObtenido) {
         this.cuestionario = cuestionario;
         this.competencia = competencia;

@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Alta y modificación de opciones de respuesta. Habla únicamente con GestorOpcionesDeRespuestas. */
+/** Alta y modificación de opciones de respuesta */
 @Component
 @Scope("prototype")
 public class PantallaFormularioRespuestaController implements Initializable {
@@ -79,9 +79,9 @@ public class PantallaFormularioRespuestaController implements Initializable {
     private TipoModoFormulario modoActivo = TipoModoFormulario.ALTA;
     private int idOpcionEnEdicion = 0;
     private final ObservableList<ItemOpcionDTO> items = FXCollections.observableArrayList();
-    // true cuando hay preguntas que usan la opción: no se pueden agregar, quitar ni reordenar ítems
+    //true cuando hay preguntas que usan la opción: no se pueden agregar, quitar ni reordenar ítems
     private final SimpleBooleanProperty estructuraBloqueada = new SimpleBooleanProperty(false);
-    // CU030: en la modificación nunca se pueden agregar ni quitar ítems
+    //en la modificación nunca se pueden agregar ni quitar ítems
     private final SimpleBooleanProperty sinAgregarNiQuitar = new SimpleBooleanProperty(false);
 
     @Override
@@ -274,7 +274,6 @@ public class PantallaFormularioRespuestaController implements Initializable {
         return respuesta.isPresent() && respuesta.get() == si;
     }
 
-    // ---------- internos ----------
 
     private boolean validarItems() {
         if (items.size() < MINIMO_ITEMS) {
@@ -299,7 +298,6 @@ public class PantallaFormularioRespuestaController implements Initializable {
         return true;
     }
 
-    // ¿otro ítem (distinto de "excluido") tiene la misma descripción, sin distinguir mayúsculas?
     private boolean descripcionRepetida(String descripcion, ItemOpcionDTO excluido) {
         for (ItemOpcionDTO otro : items) {
             if (otro != excluido && otro.getDescripcion() != null

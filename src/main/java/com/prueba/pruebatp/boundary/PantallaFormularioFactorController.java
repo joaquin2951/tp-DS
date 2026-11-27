@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Alta y modificación de factores. Habla únicamente con GestorDeFactores. */
+/** Alta y modificación de factores. */
 @Component
 @Scope("prototype")
 public class PantallaFormularioFactorController implements Initializable {
@@ -226,8 +226,6 @@ public class PantallaFormularioFactorController implements Initializable {
         Optional<ButtonType> respuesta = alert.showAndWait();
         return respuesta.isPresent() && respuesta.get() == si;
     }
-
-    // ---------- internos ----------
 
     private String texto(TextField campo) {
         return campo.getText() == null ? "" : campo.getText().trim();

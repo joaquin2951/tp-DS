@@ -16,8 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * CU001 - Autenticación. Ante un dato inválido lanza IllegalArgumentException con el texto que
- * la pantalla muestra al usuario.
+ * Autenticación. Ante un dato inválido lanza IllegalArgumentException
  */
 @Service
 public class GestorDeAutenticacion {
@@ -72,7 +71,7 @@ public class GestorDeAutenticacion {
                 .filter(c -> c.getClaveAcceso().equals(clave))
                 .orElseThrow(() -> new IllegalArgumentException(MSG_CANDIDATO_INVALIDO));
 
-        // Límite de accesos permitidos (precondición del CU026): el cuestionario pasa a INCOMPLETO
+        // Límite de accesos permitidos: el cuestionario pasa a INCOMPLETO
         if (cuestionario.getCantidadAccesos() >= cuestionario.getAccesosPermitidos()) {
             cuestionario.actualizarEstado(EstadoCuestionario.INCOMPLETO);
             cuestionarioDAO.modificar(cuestionario);

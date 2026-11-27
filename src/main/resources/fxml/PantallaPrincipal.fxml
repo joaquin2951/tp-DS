@@ -35,7 +35,7 @@
         </VBox>
     </left>
 
-    <!-- 3. Área Central (Tarjetas y Casos de Uso) -->
+    <!-- 3. Área Central -->
     <center>
         <ScrollPane fitToWidth="true" styleClass="main-scroll">
             <VBox spacing="20" styleClass="content-area">

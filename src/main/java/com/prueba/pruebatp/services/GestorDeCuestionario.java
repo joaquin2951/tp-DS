@@ -41,7 +41,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** CU026 - Completar Cuestionario. */
 @Service
 public class GestorDeCuestionario {
 
@@ -77,11 +76,11 @@ public class GestorDeCuestionario {
         this.resultadoCompetenciaDAO = resultadoCompetenciaDAO;
     }
 
-    // ---------- Paso 1: verificar el estado del cuestionario ----------
+    //Verificar el estado del cuestionario
 
     /**
      * Devuelve el cuestionario activo o en proceso del candidato. Si se venció el tiempo lo pasa a
-     * INCOMPLETO / SIN_CONTESTAR; si sigue vigente registra el acceso. El límite de accesos ya lo validó CU001.
+     * INCOMPLETO / SIN_CONTESTAR; si sigue vigente registra el acceso. El límite de accesos ya lo validamos en elnlogin.
      */
     @Transactional
     public CuestionarioDTO obtenerCuestionarioActivo(int legajo) {
@@ -109,7 +108,7 @@ public class GestorDeCuestionario {
                 segundosRestantes(cuestionario), configuracion.getTextoInstrucciones());
     }
 
-    // ---------- Paso 3: armado del cuestionario ----------
+    //armado del cuestionario
 
     /** Primer ingreso: arma los bloques y pasa a EN_PROCESO. Reingreso: solo recupera el progreso. */
     @Transactional
@@ -127,14 +126,14 @@ public class GestorDeCuestionario {
 
         BloqueCuestionario pendiente = obtenerPrimerBloquePendiente(cuestionario);
         if (pendiente == null) {
-            // ya estaban todos los bloques respondidos pero no se llegó a cerrar el cuestionario
+            //ya estaban todos los bloques respondidos pero no se llegó a cerrar el cuestionario
             finalizarCuestionario(idCuestionario);
             return null;
         }
         return aDTO(pendiente, cuestionario);
     }
 
-    // ---------- Paso 5: guardar las respuestas de un bloque ----------
+    //guardar las respuestas de un bloque
 
     @Transactional
     public ResultadoGuardadoBloqueDTO guardarRespuestasBloque(int idCuestionario, int nroBloque,
@@ -183,7 +182,7 @@ public class GestorDeCuestionario {
         return new ResultadoGuardadoBloqueDTO(false, siguiente == null ? null : aDTO(siguiente, cuestionario));
     }
 
-    // ---------- Paso 8: finalización y cálculo de puntajes ----------
+    //finalización y cálculo de puntajes
 
     /** Si todos los bloques están respondidos calcula los puntajes y queda COMPLETO; si no, queda INCOMPLETO. */
     @Transactional
@@ -207,7 +206,6 @@ public class GestorDeCuestionario {
         cuestionarioDAO.modificar(cuestionario);
     }
 
-    // ---------- internos ----------
 
     private Cuestionario buscarCuestionario(int idCuestionario) {
         return cuestionarioDAO.buscarPorId(idCuestionario)

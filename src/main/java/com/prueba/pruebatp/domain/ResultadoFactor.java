@@ -28,7 +28,7 @@ public class ResultadoFactor {
     @JoinColumn(name = "idFactor", nullable = false)
     private Factor factor;
 
-    // new ResultadoFactor(cuestionario, factor, puntajeObtenido)
+
     public ResultadoFactor(Cuestionario cuestionario, Factor factor, double puntajeObtenido) {
         this.cuestionario = cuestionario;
         this.factor = factor;

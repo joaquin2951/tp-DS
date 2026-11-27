@@ -21,7 +21,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Comparator;
 import java.util.List;
 
-/** CU020 (gestionar), CU021 (alta), CU022 (modificación) y CU023 (baja) de preguntas. */
 @Service
 public class GestorDePreguntas {
 
@@ -47,7 +46,6 @@ public class GestorDePreguntas {
         this.gestorDeAuditoria = gestorDeAuditoria;
     }
 
-    // ---------- CU020: datos para los filtros y la grilla ----------
 
     @Transactional(readOnly = true)
     public List<CompetenciaDTO> obtenerCompetencias() {
@@ -85,13 +83,11 @@ public class GestorDePreguntas {
                 .toList();
     }
 
-    // Se usa entre gestores (CU025 y CU026)
     @Transactional(readOnly = true)
     public List<Pregunta> buscarPreguntasPorFactor(int codigoFactor) {
         return preguntaDAO.buscarPorFactor(codigoFactor);
     }
 
-    // ---------- CU021: alta ----------
 
     @Transactional
     public ResultadoAltaPregunta altaPregunta(String nombre, String pregunta, String descripcion,
@@ -125,7 +121,6 @@ public class GestorDePreguntas {
         return ResultadoAltaPregunta.OK;
     }
 
-    // ---------- CU022: modificación ----------
 
     /**
      * La competencia y el factor de una pregunta no se modifican. Si se mantiene la misma opción de respuesta, se
@@ -191,9 +186,8 @@ public class GestorDePreguntas {
         return ResultadoAltaPregunta.OK;
     }
 
-    // ---------- CU023: baja ----------
 
-    /** Baja lógica: la pregunta deja de estar activa pero se conserva para los cuestionarios ya armados. */
+    /** Baja lógica: la pregunta deja de estar activa pero se conserva para los cuestionarios ya armados */
     @Transactional
     public void bajaPregunta(int idPregunta, int idUsuario) {
         Pregunta pregunta = preguntaDAO.findById(idPregunta)
@@ -202,8 +196,6 @@ public class GestorDePreguntas {
         preguntaDAO.modificar(pregunta);
         gestorDeAuditoria.registrar(idUsuario, "BAJA", "Pregunta", idPregunta);
     }
-
-    // ---------- internos ----------
 
     // Mínimo 2 opciones, cada ponderación >= 0 (null = inválida) y suma exactamente 10
     private boolean validarPonderaciones(List<OpcionDTO> opciones) {

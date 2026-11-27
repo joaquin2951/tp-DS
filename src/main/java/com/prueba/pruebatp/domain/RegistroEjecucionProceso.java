@@ -9,9 +9,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 /**
- * CU032 - Requerimiento especial: "Se debe generar un registro de ejecución del proceso informando fecha y hora y
- * acción (inicio o finalización de la ejecución)". No usa REGISTRO_AUDITORIA porque el actor es el Sistema y la
- * auditoría exige un usuario.
+ * No usamos el REGISTRO_AUDITORIA porque el actor es el Sistema
  */
 @Getter
 @Setter

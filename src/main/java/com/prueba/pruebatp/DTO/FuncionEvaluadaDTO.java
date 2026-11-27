@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Una función (puesto) de la grilla de CU027, con la cantidad de cuestionarios completos que tiene. */
+/** Una función de la grilla, con la cantidad de cuestionarios completos que tiene */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

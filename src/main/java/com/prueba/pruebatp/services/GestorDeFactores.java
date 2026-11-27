@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 /**
- * Gestión de factores (alta, modificación, baja y búsqueda).
  * Los factores activos de una competencia siempre tienen números de orden consecutivos (1, 2, 3...):
  * al dar de alta, mover o dar de baja un factor, los demás se renumeran.
  */
@@ -43,8 +42,6 @@ public class GestorDeFactores {
         this.gestorDeAuditoria = gestorDeAuditoria;
     }
 
-    // ---------- consultas entre gestores (devuelven entidades) ----------
-
     @Transactional(readOnly = true)
     public Factor obtenerFactor(int codigoFactor) {
         return factorDAO.buscarPorCodigo(codigoFactor)
@@ -61,7 +58,6 @@ public class GestorDeFactores {
         return factorDAO.buscarPorFiltros(nombreCompetencia, nombreFactor);
     }
 
-    // ---------- consultas para las pantallas (devuelven DTOs) ----------
 
     @Transactional(readOnly = true)
     public List<CompetenciaDTO> obtenerCompetencias() {
@@ -83,7 +79,6 @@ public class GestorDeFactores {
         return IntStream.rangeClosed(1, esAlta ? activos + 1 : activos).boxed().toList();
     }
 
-    // ---------- alta, modificación y baja ----------
 
     @Transactional
     public ResultadoABM altaFactor(int codigo, String nombre, String descripcion,
@@ -163,7 +158,6 @@ public class GestorDeFactores {
         return ResultadoABM.OK;
     }
 
-    // ---------- internos ----------
 
     private List<Factor> activosDe(int codigoCompetencia) {
         List<Factor> activos = new ArrayList<>();

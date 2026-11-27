@@ -12,7 +12,7 @@
         <URL value="@PantallaReporteComparativo.css" />
     </stylesheets>
 
-    <!-- Encabezado Superior -->
+    <!-- Encabezado -->
     <top>
         <HBox styleClass="header-bar">
             <Label styleClass="header-title" text="Capit@l Humano — Reporte de Candidato" />
@@ -28,7 +28,6 @@
         <ScrollPane fitToWidth="true" styleClass="main-scroll">
             <VBox spacing="18" styleClass="content-area">
 
-                <!-- Universo de datos: emisión, función y candidato -->
                 <GridPane hgap="30" vgap="10" styleClass="card-panel">
                     <columnConstraints>
                         <ColumnConstraints hgrow="ALWAYS" percentWidth="55.0" />
@@ -63,7 +62,7 @@
                     </HBox>
                 </GridPane>
 
-                <!-- Tabla (izquierda) y gráfico (derecha) -->
+                <!-- Tabla y gráfico -->
                 <HBox spacing="18">
                     <VBox spacing="14" styleClass="card-panel" HBox.hgrow="ALWAYS" prefWidth="560">
                         <Label styleClass="card-section-title" text="Requerido vs. obtenido por competencia" />

@@ -79,7 +79,6 @@ public class Cuestionario {
     @OneToMany(mappedBy = "cuestionario", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<ResultadoCompetencia> resultadosCompetencia = new ArrayList<>();
 
-    // new Cuestionario(claveAcceso, estado, candidato, evaluacion, accesosPermitidos, tiempoMaximoMinutos)
     public Cuestionario(String claveAcceso, EstadoCuestionario estado, Candidato candidato,
                         Evaluacion evaluacion, int accesosPermitidos, int tiempoMaximoMinutos) {
         this.claveAcceso = claveAcceso;

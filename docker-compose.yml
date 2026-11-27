@@ -22,7 +22,7 @@ services:
       timeout: 3s
       retries: 10
 
-  # Opcional, para mostrar las tablas en la demo:  docker compose --profile tools up -d
+  # Para mostrar las tablas:  docker compose --profile tools up -d
   # Entrar en http://localhost:8081  (sistema: PostgreSQL, servidor: db, usuario/clave: capital)
   adminer:
     image: adminer

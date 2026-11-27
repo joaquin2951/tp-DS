@@ -71,7 +71,7 @@ public class GestorDeFinalizacionCuestionarios {
     }
 
     /**
-     * Registro de ejecucion. Va en su propia transacción para que el INICIO quede
+     * Registro de ejecucion. Lo pusimos en su propia transacción para que el INICIO quede
      * grabado aunque el procesamiento falle
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW)

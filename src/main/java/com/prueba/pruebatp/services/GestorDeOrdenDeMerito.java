@@ -139,7 +139,7 @@ public class GestorDeOrdenDeMerito {
         noAprobados.sort(porPuntaje);
         asignarPosiciones(aprobados);
         asignarPosiciones(noAprobados);
-        // A (activo), E (en proceso), I (incompleto), S (sin contestar): el orden alfabético de la inicial
+        // A (activo), E (en proceso), I (incompleto), S (sin contestar)
         resto.sort(Comparator.comparing(LineaOrdenDeMeritoDTO::getEstadoFinal)
                 .thenComparing(LineaOrdenDeMeritoDTO::getApellidoCandidato));
 
@@ -157,8 +157,6 @@ public class GestorDeOrdenDeMerito {
         Reportable reporte = new ReporteOrdenDeMerito(orden);
         reporte.emitirReporte();
     }
-
-    // internos
 
     private void asignarPosiciones(List<LineaOrdenDeMeritoDTO> lineas) {
         for (int i = 0; i < lineas.size(); i++) {

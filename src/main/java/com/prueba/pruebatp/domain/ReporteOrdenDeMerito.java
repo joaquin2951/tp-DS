@@ -54,7 +54,6 @@ public class ReporteOrdenDeMerito implements Reportable {
         return archivoGenerado;
     }
 
-    // ---------- HTML ----------
 
     private String construirHtml() {
         StringBuilder sb = new StringBuilder();

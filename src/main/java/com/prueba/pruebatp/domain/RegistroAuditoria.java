@@ -39,7 +39,6 @@ public class RegistroAuditoria {
     @JoinColumn(name = "idUsuario", nullable = false)
     private Usuario usuario;
 
-    // new RegistroAuditoria(usuario, accion, entidadAfectada, idEntidadAfectada)
     public RegistroAuditoria(Usuario usuario, String accion, String entidadAfectada, Integer idEntidadAfectada) {
         this.usuario = usuario;
         this.accion = accion;

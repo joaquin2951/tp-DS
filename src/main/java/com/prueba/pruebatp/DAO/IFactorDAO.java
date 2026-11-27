@@ -31,7 +31,7 @@ public interface IFactorDAO extends JpaRepository<Factor, Integer> {
     @Query("SELECT f FROM Factor f WHERE f.competencia.codigo = :codigoCompetencia ORDER BY f.nroOrden")
     List<Factor> buscarPorCompetencia(@Param("codigoCompetencia") int codigoCompetencia);
 
-    // Solo factores activos de competencias activas. Código 0 = no filtra. Ordenados por nombre (CU016).
+    // Solo factores activos de competencias activas. Código 0 = no filtra. Ordenados por nombre.
     @Query("""
             SELECT f FROM Factor f
             WHERE f.estaActivo = true AND f.competencia.estaActivo = true
@@ -42,7 +42,7 @@ public interface IFactorDAO extends JpaRepository<Factor, Integer> {
     List<Factor> buscarActivosPorFiltros(@Param("codigoCompetencia") int codigoCompetencia,
                                          @Param("codigoFactor") int codigoFactor);
 
-    // ¿hay otro factor activo de esa competencia (de código distinto) con ese nombre?
+    // ¿hay otro factor activo de esa competencia con ese nombre?
     boolean existsByNombreIgnoreCaseAndEstaActivoTrueAndCompetenciaCodigoAndCodigoNot(
             String nombre, int codigoCompetencia, int codigoAExcluir);
 

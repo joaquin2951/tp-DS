@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 
-/** Completar Cuestionario, bloque en curso. Habla únicamente con GestorDeCuestionario. */
+/** Completar Cuestionario, bloque en curso. */
 @Component
 @Scope("prototype")
 public class PantallaCuestionarioController implements Initializable {
@@ -113,7 +113,7 @@ public class PantallaCuestionarioController implements Initializable {
         return tarjeta;
     }
 
-    // ---------- reloj ----------
+    //reloj
 
     private void tick() {
         segundosRestantes--;

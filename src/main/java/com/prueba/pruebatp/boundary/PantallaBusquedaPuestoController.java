@@ -29,7 +29,7 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
-/** Gestionar Puestos. Habla únicamente con GestorDePuestos. */
+/** Gestionar Puestos. */
 @Component
 @Scope("prototype")
 public class PantallaBusquedaPuestoController implements Initializable {
@@ -184,8 +184,6 @@ public class PantallaBusquedaPuestoController implements Initializable {
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         return respuesta.isPresent() && respuesta.get() == eliminar;
     }
-
-    // ---------- internos ----------
 
     private void abrirFormulario(TipoModoFormulario modo, PuestoDTO datos, Button origen, String titulo) {
         try {

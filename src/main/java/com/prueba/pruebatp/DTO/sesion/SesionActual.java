@@ -5,7 +5,7 @@ import com.prueba.pruebatp.DTO.UsuarioDTO;
 import org.springframework.stereotype.Component;
 
 /**
- * Quién está usando la aplicación de escritorio. Es un recurso de la implementación (no está en el diagrama):
+ * Quién está usando la aplicación.
  * las pantallas leen de acá el idUsuario / legajo y lo pasan como parámetro a los gestores.
  */
 @Component

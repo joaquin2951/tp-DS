@@ -19,12 +19,10 @@ public interface IPreguntaDAO extends JpaRepository<Pregunta, Integer> {
 
     default void eliminar(int idPregunta) { deleteById(idPregunta); }
 
-    // consultas derivadas de Spring Data (no distinguen mayúsculas)
     boolean existsByNombreIgnoreCaseAndFactorCodigoAndEstaActivaTrue(String nombre, int codigoFactor);
 
     boolean existsByPreguntaIgnoreCaseAndFactorCodigoAndEstaActivaTrue(String pregunta, int codigoFactor);
 
-    // idem, pero ignorando a la propia pregunta (para la modificación)
     boolean existsByNombreIgnoreCaseAndFactorCodigoAndEstaActivaTrueAndIdPreguntaNot(
             String nombre, int codigoFactor, int idPregunta);
 
@@ -47,7 +45,7 @@ public interface IPreguntaDAO extends JpaRepository<Pregunta, Integer> {
         return existsByPreguntaIgnoreCaseAndFactorCodigoAndEstaActivaTrue(pregunta, codigoFactor);
     }
 
-    // codigoCompetencia y codigoFactor pueden ser null (no filtran); nombre "" no filtra.
+    //codigoCompetencia y codigoFactor pueden ser null (no filtran); nombre "" no filtra.
     @Query("""
             SELECT p FROM Pregunta p
             WHERE p.estaActiva = true

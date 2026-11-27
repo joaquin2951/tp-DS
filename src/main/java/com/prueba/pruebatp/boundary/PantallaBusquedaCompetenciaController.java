@@ -26,7 +26,7 @@ import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Gestionar Competencias. Habla únicamente con GestorDeCompetencias. */
+/** Gestionar Competencias. */
 @Component
 @Scope("prototype")
 public class PantallaBusquedaCompetenciaController implements Initializable {
@@ -170,7 +170,6 @@ public class PantallaBusquedaCompetenciaController implements Initializable {
         return respuesta.isPresent() && respuesta.get() == eliminar;
     }
 
-    // ---------- internos ----------
 
     private void abrirFormulario(TipoModoFormulario modo, CompetenciaDTO datos, Button origen, String titulo) {
         try {

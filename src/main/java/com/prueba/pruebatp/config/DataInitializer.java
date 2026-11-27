@@ -47,8 +47,6 @@ public class DataInitializer implements CommandLineRunner {
         sembrarCandidato("Lucas", "Fernández", "34555666", 'M', 1003);
         sembrarCandidato("Sofía", "Rodríguez", "38777888", 'F', 1004);
         sembrarCandidato("Martín", "López", "40999000", 'M', 1005);
-
-        // Candidatos adicionales para los datos de demostración
         sembrarCandidato("Valentina", "Castro", "36111222", 'F', 1006);
         sembrarCandidato("Nicolás", "Benítez", "33222333", 'M', 1007);
         sembrarCandidato("Camila", "Acosta", "39444555", 'F', 1008);
@@ -81,7 +79,6 @@ public class DataInitializer implements CommandLineRunner {
         usuarioDAO.save(u);
     }
 
-    /** Usuario técnico para registrar en auditoría las acciones del proceso batch. */
     private void sembrarSistema() {
         if (usuarioDAO.buscarPorNombreUsuario("SISTEMA").isPresent()) return;
         usuarioDAO.save(nuevoUsuario("SISTEMA", "Sistema", "Automático", "SIS", "0", 'M'));

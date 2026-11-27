@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 import java.util.function.Function;
 
-/** Emitir Orden de Mérito (selección del puesto). Habla únicamente con GestorDeOrdenDeMerito. */
+/** Emitir Orden de Mérito (selección del puesto). */
 @Component
 @Scope("prototype")
 public class PantallaOrdenDeMeritoController implements Initializable {

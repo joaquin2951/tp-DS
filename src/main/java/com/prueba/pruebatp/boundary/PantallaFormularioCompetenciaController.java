@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Alta y modificación de competencias. Habla únicamente con GestorDeCompetencias. */
+/** Alta y modificación de competencias. */
 @Component
 @Scope("prototype")
 public class PantallaFormularioCompetenciaController implements Initializable {
@@ -178,8 +178,6 @@ public class PantallaFormularioCompetenciaController implements Initializable {
         Optional<ButtonType> respuesta = alert.showAndWait();
         return respuesta.isPresent() && respuesta.get() == si;
     }
-
-    // ---------- internos ----------
 
     private String texto(TextField campo) {
         return campo.getText() == null ? "" : campo.getText().trim();

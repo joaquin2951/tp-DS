@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-/** CU027 - Pantalla 2: Reporte de Candidato (grilla y gráfico). Habla únicamente con GestorDeReporte. */
+/** Reporte de Candidato (grilla y gráfico) */
 @Component
 @Scope("prototype")
 public class PantallaReporteDeCandidatoController implements Initializable {
@@ -182,7 +182,7 @@ public class PantallaReporteDeCandidatoController implements Initializable {
             alerta.showAndWait();
             return;
         }
-        // MSG027_02
+
         Alert exito = new Alert(Alert.AlertType.INFORMATION,
                 "El reporte del candidato " + datosReporte.getNombreCandidato() + " para la función "
                         + datosReporte.getNombreFuncion() + " ha sido impreso correctamente.",

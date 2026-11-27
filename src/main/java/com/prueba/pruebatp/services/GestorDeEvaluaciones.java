@@ -29,13 +29,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** CU025 - Evaluar a Candidatos. */
 @Service
 public class GestorDeEvaluaciones {
 
     private static final int LONGITUD_CLAVE = 8;
     private static final int MINIMO_PREGUNTAS_POR_FACTOR = 2;
-    // sin caracteres que se confunden al leerlos (0/O, 1/l/I)
     private static final String LETRAS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
     private static final String DIGITOS = "23456789";
     private static final String CARACTERES_CLAVE = LETRAS + DIGITOS;
@@ -73,7 +71,7 @@ public class GestorDeEvaluaciones {
         this.exportable = exportable;
     }
 
-    // ---------- pantalla 1: búsqueda de candidatos ----------
+    //busqueda de candidatos
 
     @Transactional(readOnly = true)
     public List<CandidatoDTO> buscarCandidatosParaEvaluar(String nombre, String apellido, String nroCandidato) {
@@ -92,7 +90,7 @@ public class GestorDeEvaluaciones {
                 .toList();
     }
 
-    // ---------- pantalla 2: selección del puesto ----------
+    //seleccion del puesto
 
     @Transactional(readOnly = true)
     public List<PuestoDTO> obtenerPuestos() {
@@ -110,7 +108,7 @@ public class GestorDeEvaluaciones {
     /**
      * Devuelve las competencias del puesto que NO se pueden evaluar: las que no tienen ningún factor activo
      * con al menos 2 preguntas activas (se sortean 2 por factor). Los factores con menos de 2 preguntas
-     * no impiden evaluar la competencia: simplemente no entran en el cuestionario (CU026, paso 3).
+     * no impiden evaluar la competencia: simplemente no entran en el cuestionario.
      */
     @Transactional(readOnly = true)
     public List<CompetenciaDTO> verificarCompetenciasEvaluables(int codigoPuesto) {
@@ -139,9 +137,9 @@ public class GestorDeEvaluaciones {
         return noEvaluables;
     }
 
-    // ---------- pantalla 3: claves y generación ----------
+    //claves y generacion
 
-    /** Genera una clave para cada candidato. No persiste nada. */
+    /** Genera una clave para cada candidato. */
     @Transactional(readOnly = true)
     public List<ClavesCandidatoDTO> generarClaves(List<CandidatoDTO> candidatos) {
         Set<String> usadas = new HashSet<>();
@@ -180,7 +178,6 @@ public class GestorDeEvaluaciones {
         exportable.exportarListaCandidatos(datos, ruta);
     }
 
-    // ---------- internos ----------
 
     // 8 caracteres aleatorios con al menos una letra y un dígito, sin repetirse en la lista ni en la base
     private String generarClaveUnica(Set<String> usadasEnLaLista) {

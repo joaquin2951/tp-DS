@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Gestión de puestos (alta, modificación, baja y búsqueda) y sus competencias requeridas. */
+/** Gestión de puestos y sus competencias requeridas */
 @Service
 public class GestorDePuestos {
 
@@ -38,7 +38,7 @@ public class GestorDePuestos {
         this.gestorDeAuditoria = gestorDeAuditoria;
     }
 
-    // ---------- consultas entre gestores (devuelven entidades) ----------
+    //consultas entre gestores
 
     @Transactional(readOnly = true)
     public Puesto buscarPuestoPorCodigo(int codigoPuesto) {
@@ -46,13 +46,11 @@ public class GestorDePuestos {
                 .orElseThrow(() -> new IllegalArgumentException("No existe el puesto " + codigoPuesto));
     }
 
-    /** Búsqueda "contiene"; los filtros vacíos ("") no filtran. Incluye los puestos dados de baja. */
+    /** Los filtros vacíos ("") no filtran. Incluye los puestos dados de baja. */
     @Transactional(readOnly = true)
     public List<Puesto> buscarPuestos(String codigo, String nombre, String empresa) {
         return puestoDAO.buscarPorFiltros(codigo, nombre, empresa);
     }
-
-    // ---------- consultas para las pantallas (devuelven DTOs) ----------
 
     /** Solo puestos activos, con sus competencias requeridas. Los filtros vacíos ("") no filtran. */
     @Transactional(readOnly = true)
@@ -73,7 +71,6 @@ public class GestorDePuestos {
         return gestorDeCompetencias.buscarCompetenciasActivas("");
     }
 
-    // ---------- alta, modificación y baja ----------
 
     @Transactional
     public ResultadoABM altaPuesto(int codigo, String nombre, String descripcion, String empresa,
@@ -94,10 +91,7 @@ public class GestorDePuestos {
         return ResultadoABM.OK;
     }
 
-    /**
-     * El código no se modifica. Si ya existen cuestionarios generados para el puesto no se pueden agregar ni
-     * quitar competencias (CU010 2.C) y se devuelve EN_USO; los puntajes mínimos sí se pueden cambiar.
-     */
+
     @Transactional
     public ResultadoABM modificarPuesto(int codigo, String nombre, String descripcion, String empresa,
                                         List<PuestoCompetenciaDTO> caracteristicas, int idUsuario) {
@@ -122,7 +116,7 @@ public class GestorDePuestos {
         puesto.setNombreEmpresa(empresa);
         puesto.setDescripcion(descripcion);
 
-        // se sincroniza en el lugar (no se borra y recrea) para no chocar con la unicidad (puesto, competencia)
+
         Map<Integer, PuestoCompetencia> actuales = new HashMap<>();
         puesto.getCompetenciasRequeridas().forEach(pc -> actuales.put(pc.getCompetencia().getCodigo(), pc));
         Set<Integer> pedidas = new HashSet<>();
@@ -144,7 +138,7 @@ public class GestorDePuestos {
     }
 
     /**
-     * Baja lógica. No se permite si el puesto tiene evaluaciones asociadas (CU011 2.A).
+     * La baja lógica mo se permite si el puesto tiene evaluaciones asociadas
      */
     @Transactional
     public ResultadoABM bajaPuesto(int codigo, int idUsuario) {
@@ -157,8 +151,6 @@ public class GestorDePuestos {
         gestorDeAuditoria.registrar(idUsuario, "BAJA", "Puesto", puesto.getIdPuesto());
         return ResultadoABM.OK;
     }
-
-    // ---------- internos ----------
 
     private void validarCaracteristicas(List<PuestoCompetenciaDTO> caracteristicas) {
         if (caracteristicas == null || caracteristicas.isEmpty()) {

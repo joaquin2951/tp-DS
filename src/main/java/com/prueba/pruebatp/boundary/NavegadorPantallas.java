@@ -15,9 +15,6 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.function.Consumer;
 
-/**
- * Cargamos las pantallas FXML haciendo que Spring cree los controladores (así reciben sus gestores inyectados).
- */
 @Component
 public class NavegadorPantallas {
 

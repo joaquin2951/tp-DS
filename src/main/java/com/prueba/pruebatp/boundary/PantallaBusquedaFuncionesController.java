@@ -26,7 +26,7 @@ import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
-/** CU027 - Emitir Reporte Comparativo (búsqueda de la función y del candidato). Habla únicamente con GestorDeReporte. */
+/** Emitir Reporte Comparativo (búsqueda de la función y del candidato). */
 @Component
 @Scope("prototype")
 public class PantallaBusquedaFuncionesController implements Initializable {
@@ -151,7 +151,6 @@ public class PantallaBusquedaFuncionesController implements Initializable {
     public void escucharClickComparar() {
         CandidatoEvaluadoDTO candidato = tblCandidatosAEvaluar.getSelectionModel().getSelectedItem();
         if (candidato == null) {
-            // 6.A: vuelve al paso 5 (la lista de candidatos sigue visible)
             Alert aviso = new Alert(Alert.AlertType.WARNING, MSG027_01, new ButtonType("Entendido"));
             aviso.setTitle("Aviso");
             aviso.setHeaderText(null);
@@ -163,7 +162,6 @@ public class PantallaBusquedaFuncionesController implements Initializable {
                     candidato.getIdCuestionario(), sesionActual.getUsuarioLogueado().getIdUsuario());
             navegador.abrirModal("/fxml/PantallaReporteDeCandidato.fxml", "Reporte comparativo", btnComparar,
                     (PantallaReporteDeCandidatoController pantalla) -> pantalla.inicializar(reporte));
-            // al cerrar el reporte (Cancelar) se vuelve al paso 5: esta pantalla sigue con la lista de candidatos
         } catch (Exception e) {
             e.printStackTrace();
             mostrarAviso(Alert.AlertType.ERROR, "Error", "No se pudo generar el reporte comparativo: " + e.getMessage());

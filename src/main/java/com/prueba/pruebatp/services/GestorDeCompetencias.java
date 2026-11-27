@@ -24,7 +24,7 @@ public class GestorDeCompetencias {
         this.gestorDeAuditoria = gestorDeAuditoria;
     }
 
-    /** Búsqueda "contiene"; nombre "" devuelve todas (activas e inactivas). Se usa entre gestores. */
+    /** nombre "" devuelve todas (activas e inactivas) */
     @Transactional(readOnly = true)
     public List<Competencia> buscarCompetencias(String nombre) {
         return competenciaDAO.buscarPorNombre(nombre);
@@ -73,7 +73,7 @@ public class GestorDeCompetencias {
     @Transactional
     public ResultadoABM bajaCompetencia(int codigo, int idUsuario) {
         Competencia competencia = obtener(codigo);
-        // CU015 2.A: en uso si tiene factores asociados o está asociada a un puesto
+        //en uso si tiene factores asociados o está asociada a un puesto
         if (competenciaDAO.contarFactoresActivos(codigo) > 0
                 || competenciaDAO.contarPuestosActivosQueLaRequieren(codigo) > 0) {
             return ResultadoABM.EN_USO;

@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import java.util.ArrayList;
 import java.util.List;
 
-/** CU006 paso 4: estadística de la importación de candidatos. */
+/** estadística de la importación de candidatos. */
 @Data
 @NoArgsConstructor
 public class ResultadoImportacionDTO {

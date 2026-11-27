@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Datos del usuario consultor autenticado. Es lo único que recibe la pantalla (nunca la entidad Usuario). */
+/** Datos del usuario consultor autenticado. Es lo único que recibe la pantalla. */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

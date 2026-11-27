@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Candidato con la clave de acceso que se le asignó para el cuestionario (la clave se genera antes de persistir). */
+/** Candidato con la clave de acceso que se le asignó para el cuestionario */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

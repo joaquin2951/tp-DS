@@ -36,7 +36,7 @@ public class Evaluacion {
     @JoinColumn(name = "idPuesto", nullable = false)
     private Puesto puesto;
 
-    // composición: los cuestionarios se persisten con la evaluación
+    //los cuestionarios se persisten con la evaluación
     @OneToMany(mappedBy = "evaluacion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Cuestionario> cuestionarios = new ArrayList<>();
 

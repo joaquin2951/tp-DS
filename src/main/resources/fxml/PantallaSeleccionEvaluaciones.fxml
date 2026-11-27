@@ -16,7 +16,7 @@
 
     <Label styleClass="welcome-subtitle" text="Indique las evaluaciones a incluir en el Orden de Mérito:" />
 
-    <!-- Lista de Checkboxes de Evaluaciones -->
+    <!-- Lista de Checkbox de Evaluaciones -->
     <VBox spacing="10" styleClass="card-panel">
         <CheckBox fx:id="chkTodos" onAction="#escucharClickTodas" styleClass="custom-checkbox-bold" text="TODAS" />
         <Separator styleClass="login-separator" />
@@ -25,7 +25,7 @@
         </ScrollPane>
     </VBox>
 
-    <!-- Botones Modal -->
+    <!-- Botones -->
     <HBox alignment="CENTER_RIGHT" spacing="12">
         <Button fx:id="btnAceptar" onAction="#escucharClickAceptar" styleClass="btn-primary" text="✔ Aceptar" />
         <Button fx:id="btnCancelar" onAction="#escucharClickCancelar" styleClass="btn-cancel" text="❌ Cancelar" />

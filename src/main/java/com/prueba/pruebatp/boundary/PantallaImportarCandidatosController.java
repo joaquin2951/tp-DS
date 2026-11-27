@@ -23,7 +23,7 @@ import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-/** CU006 - Importar candidatos. Habla únicamente con GestorDeCandidatos. */
+/** Importar candidatos. */
 @Component
 @Scope("prototype")
 public class PantallaImportarCandidatosController implements Initializable {
@@ -55,7 +55,7 @@ public class PantallaImportarCandidatosController implements Initializable {
         mostrarProgreso(false);
     }
 
-    // Paso 2: el actor elige en qué carpeta está el archivo CSV
+    // el actor elige en qué carpeta está el archivo CSV
     @FXML
     public void escucharClickExaminar() {
         FileChooser selector = new FileChooser();
@@ -73,7 +73,7 @@ public class PantallaImportarCandidatosController implements Initializable {
         }
     }
 
-    // Pasos 3 y 4: la importación corre en segundo plano mientras se muestra la barra de avance
+    // la importación corre en segundo plano mientras se muestra la barra de avance
     @FXML
     public void escucharClickImportar() {
         String ruta = txtRutaArchivo.getText();
@@ -106,7 +106,7 @@ public class PantallaImportarCandidatosController implements Initializable {
         hilo.start();
     }
 
-    // Pasos 4, 5 y 6: estadística, Aceptar y vuelta a la pantalla principal
+    // estadística, Aceptar y vuelta a la pantalla principal
     private void mostrarResultado(ResultadoImportacionDTO r) {
         StringBuilder texto = new StringBuilder("La importación de candidatos se realizó con éxito.\n\n")
                 .append("Candidatos creados: ").append(r.getCreados()).append('\n')

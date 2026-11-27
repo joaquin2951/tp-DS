@@ -74,7 +74,7 @@
 }
 .btn-cancel:hover { -fx-background-color: #30363d; -fx-text-fill: #ffffff; }
 
-/* --- Texto de instrucciones y pantalla de preguntas --- */
+/* Texto de instrucciones y pantalla de preguntas */
 .instruction-detail { -fx-text-fill: #8b949e; -fx-font-size: 13px; -fx-alignment: center; }
 
 .question-card {

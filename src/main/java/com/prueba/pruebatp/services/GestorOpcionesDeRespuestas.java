@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Gestión de opciones de respuesta (alta, modificación, baja y búsqueda).
+ * Gestión de opciones de respuesta
  * Mientras alguna pregunta use los ítems de una opción de respuesta, solo se pueden editar sus textos:
  * agregar, quitar o reordenar ítems dejaría inconsistentes las ponderaciones de esas preguntas.
  */
@@ -37,9 +37,9 @@ public class GestorOpcionesDeRespuestas {
         this.gestorDeAuditoria = gestorDeAuditoria;
     }
 
-    // ---------- consultas ----------
+    //consultas
 
-    /** Búsqueda "contiene"; nombre "" devuelve todas (activas e inactivas). Se usa entre gestores. */
+    /** nombre "" devuelve todas (activas e inactivas) */
     @Transactional(readOnly = true)
     public List<OpcionDeRespuesta> buscarOpciones(String nombre) {
         return opcionDeRespuestaDAO.buscarPorNombre(nombre);
@@ -52,7 +52,7 @@ public class GestorOpcionesDeRespuestas {
                         "No existe la opción de respuesta " + idOpcionDeRespuesta));
     }
 
-    /** Para la pantalla de gestión: solo las activas, con sus ítems y cuántas preguntas las usan. */
+    /** Para la pantalla de gestión: solo las activas, con sus ítems y cuántas preguntas las usan */
     @Transactional(readOnly = true)
     public List<OpcionDeRespuestaDTO> buscarOpcionesActivas(String nombre) {
         return opcionDeRespuestaDAO.buscarPorNombre(nombre == null ? "" : nombre).stream()
@@ -61,8 +61,8 @@ public class GestorOpcionesDeRespuestas {
                 .toList();
     }
 
-    // ---------- alta, modificación y baja ----------
 
+    // alta, modificación y baja
     @Transactional
     public ResultadoABM altaOpcion(String nombre, String descripcion, List<ItemOpcionDTO> items, int idUsuario) {
         validarItems(items);
@@ -74,13 +74,13 @@ public class GestorOpcionesDeRespuestas {
         for (ItemOpcionDTO dto : items) {
             nueva.agregarItem(new ItemOpcion(orden++, dto.getDescripcion()));
         }
-        opcionDeRespuestaDAO.guardar(nueva); // guarda también los ítems (composición)
+        opcionDeRespuestaDAO.guardar(nueva);
         gestorDeAuditoria.registrar(idUsuario, "ALTA", "OpcionDeRespuesta", nueva.getIdOpcionDeRespuesta());
         return ResultadoABM.OK;
     }
 
     /**
-     * El nombre no se modifica y no se pueden agregar ni quitar ítems (CU030): llegan los mismos ítems, con su id.
+     * El nombre no se modifica y no se pueden agregar ni quitar ítems: llegan los mismos ítems, con su id.
      * Se puede cambiar su descripción y, si ninguna pregunta usa la opción, también su orden.
      * Devuelve EN_USO si hay preguntas que usan la opción y se intentó reordenar los ítems.
      */
@@ -125,7 +125,7 @@ public class GestorOpcionesDeRespuestas {
     }
 
     /**
-     * Baja lógica: deja de ofrecerse para preguntas nuevas. No se permite si hay preguntas activas que la usan.
+     * Sobre la Baja logica: deja de ofrecerse para preguntas nuevas. No se permite si hay preguntas activas que la usan.
      */
     @Transactional
     public ResultadoABM bajaOpcion(int idOpcionDeRespuesta, int idUsuario) {
@@ -139,7 +139,6 @@ public class GestorOpcionesDeRespuestas {
         return ResultadoABM.OK;
     }
 
-    // ---------- internos ----------
 
     private void validarItems(List<ItemOpcionDTO> items) {
         if (items == null || items.size() < MINIMO_ITEMS) {
@@ -150,7 +149,6 @@ public class GestorOpcionesDeRespuestas {
             if (i.getDescripcion() == null || i.getDescripcion().isBlank()) {
                 throw new IllegalArgumentException("Todos los ítems deben tener descripción");
             }
-            // CU029 2.D / CU030 2.C: no puede haber dos ítems con la misma descripción
             if (!descripciones.add(i.getDescripcion().trim().toUpperCase())) {
                 throw new IllegalArgumentException("La descripción del ítem " + i.getDescripcion().trim()
                         + " está repetida");

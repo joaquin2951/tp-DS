@@ -30,7 +30,7 @@ public class Opcion {
     @JoinColumn(name = "idItemOpcion", nullable = false)
     private ItemOpcion itemOpcion;
 
-    // Se agrega a la pregunta (sincroniza ambos lados): new Opcion(pregunta, itemOpcion, ponderacion)
+    // Se agrega a la pregunta
     public Opcion(Pregunta pregunta, ItemOpcion itemOpcion, double ponderacion) {
         this.itemOpcion = itemOpcion;
         this.ponderacion = ponderacion;

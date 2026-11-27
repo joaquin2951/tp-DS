@@ -23,7 +23,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-/** Evaluar Candidatos, pantalla 1: búsqueda y selección de candidatos. Conoce solo a GestorDeEvaluaciones. */
+/** Evaluar Candidatos: búsqueda y selección de candidatos. */
 @Component
 @Scope("prototype")
 public class PantallaBusquedaCandidatoController implements Initializable {

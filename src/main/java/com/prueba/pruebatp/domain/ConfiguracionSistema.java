@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/* Parámetros del sistema. Hay una única fila. */
+/* Parámetros del sistema */
 @Getter
 @Setter
 @NoArgsConstructor

@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Opción que ve el candidato (sin la ponderación). */
+/** Opción que ve el candidato */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

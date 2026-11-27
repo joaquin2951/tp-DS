@@ -1,4 +1,3 @@
-/* --- Header --- */
 .header-bar {
     -fx-background-color: #1a365d;
     -fx-padding: 14px 24px;
@@ -21,7 +20,6 @@
     -fx-font-weight: bold;
 }
 
-/* --- Sidebar --- */
 .sidebar {
     -fx-background-color: #f8fafc;
     -fx-padding: 20px 15px;
@@ -46,7 +44,6 @@
     -fx-background-radius: 6px;
 }
 
-/* --- Área Central --- */
 .main-scroll {
     -fx-background: #0d1117;
     -fx-background-color: #0d1117;
@@ -70,7 +67,7 @@
     -fx-padding: 10px 0 0 0;
 }
 
-/* --- Tarjetas (Cards) --- */
+
 .card {
     -fx-background-color: #161b22;
     -fx-background-radius: 10px;
@@ -101,7 +98,6 @@
     -fx-font-size: 12px;
 }
 
-/* --- Badges (CU006, CU025, etc.) --- */
 .badge {
     -fx-background-color: #1f6feb;
     -fx-text-fill: #ffffff;

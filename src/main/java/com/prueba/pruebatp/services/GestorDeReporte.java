@@ -30,7 +30,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** CU027 - Emitir Reporte Comparativo. */
+/** Emitir Reporte Comparativo. */
 @Service
 public class GestorDeReporte {
 
@@ -53,7 +53,7 @@ public class GestorDeReporte {
         this.usuarioDAO = usuarioDAO;
     }
 
-    // ---------- Paso 3: funciones con candidatos evaluados ----------
+    // funciones con candidatos evaluados
 
     /**
      * Los filtros vacíos ("") no filtran. Solo devuelve las funciones que tienen al menos un candidato evaluado
@@ -73,7 +73,7 @@ public class GestorDeReporte {
         return resultado;
     }
 
-    // ---------- Paso 5: candidatos evaluados en la función ----------
+    // candidatos evaluados en la función
 
     @Transactional(readOnly = true)
     public List<CandidatoEvaluadoDTO> obtenerCandidatosEvaluados(int codigoPuesto) {
@@ -89,11 +89,11 @@ public class GestorDeReporte {
                 .toList();
     }
 
-    // ---------- Paso 7: reporte comparativo ----------
+    // reporte comparativo
 
     /**
      * Compara, para cada competencia que pide la función, el puntaje requerido (mínimo del puesto) con el obtenido
-     * por el candidato en el cuestionario. Ambos están en la misma escala de las ponderaciones (0 a 10).
+     * por el candidato en el cuestionario.
      */
     @Transactional(readOnly = true)
     public ReporteComparativoDTO generarReporteComparativo(int idCuestionario, int idUsuario) {
@@ -137,16 +137,14 @@ public class GestorDeReporte {
         return reporte;
     }
 
-    // ---------- Paso 8: impresión ----------
+    //impresión
 
     public void imprimirReporteComparativo(ReporteComparativoDTO reporte) {
         Reportable reportable = new ReporteComparativo(reporte);
         reportable.emitirReporte();
     }
 
-    // ---------- internos ----------
 
-    // "Evaluado en una función" = cuestionario en estado COMPLETO de alguna evaluación de esa función
     private List<Cuestionario> cuestionariosCompletos(int codigoPuesto) {
         List<Cuestionario> completos = new ArrayList<>();
         for (Evaluacion e : evaluacionDAO.buscarPorPuesto(codigoPuesto)) {

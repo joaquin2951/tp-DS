@@ -107,7 +107,7 @@ public class PantallaCandidatosAEvaluarController implements Initializable {
     }
 
     private void exportar() {
-        // Si cancela la selección de carpeta se vuelve a preguntar (paso 14 del CU)
+        // Si cancela la selección de carpeta se vuelve a preguntar
         while (true) {
             File carpeta = seleccionarCarpetaDestino();
             if (carpeta != null) {

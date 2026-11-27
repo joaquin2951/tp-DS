@@ -138,7 +138,7 @@
     -fx-background-color: transparent;
 }
 
-/* --- Desplegables: texto claro en el valor elegido y en la lista --- */
+/* Desplegables */
 .custom-combo .list-cell {
     -fx-text-fill: #e6edf3;
     -fx-background-color: transparent;
@@ -162,7 +162,7 @@
 }
 .custom-combo .arrow { -fx-background-color: #8b949e; }
 
-/* --- Tabla: el color del texto va en la celda, no en la fila --- */
+/* tabla */
 .custom-table .table-cell {
     -fx-text-fill: #e6edf3;
     -fx-alignment: center-left;

@@ -18,15 +18,6 @@ import javafx.scene.input.KeyEvent;
 
 import java.util.Locale;
 
-/**
- * Requerimientos especiales comunes a los casos de uso:
- * <ul>
- *   <li>"No importando el estado de la tecla bloqmayús, el ingreso de datos literales será SIEMPRE en mayúsculas"
- *       (las contraseñas y claves no se convierten).</li>
- *   <li>"El click y la tecla Enter tendrán el mismo efecto sobre un botón".</li>
- * </ul>
- * Shift+Tab para retroceder un campo ya lo hace JavaFX por defecto.
- */
 public final class ReglasDeEntrada {
 
     private static final String CLAVE_ENTER = "reglasDeEntrada.enter";
@@ -34,7 +25,7 @@ public final class ReglasDeEntrada {
     private ReglasDeEntrada() {
     }
 
-    /** Aplica las reglas a todos los campos de texto de la pantalla y a la escena (tecla Enter). */
+    /** Aplica las reglas a todos los campos de texto de la pantalla y a la escena (tecla Enter) */
     public static void aplicar(Scene escena) {
         if (escena == null) return;
         if (escena.getRoot() != null) {
@@ -52,7 +43,7 @@ public final class ReglasDeEntrada {
         }
     }
 
-    /** Convierte a mayúsculas todos los campos de texto (salvo contraseñas) que no tengan ya un formateador. */
+    /** Convierte a mayúsculas todos los campos de texto (salvo contraseñas) que no tengan ya un formateador */
     public static void aplicarMayusculas(Node nodo) {
         if (nodo == null) return;
 
@@ -82,12 +73,12 @@ public final class ReglasDeEntrada {
         }
     }
 
-    /** Campo en mayúsculas y con longitud máxima (0 = sin límite). */
+    /** Campo en mayúsculas y con longitud máxima (0 = sin límite) */
     public static void mayusculasConLimite(TextInputControl campo, int maximo) {
         campo.setTextFormatter(new TextFormatter<String>(cambio -> filtrar(cambio, true, maximo)));
     }
 
-    /** Solo longitud máxima (para contraseñas y claves, que respetan mayúsculas y minúsculas). */
+    /** Solo longitud máxima (para contraseñas y claves, que respetan mayúsculas y minúsculas) */
     public static void limitarLongitud(TextInputControl campo, int maximo) {
         campo.setTextFormatter(new TextFormatter<String>(cambio -> filtrar(cambio, false, maximo)));
     }

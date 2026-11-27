@@ -21,7 +21,7 @@ public interface IPuestoDAO extends JpaRepository<Puesto, Integer> {
     @Query("SELECT p FROM Puesto p WHERE p.codigo = :codigo")
     Optional<Puesto> buscarPorCodigo(@Param("codigo") int codigo);
 
-    // Los filtros vacíos ("") no filtran. Los textos se buscan por coincidencia parcial, sin distinguir mayúsculas.
+    // Los filtros vacíos no filtran. Los textos se buscan por coincidencia parcial, sin distinguir mayúsculas.
     @Query("""
             SELECT p FROM Puesto p
             WHERE (:codigo = '' OR CAST(p.codigo AS string) LIKE CONCAT('%', :codigo, '%'))
@@ -33,11 +33,11 @@ public interface IPuestoDAO extends JpaRepository<Puesto, Integer> {
                                   @Param("nombre") String nombre,
                                   @Param("empresa") String empresa);
 
-    // empresas de los puestos activos (para el desplegable)
+    // empresas de los puestos activos
     @Query("SELECT DISTINCT p.nombreEmpresa FROM Puesto p WHERE p.estaActivo = true ORDER BY p.nombreEmpresa")
     List<String> buscarEmpresasActivas();
 
-    // ¿hay otro puesto activo (de código distinto) con ese nombre en esa empresa?
+    //¿hay otro puesto activo con ese nombre en esa empresa?
     boolean existsByNombreIgnoreCaseAndNombreEmpresaIgnoreCaseAndEstaActivoTrueAndCodigoNot(
             String nombre, String nombreEmpresa, int codigoAExcluir);
 
@@ -46,7 +46,7 @@ public interface IPuestoDAO extends JpaRepository<Puesto, Integer> {
                 nombre, empresa, codigoAExcluir);
     }
 
-    // cuestionarios del puesto (en cualquiera de sus evaluaciones) que están en alguno de esos estados
+    //cuestionarios del puesto (en cualquiera de sus evaluaciones) que están en alguno de esos estados
     @Query("""
             SELECT COUNT(c) FROM Cuestionario c
             WHERE c.evaluacion.puesto.codigo = :codigo AND c.estado IN :estados
@@ -54,16 +54,16 @@ public interface IPuestoDAO extends JpaRepository<Puesto, Integer> {
     long contarCuestionariosEnEstados(@Param("codigo") int codigo,
                                       @Param("estados") Collection<EstadoCuestionario> estados);
 
-    // CU011: un puesto está en uso si tiene evaluaciones asociadas
+    //un puesto está en uso si tiene evaluaciones asociadas
     @Query("SELECT COUNT(e) FROM Evaluacion e WHERE e.puesto.codigo = :codigo")
     long contarEvaluaciones(@Param("codigo") int codigo);
 
-    // todos los cuestionarios generados para el puesto, en cualquier estado (CU010 2.C)
+    //todos los cuestionarios generados para el puesto, en cualquier estado
     default long contarCuestionarios(int codigo) {
         return contarCuestionariosEnEstados(codigo, List.of(EstadoCuestionario.values()));
     }
 
-    // candidatos que todavía pueden contestar (ACTIVO) o están contestando (EN_PROCESO)
+    //candidatos que todavía pueden contestar (ACTIVO) o están contestando (EN_PROCESO)
     default long contarCuestionariosPendientes(int codigo) {
         return contarCuestionariosEnEstados(codigo,
                 List.of(EstadoCuestionario.ACTIVO, EstadoCuestionario.EN_PROCESO));

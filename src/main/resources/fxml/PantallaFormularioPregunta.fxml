@@ -22,7 +22,7 @@
         <ScrollPane fitToWidth="true" styleClass="main-scroll">
             <VBox spacing="20" styleClass="content-area">
 
-                <!-- Barra de Navegación Secundaria (Volver y Generar con IA) -->
+                <!-- Barra de Navegación Secundaria -->
                 <HBox alignment="CENTER_LEFT">
                     <Button fx:id="btnVolver" onAction="#escucharClickVolver" styleClass="btn-link" text="❮ Volver" />
                     <Region HBox.hgrow="ALWAYS" />
@@ -61,7 +61,7 @@
                             <Label fx:id="lblErrorCompetencia" managed="false" styleClass="error-label" text="" visible="false" />
                         </VBox>
 
-                        <!-- Pregunta (texto que ve el candidato) -->
+                        <!-- Pregunta -->
                         <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
                             <Label styleClass="field-label" text="Pregunta* :" />
                             <TextArea fx:id="txtPregunta" prefRowCount="3" promptText="Ingrese el texto de la pregunta." styleClass="custom-text-area" wrapText="true" />
@@ -107,7 +107,7 @@
                         </columnResizePolicy>
                     </TableView>
 
-                    <!-- Mensaje de Validación de Ponderaciones (Ej: Suma debe ser 10) -->
+                    <!-- Mensaje de Validación de Ponderaciones -->
                     <Label fx:id="lblErrorPonderacion" styleClass="error-banner" text="" visible="false" managed="false" />
                 </VBox>
 

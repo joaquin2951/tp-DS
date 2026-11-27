@@ -5,14 +5,14 @@
 
 <BorderPane styleClass="login-root" stylesheets="@PantallaAutenticacionUsuario.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.prueba.pruebatp.boundary.PantallaAutenticacionUsuarioController">
 
-    <!-- Encabezado Superior Coherente -->
+    <!-- Encabezado Superior -->
     <top>
         <HBox styleClass="header-bar">
             <Label styleClass="header-title" text="Capit@l Humano — Sistema de Evaluación de Perfiles" />
         </HBox>
     </top>
 
-    <!-- Contenido Central -->
+    <!-- Parte Central -->
     <center>
         <StackPane styleClass="login-center-container">
             <VBox alignment="CENTER" maxWidth="440" spacing="20" styleClass="login-card">
@@ -23,7 +23,7 @@
                     <Label styleClass="login-card-subtitle" text="Seleccione su modo de acceso al sistema" />
                 </VBox>
 
-                <!-- Botones de Selector de Modo (Consultor / Candidato) -->
+                <!-- Botones de Selector de Modo -->
                 <HBox spacing="8" styleClass="mode-selector">
                     <Button fx:id="btnIngresarUsuarioConsultor" onAction="#escucharClickIngresarUsuarioConsultor" styleClass="mode-btn" text="Consultor / Admin" HBox.hgrow="ALWAYS" />
                     <Button fx:id="btnRealizarCuestionario" onAction="#escucharClickRealizarCuestionario" styleClass="mode-btn" text="Candidato" HBox.hgrow="ALWAYS" />
@@ -55,7 +55,7 @@
                     </VBox>
                 </VBox>
 
-                <!-- Botones de Acción (Visibles por defecto) -->
+                <!-- Botones de Acción -->
                 <VBox fx:id="panelAcciones" spacing="10" style="-fx-padding: 10 0 0 0;">
                     <Button fx:id="btnIngresar" maxWidth="Infinity" onAction="#escucharClickIngresar" styleClass="login-primary-btn" text="Ingresar" />
                     <Button fx:id="btnCancelar" maxWidth="Infinity" onAction="#escucharClickCancelar" styleClass="login-secondary-btn" text="Cancelar" />

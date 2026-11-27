@@ -55,7 +55,6 @@ public class PantallaAutenticacionUsuarioController implements Initializable {
         drpTipoDocumento.getItems().addAll("DNI", "LE", "LC", "PP");
         drpTipoDocumento.setValue("DNI");
 
-        // CU001: el usuario se ingresa siempre en mayúsculas; el LDAP admite 15 caracteres de usuario y 20 de contraseña
         ReglasDeEntrada.mayusculasConLimite(txtNombreUsuario, 15);
         ReglasDeEntrada.limitarLongitud(txtContrasenia, 20);
 

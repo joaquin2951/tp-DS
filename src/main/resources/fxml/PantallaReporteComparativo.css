@@ -1,4 +1,3 @@
-/* Complementa a PantallaOrdenDeMerito.css: reporte comparativo (CU027) */
 
 .estado-cumple { -fx-text-fill: #3fb950; -fx-font-weight: bold; -fx-font-size: 15px; }
 .estado-no-cumple { -fx-text-fill: #f85149; -fx-font-weight: bold; -fx-font-size: 15px; }

@@ -36,7 +36,7 @@ public class Pregunta {
     @JoinColumn(name = "idFactor", nullable = false)
     private Factor factor;
 
-    // composición: las opciones se persisten junto con la pregunta
+    //las opciones se persisten junto con la pregunta
     @OneToMany(mappedBy = "pregunta", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @OrderBy("idOpcion")
     private List<Opcion> opciones = new ArrayList<>();

@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-/** Alta y modificación de puestos. Habla únicamente con GestorDePuestos. */
+/** Alta y modificación de puestos. */
 @Component
 @Scope("prototype")
 public class PantallaFormularioPuestoController implements Initializable {
@@ -279,7 +279,6 @@ public class PantallaFormularioPuestoController implements Initializable {
         return respuesta.isPresent() && respuesta.get() == si;
     }
 
-    // ---------- internos ----------
 
     private boolean validarCompetencias() {
         if (caracteristicas.isEmpty()) {

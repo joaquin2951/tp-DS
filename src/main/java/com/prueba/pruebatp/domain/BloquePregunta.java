@@ -33,7 +33,6 @@ public class BloquePregunta {
     @OneToOne(mappedBy = "bloquePregunta", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private RespuestaCandidato respuesta;
 
-    // new BloquePregunta(orden, bloque, pregunta)
     public BloquePregunta(int orden, BloqueCuestionario bloqueCuestionario, Pregunta pregunta) {
         this.orden = orden;
         this.bloqueCuestionario = bloqueCuestionario;

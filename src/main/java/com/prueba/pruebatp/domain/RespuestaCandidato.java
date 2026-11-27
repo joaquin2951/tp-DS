@@ -30,7 +30,7 @@ public class RespuestaCandidato {
     @JoinColumn(name = "idOpcion", nullable = false)
     private Opcion opcion;
 
-    // new RespuestaCandidato(bloquePregunta, opcion, ahora)
+
     public RespuestaCandidato(BloquePregunta bloquePregunta, Opcion opcion, LocalDateTime fechaHoraRespuesta) {
         this.bloquePregunta = bloquePregunta;
         this.opcion = opcion;

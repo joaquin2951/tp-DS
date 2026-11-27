@@ -111,7 +111,7 @@
 }
 .btn-cancel:hover { -fx-background-color: #30363d; -fx-text-fill: #ffffff; }
 
-/* --- Ajustes de legibilidad (tema oscuro) --- */
+
 .custom-table .table-row-cell:selected { -fx-background-color: #1f6feb; }
 .custom-table .table-cell {
     -fx-text-fill: #e6edf3;
